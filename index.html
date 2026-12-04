@@ -146,7 +146,7 @@ section{padding:64px 0;border-top:1px solid var(--line)}
 .chip-link{font-size:12.5px;font-weight:600;text-decoration:none;color:var(--ink);border:1px solid var(--line-2);padding:5px 11px;border-radius:7px;background:#fff;display:inline-flex;gap:6px;align-items:center}
 .chip-link:hover{border-color:var(--accent);color:var(--accent)}
 
-.more{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
 .more-t{font-size:15px;font-weight:600;margin:36px 0 0}
 .mini{padding:18px 20px;display:flex;flex-direction:column;gap:6px}
 .mini h4{font-size:14.5px;font-weight:600}
@@ -174,10 +174,15 @@ section{padding:64px 0;border-top:1px solid var(--line)}
 .tl h4{font-size:15px;font-weight:600}
 .tl .org{font-size:13.5px;color:var(--ink-3)}
 .tl .badge{white-space:nowrap}
+.tl-ul{list-style:none;margin-top:6px}
+.tl-ul li{position:relative;padding-left:14px;font-size:13.5px;color:var(--ink-2);margin-bottom:3px}
+.tl-ul li::before{content:'';position:absolute;left:2px;top:9px;width:5px;height:5px;border-radius:50%;background:var(--ink-4)}
 .b-grey{background:var(--surface-2);color:var(--ink-3)}
 
 /* AWARDS & GALLERY */
 .awards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.awards-2{grid-template-columns:repeat(2,1fr)}
+.awards-2 .shot-img{aspect-ratio:1200/849}
 .shot{overflow:hidden;cursor:zoom-in;display:flex;flex-direction:column}
 .shot-img{aspect-ratio:4/3;overflow:hidden;background:var(--surface-2);border-bottom:1px solid var(--line)}
 .shot-img img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
@@ -230,7 +235,7 @@ dialog.lb::backdrop{background:rgba(2,6,23,.88)}
   .wrap{padding:0 18px}
   .hero{padding:44px 0 40px}
   .hero h1{font-size:32px}
-  .skills,.tab-grid,.more,.awards{grid-template-columns:1fr}
+  .skills,.tab-grid,.more,.awards,.awards-2{grid-template-columns:1fr}
   .tl{grid-template-columns:1fr;gap:4px}
   .proj-body{padding:20px}
   .nav-right .btn{display:none}
@@ -293,7 +298,7 @@ dialog.lb::backdrop{background:rgba(2,6,23,.88)}
         <div class="ctas">
           <a class="btn btn-primary" href="#projects"><span lang="en">View projects</span><span lang="id">Lihat proyek</span> →</a>
           <a class="btn btn-ghost" href="#contact"><span lang="en">Contact me</span><span lang="id">Hubungi saya</span></a>
-          <button class="btn btn-ghost" type="button" onclick="window.print()"><span lang="en">Save as PDF</span><span lang="id">Simpan PDF</span></button>
+          <a class="btn btn-ghost" href="assets/cv/CV-Jonathan-Mangiring-Panggabean.pdf" target="_blank" rel="noopener">⤓ <span lang="en">Download CV</span><span lang="id">Unduh CV</span></a>
         </div>
         <div class="quick">
           <span>📍 Surabaya, Indonesia</span>
@@ -310,6 +315,8 @@ dialog.lb::backdrop{background:rgba(2,6,23,.88)}
           <div class="p" style="margin-top:8px">Out[1]:</div>
           <table>
             <tr><td>education</td><td><span lang="en">B.Sc. Data Science, Telkom University Surabaya</span><span lang="id">S1 Sains Data, Telkom University Surabaya</span></td></tr>
+            <tr><td>gpa</td><td>3.57 / 4.00</td></tr>
+            <tr><td>current</td><td><span lang="en">Research Intern @ CIRCLEST</span><span lang="id">Research Intern di CIRCLEST</span></td></tr>
             <tr><td>focus</td><td>NLP · Network Analysis · Machine Learning · BI</td></tr>
             <tr><td>stack</td><td>Python · SQL · Tableau · Power BI</td></tr>
             <tr><td>languages</td><td><span lang="en">Indonesian (native), English</span><span lang="id">Indonesia (native), Inggris</span></td></tr>
@@ -320,10 +327,10 @@ dialog.lb::backdrop{background:rgba(2,6,23,.88)}
     </div>
 
     <div class="kpis">
-      <div class="kpi rv"><div class="kpi-n">6<small>+</small></div><div class="kpi-l"><span lang="en">end-to-end data science projects</span><span lang="id">proyek data science end-to-end</span></div></div>
-      <div class="kpi rv"><div class="kpi-n">40K<small>+</small></div><div class="kpi-l"><span lang="en">customer reviews analyzed with NLP</span><span lang="id">ulasan pelanggan dianalisis dengan NLP</span></div></div>
-      <div class="kpi rv"><div class="kpi-n">8</div><div class="kpi-l"><span lang="en">public Tableau dashboards · 570+ views</span><span lang="id">dashboard Tableau publik · 570+ views</span></div></div>
-      <div class="kpi rv"><div class="kpi-n">2<small>×</small></div><div class="kpi-l"><span lang="en">competition finalist (incl. national data competition)</span><span lang="id">finalis kompetisi (termasuk kompetisi data nasional)</span></div></div>
+      <div class="kpi rv"><div class="kpi-n">3.57</div><div class="kpi-l"><span lang="en">GPA (out of 4.00) · B.Sc. Data Science</span><span lang="id">IPK (dari 4,00) · S1 Sains Data</span></div></div>
+      <div class="kpi rv"><div class="kpi-n">8<small>+</small></div><div class="kpi-l"><span lang="en">data science projects · 8 public Tableau dashboards</span><span lang="id">proyek data science · 8 dashboard Tableau publik</span></div></div>
+      <div class="kpi rv"><div class="kpi-n">2<small>×</small></div><div class="kpi-l"><span lang="en">competition finalist (incl. national dashboard competition)</span><span lang="id">finalis kompetisi (termasuk kompetisi dashboard nasional)</span></div></div>
+      <div class="kpi rv"><div class="kpi-n">ICDSG</div><div class="kpi-l"><span lang="en">author &amp; presenter · international conference 2026</span><span lang="id">author &amp; presenter · konferensi internasional 2026</span></div></div>
     </div>
   </div>
 </header>
@@ -341,14 +348,14 @@ dialog.lb::backdrop{background:rgba(2,6,23,.88)}
         <p lang="id">Saya mahasiswa <strong>S1 Sains Data di Telkom University Surabaya</strong> yang senang memahami <em>mengapa</em> data menunjukkan suatu hasil — bukan hanya <em>apa</em> hasilnya.</p>
         <p lang="en">My recent work combines <strong>Aspect-Based Sentiment Analysis (IndoBERT)</strong> and <strong>Social Network Analysis</strong> on Indonesian e-commerce data, plus <strong>quantitative factor research</strong> on the S&amp;P 500. I'm comfortable owning the full workflow: collecting data, cleaning it, modelling, validating, and presenting insights in <strong>Tableau / Power BI</strong>.</p>
         <p lang="id">Proyek terbaru saya menggabungkan <strong>Aspect-Based Sentiment Analysis (IndoBERT)</strong> dan <strong>Social Network Analysis</strong> pada data e-commerce Indonesia, serta <strong>riset faktor kuantitatif</strong> pada saham S&amp;P 500. Saya terbiasa mengerjakan seluruh alur kerja: mengumpulkan data, membersihkan, memodelkan, memvalidasi, hingga menyajikan insight di <strong>Tableau / Power BI</strong>.</p>
-        <p lang="en">Outside of projects, I'm a <strong>Statistics Agent at Pojok Statistik (BPS × Telkom University Surabaya)</strong>, mentored a machine-learning bootcamp, and contribute to student organizations and community service.</p>
-        <p lang="id">Di luar proyek, saya aktif sebagai <strong>Agen Statistik di Pojok Statistik (BPS × Telkom University Surabaya)</strong>, pernah menjadi mentor bootcamp machine learning, dan aktif di organisasi mahasiswa serta pengabdian masyarakat.</p>
+        <p lang="en">I'm currently a <strong>Research Intern at CIRCLEST, Telkom University</strong>, and a <strong>Statistics Agent at Pojok Statistik (BPS × Telkom University Surabaya)</strong>. In November 2026 I presented my research as an <strong>author and presenter at ICDSG 2026</strong>, an international conference on data science. I have also mentored a machine-learning bootcamp and contributed to student organizations and community service.</p>
+        <p lang="id">Saat ini saya menjadi <strong>Research Intern di CIRCLEST, Telkom University</strong>, sekaligus <strong>Agen Statistik di Pojok Statistik (BPS × Telkom University Surabaya)</strong>. Pada November 2026 saya mempresentasikan penelitian sebagai <strong>author dan presenter di ICDSG 2026</strong>, konferensi internasional bidang data science. Saya juga pernah menjadi mentor bootcamp machine learning serta aktif di organisasi mahasiswa dan pengabdian masyarakat.</p>
       </div>
       <div class="card rv">
         <div class="edu">
           <h3><span lang="en">Bachelor of Data Science (S1 Sains Data)</span><span lang="id">S1 Sains Data</span></h3>
           <div class="sch">Telkom University Surabaya</div>
-          <div class="meta">2024 — <span lang="en">present</span><span lang="id">sekarang</span></div>
+          <div class="meta">2024 — <span lang="en">present</span><span lang="id">sekarang</span> · <span lang="en">GPA</span><span lang="id">IPK</span> <b style="color:var(--ink)">3.57 / 4.00</b></div>
           <div class="cw-t"><span lang="en">Relevant coursework</span><span lang="id">Mata kuliah relevan</span></div>
           <div class="tags">
             <span class="tag"><span lang="en">Data Visualization</span><span lang="id">Visualisasi Data</span></span>
@@ -384,7 +391,7 @@ dialog.lb::backdrop{background:rgba(2,6,23,.88)}
       </div>
       <div class="card skill">
         <h3><span class="ic">ml</span>Machine Learning</h3>
-        <div class="tags"><span class="tag core">scikit-learn</span><span class="tag">TensorFlow / Keras</span><span class="tag">Transfer Learning (CNN)</span><span class="tag">Classification</span><span class="tag">Regression</span><span class="tag"><span lang="en">Model Evaluation</span><span lang="id">Evaluasi Model</span></span></div>
+        <div class="tags"><span class="tag core">scikit-learn</span><span class="tag core">PyTorch / TensorFlow</span><span class="tag">Transfer Learning (ResNet50, MobileNetV2)</span><span class="tag">Fine-Tuning</span><span class="tag">Grad-CAM</span><span class="tag">MCC · AUC-ROC</span></div>
       </div>
       <div class="card skill">
         <h3><span class="ic">nlp</span>NLP &amp; Network Analysis</h3>
@@ -400,7 +407,7 @@ dialog.lb::backdrop{background:rgba(2,6,23,.88)}
       </div>
       <div class="card skill">
         <h3><span class="ic">+</span><span lang="en">Statistics &amp; Other</span><span lang="id">Statistika &amp; Lainnya</span></h3>
-        <div class="tags"><span class="tag">EDA</span><span class="tag"><span lang="en">Hypothesis Testing</span><span lang="id">Uji Hipotesis</span></span><span class="tag">Backtesting</span><span class="tag">Figma</span><span class="tag">Public Speaking</span><span class="tag"><span lang="en">Teamwork</span><span lang="id">Kerja Tim</span></span></div>
+        <div class="tags"><span class="tag core">EDA</span><span class="tag"><span lang="en">Multiple Linear Regression</span><span lang="id">Regresi Linier Berganda</span></span><span class="tag">statsmodels</span><span class="tag">McNemar Test</span><span class="tag"><span lang="en">Descriptive Analysis</span><span lang="id">Analisis Deskriptif</span></span><span class="tag">Backtesting</span><span class="tag">Public Speaking</span></div>
       </div>
     </div>
   </div>
@@ -416,6 +423,45 @@ dialog.lb::backdrop{background:rgba(2,6,23,.88)}
     </div>
 
     <div class="proj-list">
+
+      <!-- P0: Scabies -->
+      <article class="card proj rv">
+        <div class="proj-fig svg" aria-hidden="true">
+          <svg viewBox="0 0 320 210" width="100%" style="max-width:320px;padding:16px" font-family="JetBrains Mono, monospace" font-size="10.5">
+            <text x="10" y="16" fill="#64748b">two-stage fine-tuning</text>
+            <g text-anchor="middle">
+              <rect x="10" y="28" width="86" height="40" rx="7" fill="#fff" stroke="#cbd5e1"/><text x="53" y="46" fill="#0f172a">1,725</text><text x="53" y="59" fill="#64748b">skin images</text>
+              <rect x="117" y="28" width="86" height="40" rx="7" fill="#e6f6f4" stroke="#14b8a6"/><text x="160" y="46" fill="#0f766e">stage 1</text><text x="160" y="59" fill="#64748b">train head</text>
+              <rect x="224" y="28" width="86" height="40" rx="7" fill="#e6f6f4" stroke="#14b8a6"/><text x="267" y="46" fill="#0f766e">stage 2</text><text x="267" y="59" fill="#64748b">Auto-RGN</text>
+            </g>
+            <g stroke="#64748b" stroke-width="1.4"><path d="M96 48H117"/><path d="M203 48H224"/></g>
+            <text x="10" y="104" fill="#0f172a">Recall</text>
+            <rect x="80" y="95" width="200" height="12" rx="6" fill="#e2e8f0"/><rect x="80" y="95" width="180.4" height="12" rx="6" fill="#14b8a6"/>
+            <text x="286" y="105" fill="#0f766e">0.90</text>
+            <text x="10" y="134" fill="#0f172a">MCC</text>
+            <rect x="80" y="125" width="200" height="12" rx="6" fill="#e2e8f0"/><rect x="80" y="125" width="157.5" height="12" rx="6" fill="#1d4ed8"/>
+            <text x="286" y="135" fill="#1d4ed8">0.79</text>
+            <text x="10" y="176" fill="#64748b">ResNet50 · MobileNetV2 · Grad-CAM</text>
+          </svg>
+        </div>
+        <div class="proj-body">
+          <div class="proj-top"><span class="badge b-ml">Deep Learning · Medical Imaging</span><span class="badge b-grey">📄 <span lang="en">Research manuscript</span><span lang="id">Manuskrip riset</span></span><span class="yr">Feb — Jun</span></div>
+          <h3 class="cap"><span lang="en">Scabies Classification using Two-Stage Fine-Tuning</span><span lang="id">Klasifikasi Scabies dengan Two-Stage Fine-Tuning</span></h3>
+          <p class="sum"><span lang="en">Can a model reliably detect scabies from skin photos? I compared transfer-learning strategies on medical images and tested an automatic fine-tuning method against the best manual setup.</span><span lang="id">Bisakah model mendeteksi scabies dari foto kulit secara andal? Saya membandingkan strategi transfer learning pada citra medis dan menguji metode fine-tuning otomatis terhadap konfigurasi manual terbaik.</span></p>
+          <div class="res-t"><span lang="en">What I did &amp; results</span><span lang="id">Yang saya kerjakan &amp; hasil</span></div>
+          <ul class="res">
+            <li lang="en">Classified <b>1,725 SkinDisNet images</b> with transfer learning on <b>ResNet50 and MobileNetV2</b>.</li>
+            <li lang="id">Mengklasifikasikan <b>1.725 citra SkinDisNet</b> dengan transfer learning <b>ResNet50 dan MobileNetV2</b>.</li>
+            <li lang="en">Reached <b>MCC 0.7875 and recall 0.9020</b> with the Auto-RGN method — on par with the best manual configuration.</li>
+            <li lang="id">Mencapai <b>MCC 0,7875 dan recall 0,9020</b> dengan metode Auto-RGN — setara konfigurasi manual terbaik.</li>
+            <li lang="en">Wrote a manuscript for publication in <b>Jurnal Ilmu Komputer dan Informasi (JIKI)</b>.</li>
+            <li lang="id">Menulis manuskrip untuk publikasi di <b>Jurnal Ilmu Komputer dan Informasi (JIKI)</b>.</li>
+          </ul>
+          <div class="proj-foot">
+            <div class="tags"><span class="tag">Python</span><span class="tag">PyTorch / TensorFlow</span><span class="tag">ResNet50</span><span class="tag">MobileNetV2</span><span class="tag">Grad-CAM</span><span class="tag">McNemar Test</span></div>
+          </div>
+        </div>
+      </article>
 
       <!-- P1 -->
       <article class="card proj rv">
@@ -492,17 +538,50 @@ dialog.lb::backdrop{background:rgba(2,6,23,.88)}
         <div class="proj-body">
           <div class="proj-top"><span class="badge b-bi">BI · Dashboard</span><span class="badge b-grey">🏆 <span lang="en">National finalist</span><span lang="id">Finalis nasional</span></span><span class="yr">2025</span></div>
           <h3 class="cap"><span lang="en">Optimizing Satisfaction &amp; Sales — E-Commerce Dashboard</span><span lang="id">Optimizing Satisfaction &amp; Sales — Dashboard E-Commerce</span></h3>
-          <p class="sum"><span lang="en">A Tableau data story built for the SSDC national data competition (Sebelas Maret Statistics Fair 2025), where our team reached the finals.</span><span lang="id">Data story di Tableau yang dibuat untuk kompetisi data nasional SSDC (Sebelas Maret Statistics Fair 2025), di mana tim kami lolos ke babak final.</span></p>
+          <p class="sum"><span lang="en">An interactive Tableau data story built for the Statistics Dashboard Competition (SSDC) at Sebelas Maret Statistics Fair 2025, where our team reached the national finals.</span><span lang="id">Data story interaktif di Tableau untuk Statistics Dashboard Competition (SSDC) di Sebelas Maret Statistics Fair 2025, di mana tim kami lolos ke final nasional.</span></p>
           <div class="res-t"><span lang="en">What I did &amp; results</span><span lang="id">Yang saya kerjakan &amp; hasil</span></div>
           <ul class="res">
-            <li lang="en">Structured the analysis as business questions: <b>what sells best, who pays and how much, how fast orders arrive, where &amp; when customers buy, and what they say</b>.</li>
-            <li lang="id">Menyusun analisis sebagai pertanyaan bisnis: <b>produk apa yang paling laku, siapa yang membayar dan berapa, seberapa cepat pesanan tiba, di mana &amp; kapan pelanggan membeli, dan apa kata mereka</b>.</li>
+            <li lang="en">Built <b>9 visualizations</b> from a multi-table e-commerce dataset, structured as business questions: what sells best, who pays and how, how fast orders arrive, where &amp; when customers buy.</li>
+            <li lang="id">Membangun <b>9 visualisasi</b> dari dataset e-commerce multi-tabel, disusun sebagai pertanyaan bisnis: produk apa yang paling laku, siapa yang membayar dan caranya, seberapa cepat pesanan tiba, di mana &amp; kapan pelanggan membeli.</li>
+            <li lang="en">Identified <b>São Paulo as the top sales hub</b> and <b>credit cards as the dominant payment method (78.34%)</b>.</li>
+            <li lang="id">Mengidentifikasi <b>São Paulo sebagai pusat penjualan tertinggi</b> dan <b>dominasi kartu kredit sebagai metode pembayaran (78,34%)</b>.</li>
             <li lang="en">My most-viewed public dashboard (<b>190+ views</b>).</li>
             <li lang="id">Dashboard publik saya yang paling banyak dilihat (<b>190+ views</b>).</li>
           </ul>
           <div class="proj-foot">
             <div class="tags"><span class="tag">Tableau</span><span class="tag">Data Storytelling</span><span class="tag">Dashboard Design</span></div>
             <div class="links"><a class="chip-link" href="https://public.tableau.com/app/profile/jonathan.panggabean/viz/SSDCWorkbook_17530292297530/Story1" target="_blank" rel="noopener"><span lang="en">Open dashboard</span><span lang="id">Buka dashboard</span> ↗</a></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- P4b: House price -->
+      <article class="card proj rv">
+        <div class="proj-fig svg" aria-hidden="true">
+          <svg viewBox="0 0 320 210" width="100%" style="max-width:320px;padding:16px" font-family="JetBrains Mono, monospace" font-size="10.5">
+            <path d="M34 20V176H306" stroke="#94a3b8" fill="none"/>
+            <text x="12" y="100" fill="#64748b" transform="rotate(-90 12 100)" text-anchor="middle">price</text>
+            <text x="170" y="196" fill="#64748b" text-anchor="middle">land / building area · location</text>
+            <g fill="#14b8a6" fill-opacity=".75">
+              <circle cx="52" cy="160" r="4"/><circle cx="66" cy="150" r="4"/><circle cx="78" cy="156" r="4"/><circle cx="92" cy="138" r="4"/><circle cx="104" cy="142" r="4"/><circle cx="118" cy="124" r="4"/><circle cx="130" cy="130" r="4"/><circle cx="146" cy="112" r="4"/><circle cx="158" cy="118" r="4"/><circle cx="172" cy="98" r="4"/><circle cx="186" cy="104" r="4"/><circle cx="198" cy="88" r="4"/><circle cx="214" cy="80" r="4"/><circle cx="226" cy="86" r="4"/><circle cx="240" cy="66" r="4"/><circle cx="256" cy="70" r="4"/><circle cx="270" cy="52" r="4"/><circle cx="286" cy="44" r="4"/>
+            </g>
+            <path d="M44 162L296 40" stroke="#1d4ed8" stroke-width="2"/>
+            <rect x="46" y="24" width="96" height="24" rx="6" fill="#e8eefc"/><text x="94" y="40" text-anchor="middle" fill="#1d4ed8">R² = 0.876</text>
+          </svg>
+        </div>
+        <div class="proj-body">
+          <div class="proj-top"><span class="badge b-ml">Statistics · Regression</span><span class="badge b-grey">🏆 <span lang="en">Finalist PIMTUS</span><span lang="id">Finalis PIMTUS</span></span><span class="yr">Jun 2024</span></div>
+          <h3 class="cap"><span lang="en">House Price Prediction using Multiple Linear Regression</span><span lang="id">Prediksi Harga Rumah dengan Regresi Linier Berganda</span></h3>
+          <p class="sum"><span lang="en">A scientific paper for the Student Scientific Week (PIMTUS) at Telkom University Surabaya, which reached the finals: how do location and land/building size drive house prices?</span><span lang="id">Karya tulis ilmiah untuk Pekan Ilmiah Mahasiswa (PIMTUS) Telkom University Surabaya yang lolos ke final: seberapa besar pengaruh lokasi serta luas tanah/bangunan terhadap harga rumah?</span></p>
+          <div class="res-t"><span lang="en">What I did &amp; results</span><span lang="id">Yang saya kerjakan &amp; hasil</span></div>
+          <ul class="res">
+            <li lang="en">Built a multiple linear regression model in Python (NumPy, statsmodels) with <b>R² = 0.876</b>.</li>
+            <li lang="id">Membangun model regresi linier berganda dengan Python (NumPy, statsmodels) dengan <b>R² = 0,876</b>.</li>
+            <li lang="en">Turned the results into <b>land-use policy recommendations</b> for sustainable urban development.</li>
+            <li lang="id">Mengubah hasil analisis menjadi <b>rekomendasi kebijakan penggunaan lahan</b> untuk pembangunan kota berkelanjutan.</li>
+          </ul>
+          <div class="proj-foot">
+            <div class="tags"><span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">statsmodels</span><span class="tag">Regression</span></div>
           </div>
         </div>
       </article>
@@ -542,44 +621,16 @@ dialog.lb::backdrop{background:rgba(2,6,23,.88)}
           </div>
         </div>
       </article>
-
-      <!-- P6 -->
-      <article class="card proj rv">
-        <div class="proj-fig svg" aria-hidden="true">
-          <svg viewBox="0 0 320 200" width="100%" style="max-width:320px;padding:16px" font-family="JetBrains Mono, monospace" font-size="10.5">
-            <rect x="14" y="30" width="96" height="96" rx="10" fill="#fff" stroke="#cbd5e1"/>
-            <text x="62" y="88" text-anchor="middle" font-size="40">🐶</text>
-            <path d="M118 78H140" stroke="#64748b" stroke-width="1.4"/>
-            <rect x="140" y="58" width="44" height="40" rx="7" fill="#e6f6f4" stroke="#14b8a6"/><text x="162" y="75" text-anchor="middle" fill="#0f766e">Res</text><text x="162" y="88" text-anchor="middle" fill="#0f766e">Net</text>
-            <path d="M184 78H200" stroke="#64748b" stroke-width="1.4"/>
-            <g fill="#0f172a"><text x="204" y="44">beagle</text><text x="204" y="80">basset</text><text x="204" y="116">boxer</text></g>
-            <rect x="204" y="50" width="100" height="8" rx="4" fill="#e2e8f0"/><rect x="204" y="50" width="86" height="8" rx="4" fill="#14b8a6"/>
-            <rect x="204" y="86" width="100" height="8" rx="4" fill="#e2e8f0"/><rect x="204" y="86" width="22" height="8" rx="4" fill="#94a3b8"/>
-            <rect x="204" y="122" width="100" height="8" rx="4" fill="#e2e8f0"/><rect x="204" y="122" width="9" height="8" rx="4" fill="#94a3b8"/>
-            <text x="14" y="168" fill="#64748b">top-3 predictions + confidence</text>
-          </svg>
-        </div>
-        <div class="proj-body">
-          <div class="proj-top"><span class="badge b-ml">Deep Learning · Computer Vision</span><span class="yr">2025</span></div>
-          <h3 class="cap">CatXDog — Pet Breed Classifier Web App</h3>
-          <p class="sum"><span lang="en">Upload a photo, get the cat or dog breed. A Streamlit web app powered by a ResNet101 model trained with transfer learning.</span><span lang="id">Unggah foto, dapatkan ras kucing atau anjingnya. Aplikasi web Streamlit dengan model ResNet101 yang dilatih menggunakan transfer learning.</span></p>
-          <div class="res-t"><span lang="en">What I did &amp; results</span><span lang="id">Yang saya kerjakan &amp; hasil</span></div>
-          <ul class="res">
-            <li lang="en">Shows the <b>top-3 predicted breeds with confidence scores</b> and a short description of each breed.</li>
-            <li lang="id">Menampilkan <b>3 prediksi ras teratas beserta confidence score</b> dan deskripsi singkat tiap ras.</li>
-            <li lang="en">Took a trained model all the way to a usable, deployable app (preprocessing, inference, UI).</li>
-            <li lang="id">Membawa model yang sudah dilatih hingga menjadi aplikasi yang siap pakai (preprocessing, inferensi, UI).</li>
-          </ul>
-          <div class="proj-foot">
-            <div class="tags"><span class="tag">Python</span><span class="tag">TensorFlow</span><span class="tag">ResNet101</span><span class="tag">Transfer Learning</span><span class="tag">Streamlit</span></div>
-            <div class="links"><a class="chip-link" href="https://github.com/JonathanMangiring/dog-breed-classifier" target="_blank" rel="noopener">GitHub ↗</a></div>
-          </div>
-        </div>
-      </article>
     </div>
 
     <h3 class="more-t rv"><span lang="en">More projects</span><span lang="id">Proyek lainnya</span></h3>
     <div class="more">
+      <div class="card mini rv">
+        <div class="proj-top"><span class="badge b-ml">Computer Vision</span><span class="yr">2025</span></div>
+        <h4>CatXDog — <span lang="en">Pet Breed Classifier App</span><span lang="id">Aplikasi Klasifikasi Ras Hewan</span></h4>
+        <p><span lang="en">Streamlit web app: upload a photo and get the top-3 predicted cat/dog breeds with confidence scores. ResNet101 with transfer learning.</span><span lang="id">Aplikasi web Streamlit: unggah foto, dapatkan 3 prediksi ras kucing/anjing teratas beserta confidence score. ResNet101 dengan transfer learning.</span></p>
+        <div class="links"><a class="chip-link" href="https://github.com/JonathanMangiring/dog-breed-classifier" target="_blank" rel="noopener">GitHub ↗</a></div>
+      </div>
       <div class="card mini rv">
         <div class="proj-top"><span class="badge b-bi">Data Visualization</span><span class="yr">2025</span></div>
         <h4><span lang="en">Infographic — IoT Microgrids for a Greener Indonesia</span><span lang="id">Infografis — Microgrid IoT untuk Indonesia Hijau</span></h4>
@@ -656,14 +707,15 @@ dialog.lb::backdrop{background:rgba(2,6,23,.88)}
       <h2><span lang="en">Experience &amp; organizations</span><span lang="id">Pengalaman &amp; organisasi</span></h2>
     </div>
     <div class="timeline">
-      <div class="tl rv"><div class="tl-d">Nov 2025 — <span lang="en">Present</span><span lang="id">Sekarang</span></div><div><h4><span lang="en">Statistics Agent</span><span lang="id">Agen Statistik</span></h4><div class="org">Pojok Statistik — BPS (Statistics Indonesia) × Telkom University Surabaya</div></div><span class="badge b-ml"><span lang="en">Data · Active</span><span lang="id">Data · Aktif</span></span></div>
-      <div class="tl rv"><div class="tl-d">May 2025</div><div><h4>Mentor — Dolanan Data Batch 5</h4><div class="org"><span lang="en">"Machine Learning for Social Good" bootcamp · HIMASDATA Telkom University Surabaya</span><span lang="id">Bootcamp "Machine Learning for Social Good" · HIMASDATA Telkom University Surabaya</span></div></div><span class="badge b-ml"><span lang="en">Data · Teaching</span><span lang="id">Data · Mentor</span></span></div>
-      <div class="tl rv"><div class="tl-d">Sep — Nov 2025</div><div><h4><span lang="en">Administrative Assistant</span><span lang="id">Asisten Administrasi</span></h4><div class="org"><span lang="en">Community Service "Data Science for Society" — SMK Antartika 1 Sidoarjo</span><span lang="id">Pengabdian Masyarakat "Sains Data untuk Masyarakat" — SMK Antartika 1 Sidoarjo</span></div></div><span class="badge b-bi"><span lang="en">Community</span><span lang="id">Sosial</span></span></div>
-      <div class="tl rv"><div class="tl-d">Mar — Sep 2025</div><div><h4><span lang="en">Research &amp; Technology Staff</span><span lang="id">Staff Riset &amp; Teknologi</span></h4><div class="org"><span lang="en">Student Executive Board (BEM KEMA) — Telkom University Surabaya</span><span lang="id">BEM KEMA Telkom University Surabaya</span></div></div><span class="badge b-grey"><span lang="en">Organization</span><span lang="id">Organisasi</span></span></div>
-      <div class="tl rv"><div class="tl-d">Sep — Nov 2025</div><div><h4><span lang="en">Secretary &amp; Treasurer</span><span lang="id">Sekretaris &amp; Bendahara</span></h4><div class="org"><span lang="en">TUS Cultural Festival</span><span lang="id">Festival Budaya TUS</span></div></div><span class="badge b-grey"><span lang="en">Committee</span><span lang="id">Kepanitiaan</span></span></div>
-      <div class="tl rv"><div class="tl-d">Jul 2025</div><div><h4><span lang="en">Event Division Member</span><span lang="id">Anggota Divisi Acara</span></h4><div class="org"><span lang="en">New Student Orientation Training (DIKLAT PKKMB) — TUS</span><span lang="id">DIKLAT PKKMB TUS</span></div></div><span class="badge b-grey"><span lang="en">Committee</span><span lang="id">Kepanitiaan</span></span></div>
-      <div class="tl rv"><div class="tl-d">Jun — Jul 2025</div><div><h4><span lang="en">Public Relations Member</span><span lang="id">Anggota Humas</span></h4><div class="org">Telxplore — TUS</div></div><span class="badge b-grey"><span lang="en">Committee</span><span lang="id">Kepanitiaan</span></span></div>
-      <div class="tl rv"><div class="tl-d">May 2025</div><div><h4><span lang="en">Public Relations Member</span><span lang="id">Anggota Humas</span></h4><div class="org">KMS Volunteer</div></div><span class="badge b-grey">Volunteer</span></div>
+      <div class="tl rv"><div class="tl-d"><span lang="en">Aug 2026 — Present</span><span lang="id">Agu 2026 — Sekarang</span></div><div><h4>Research Intern</h4><div class="org">CIRCLEST — Telkom University</div><ul class="tl-ul"><li lang="en">Research on consumer motivation, barriers and risk perception toward preloved fashion through social-media conversation and key-actor analysis.</li><li lang="id">Meriset motivasi, hambatan, dan persepsi risiko konsumen terhadap fashion preloved melalui analisis percakapan media sosial dan aktor kunci.</li><li lang="en">Literature review on Aspect-Based Sentiment Analysis (ABSA) and Social Network Analysis (SNA) to identify research gaps.</li><li lang="id">Melakukan tinjauan literatur ABSA dan SNA untuk mengidentifikasi research gap dan pendekatan penelitian.</li><li lang="en">Evaluated marketplace review datasets and coordinated data-collection strategy for a manuscript targeting a Scopus-indexed journal.</li><li lang="id">Mengevaluasi dataset ulasan marketplace dan berkoordinasi dalam strategi pengumpulan data untuk manuskrip yang ditargetkan ke jurnal terindeks Scopus.</li></ul></div><span class="badge b-ml"><span lang="en">Research · Active</span><span lang="id">Riset · Aktif</span></span></div>
+      <div class="tl rv"><div class="tl-d"><span lang="en">Nov 2025 — Present</span><span lang="id">Nov 2025 — Sekarang</span></div><div><h4><span lang="en">Statistics Agent</span><span lang="id">Agen Statistik</span></h4><div class="org"><span lang="en">Pojok Statistik — BPS (Statistics Indonesia) × Telkom University Surabaya</span><span lang="id">Pojok Statistik — BPS × Telkom University Surabaya</span></div><ul class="tl-ul"><li lang="en">Provide statistical data access and consultation services to users.</li><li lang="id">Memberikan layanan akses dan konsultasi data statistik kepada pengguna.</li><li lang="en">Process and present data as visualizations and concise summaries.</li><li lang="id">Mengolah dan menyajikan data dalam bentuk visualisasi dan ringkasan informatif.</li><li lang="en">Support dissemination and use of official statistics for academic and research needs.</li><li lang="id">Mendukung diseminasi dan pemanfaatan data untuk kebutuhan akademik dan riset.</li></ul></div><span class="badge b-ml"><span lang="en">Data · Active</span><span lang="id">Data · Aktif</span></span></div>
+      <div class="tl rv"><div class="tl-d"><span lang="en">May 2025</span><span lang="id">Mei 2025</span></div><div><h4>Mentor — Dolanan Data Batch 5</h4><div class="org"><span lang="en">"Machine Learning for Social Good" bootcamp · HIMASDATA Telkom University Surabaya</span><span lang="id">Bootcamp "Machine Learning for Social Good" · HIMASDATA Telkom University Surabaya</span></div><ul class="tl-ul"></ul></div><span class="badge b-ml"><span lang="en">Data · Teaching</span><span lang="id">Data · Mentor</span></span></div>
+      <div class="tl rv"><div class="tl-d">Sep — Nov 2025</div><div><h4><span lang="en">Secretary &amp; Treasurer</span><span lang="id">Sekretaris &amp; Bendahara</span></h4><div class="org"><span lang="en">TUS Cultural Festival</span><span lang="id">Festival Budaya TUS</span></div><ul class="tl-ul"><li lang="en">Managed administration: attendance, records, official letters and documentation.</li><li lang="id">Mengelola administrasi kegiatan: pendataan, absensi, penyusunan surat, dan dokumentasi.</li><li lang="en">Prepared and tracked the event budget and kept financial reports in order.</li><li lang="id">Menyusun dan mencatat anggaran kegiatan serta memastikan laporan keuangan tersusun rapi.</li></ul></div><span class="badge b-grey"><span lang="en">Committee</span><span lang="id">Kepanitiaan</span></span></div>
+      <div class="tl rv"><div class="tl-d">Sep — Nov 2025</div><div><h4><span lang="en">Administrative Assistant</span><span lang="id">Asisten Administrasi</span></h4><div class="org"><span lang="en">Community Service "Data Science for Society" — SMK Antartika 1 Sidoarjo</span><span lang="id">Pengabdian Masyarakat "Sains Data untuk Masyarakat" — SMK Antartika 1 Sidoarjo</span></div><ul class="tl-ul"><li lang="en">Managed participant data, attendance and documentation; supported preparation and reporting of school activities.</li><li lang="id">Mengelola pendataan, absensi, dan dokumentasi; mendukung persiapan dan laporan kegiatan di sekolah.</li></ul></div><span class="badge b-bi"><span lang="en">Community</span><span lang="id">Sosial</span></span></div>
+      <div class="tl rv"><div class="tl-d">Mar — Sep 2025</div><div><h4><span lang="en">Research &amp; Technology Staff</span><span lang="id">Staff Riset &amp; Teknologi</span></h4><div class="org"><span lang="en">Student Executive Board (BEM KEMA) — Telkom University Surabaya</span><span lang="id">BEM KEMA Telkom University Surabaya</span></div><ul class="tl-ul"><li lang="en">Supported the research &amp; technology ministry's work programs.</li><li lang="id">Membantu pelaksanaan program kerja kementerian riset dan teknologi.</li></ul></div><span class="badge b-grey"><span lang="en">Organization</span><span lang="id">Organisasi</span></span></div>
+      <div class="tl rv"><div class="tl-d">Jul 2025</div><div><h4><span lang="en">Event Division Member</span><span lang="id">Anggota Divisi Acara</span></h4><div class="org"><span lang="en">New Student Orientation Training (DIKLAT PKKMB) — TUS</span><span lang="id">DIKLAT PKKMB TUS</span></div><ul class="tl-ul"><li lang="en">Prepared the event rundown and managed speaker logistics.</li><li lang="id">Menyusun rundown acara dan mengelola kebutuhan logistik narasumber.</li></ul></div><span class="badge b-grey"><span lang="en">Committee</span><span lang="id">Kepanitiaan</span></span></div>
+      <div class="tl rv"><div class="tl-d">Jun — Jul 2025</div><div><h4><span lang="en">Public Relations Member</span><span lang="id">Anggota Humas</span></h4><div class="org">Telxplore — TUS</div><ul class="tl-ul"><li lang="en">Secured sponsors and media partners; handled external communication for publicity.</li><li lang="id">Mencari dan menjalin kerja sama dengan sponsor dan media partner; berkomunikasi dengan pihak eksternal untuk publikasi.</li></ul></div><span class="badge b-grey"><span lang="en">Committee</span><span lang="id">Kepanitiaan</span></span></div>
+      <div class="tl rv"><div class="tl-d"><span lang="en">May 2025</span><span lang="id">Mei 2025</span></div><div><h4><span lang="en">Public Relations Member</span><span lang="id">Anggota Humas</span></h4><div class="org">KMS Volunteer</div><ul class="tl-ul"><li lang="en">Managed external communication and helped create publicity materials.</li><li lang="id">Mengelola komunikasi eksternal dan membantu pembuatan materi publikasi.</li></ul></div><span class="badge b-grey">Volunteer</span></div>
     </div>
   </div>
 </section>
@@ -676,14 +728,27 @@ dialog.lb::backdrop{background:rgba(2,6,23,.88)}
       <h2><span lang="en">Awards &amp; certificates</span><span lang="id">Penghargaan &amp; sertifikat</span></h2>
       <p><span lang="en">Click a certificate to view it in full size.</span><span lang="id">Klik sertifikat untuk melihat ukuran penuh.</span></p>
     </div>
+    <h3 class="sub-h rv" style="margin-top:0;margin-bottom:16px"><span lang="en">International conference</span><span lang="id">Konferensi internasional</span></h3>
+    <div class="awards awards-2">
+      <figure class="card shot rv" data-lb>
+        <div class="shot-img"><img src="assets/img/cert-icdsg-presenter.jpg" alt="ICDSG 2026 presenter certificate" loading="lazy"></div>
+        <figcaption class="shot-c cap"><h4>🎤 <span lang="en">Presenter — ICDSG 2026</span><span lang="id">Presenter — ICDSG 2026</span></h4><p><span lang="en">2nd International Conference on Data Science and Geoinformatics · INABIMS · Nov 25–27, 2026</span><span lang="id">2nd International Conference on Data Science and Geoinformatics · INABIMS · 25–27 Nov 2026</span></p></figcaption>
+      </figure>
+      <figure class="card shot rv" data-lb>
+        <div class="shot-img"><img src="assets/img/cert-icdsg-author.jpg" alt="ICDSG 2026 author certificate" loading="lazy"></div>
+        <figcaption class="shot-c cap"><h4>📄 <span lang="en">Author — ICDSG 2026</span><span lang="id">Author — ICDSG 2026</span></h4><p><span lang="en">Co-authored with Amalia Nur Alifah and Sulthan Rafif · INABIMS · 2026</span><span lang="id">Bersama Amalia Nur Alifah dan Sulthan Rafif · INABIMS · 2026</span></p></figcaption>
+      </figure>
+    </div>
+
+    <h3 class="sub-h rv" style="margin-bottom:16px"><span lang="en">Competitions &amp; mentoring</span><span lang="id">Kompetisi &amp; mentoring</span></h3>
     <div class="awards">
       <figure class="card shot rv" data-lb>
         <div class="shot-img"><img src="assets/img/cert-ssdc.jpg" alt="SSDC finalist certificate" loading="lazy"></div>
-        <figcaption class="shot-c cap"><h4>🏆 <span lang="en">Finalist — SSDC National Data Competition</span><span lang="id">Finalis — Kompetisi Data Nasional SSDC</span></h4><p>Sebelas Maret Statistics Fair · Universitas Sebelas Maret · 2025</p></figcaption>
+        <figcaption class="shot-c cap"><h4>🏆 <span lang="en">Finalist — Statistics Dashboard Competition (SSDC)</span><span lang="id">Finalis — Statistics Dashboard Competition (SSDC)</span></h4><p>Sebelas Maret Statistics Fair · Universitas Sebelas Maret · 2025</p></figcaption>
       </figure>
       <figure class="card shot rv" data-lb>
-        <div class="shot-img"><img src="assets/img/cert-pimtus.jpg" alt="PIM 2024 finalist certificate" loading="lazy"></div>
-        <figcaption class="shot-c cap"><h4>🏆 <span lang="en">Finalist — Student Scientific Paper Competition (PIM 2024)</span><span lang="id">Finalis — Lomba Karya Tulis Ilmiah (PIM 2024)</span></h4><p>Telkom University Surabaya · 2024</p></figcaption>
+        <div class="shot-img"><img src="assets/img/cert-pimtus.jpg" alt="PIMTUS 2024 finalist certificate" loading="lazy"></div>
+        <figcaption class="shot-c cap"><h4>🏆 <span lang="en">Finalist — PIMTUS 2024 Scientific Paper Competition</span><span lang="id">Finalis — Lomba Karya Tulis Ilmiah PIMTUS 2024</span></h4><p>Telkom University Surabaya · 2024</p></figcaption>
       </figure>
       <figure class="card shot rv" data-lb>
         <div class="shot-img"><img src="assets/img/cert-mentor-dolanan-data.jpg" alt="Dolanan Data mentor certificate" loading="lazy"></div>
@@ -712,6 +777,7 @@ dialog.lb::backdrop{background:rgba(2,6,23,.88)}
       <p><span lang="en">I'm looking for a <b>data science / data analyst internship</b> and am happy to discuss projects or collaborations. I usually reply within 24 hours.</span><span lang="id">Saya sedang mencari <b>kesempatan magang data science / data analyst</b> dan terbuka untuk diskusi proyek maupun kolaborasi. Biasanya saya membalas dalam 24 jam.</span></p>
     </div>
     <div class="c-list rv">
+      <a class="card c-item" href="assets/cv/CV-Jonathan-Mangiring-Panggabean.pdf" target="_blank" rel="noopener"><span>cv</span><span><span lang="en">Download CV (PDF)</span><span lang="id">Unduh CV (PDF)</span></span><span>⤓</span></a>
       <a class="card c-item" href="mailto:jojomangiring@gmail.com"><span>email</span><span>jojomangiring@gmail.com</span><span>↗</span></a>
       <a class="card c-item" href="https://www.linkedin.com/in/jonathannmangiring/" target="_blank" rel="noopener"><span>linkedin</span><span>in/jonathannmangiring</span><span>↗</span></a>
       <a class="card c-item" href="https://github.com/JonathanMangiring" target="_blank" rel="noopener"><span>github</span><span>JonathanMangiring</span><span>↗</span></a>
