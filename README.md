@@ -1,4 +1,4 @@
-# Jonathan Mangiring Panggabean — Data Science Portfolio
+# Jonathan Mangiring Panggabean - Data Science Portfolio
 
 **🔗 Live site: [jonathanmangiring.vercel.app](https://jonathanmangiring.vercel.app)**
 
@@ -28,11 +28,11 @@ The site is bilingual (**English / Bahasa Indonesia**, switchable in the top-rig
 
 | Project | Highlights | Code |
 |---|---|---|
-| **Scabies Classification using Two-Stage Fine-Tuning** | ResNet50 and MobileNetV2 on 1,725 skin images; MCC 0.7875, recall 0.9020; manuscript for JIKI | — |
+| **Scabies Classification using Two-Stage Fine-Tuning** | ResNet50 and MobileNetV2 on 1,725 skin images; MCC 0.7875, recall 0.9020; manuscript for JIKI | - |
 | **Preloved Fashion: Network & Sentiment Research** | Scraped 8.5K+ products and reviews; Louvain found 507 communities and 236 KOLs; compared 4 classifiers | [repo](https://github.com/JonathanMangiring/preloved-sna-absa) |
 | **Tokopedia Aspect Co-occurrence Network** | IndoBERT ABSA on ~40.6K reviews; delivery and service are the main complaint hotspots | [repo](https://github.com/JonathanMangiring/aspect-cooccurrence-network) |
 | **E-Commerce Satisfaction & Sales Dashboard** | Tableau story with 9 visualizations; **finalist, SSDC 2025** (national) | [viz](https://public.tableau.com/app/profile/jonathan.panggabean/viz/SSDCWorkbook_17530292297530/Story1) |
-| **House Price Prediction (Multiple Linear Regression)** | R² = 0.876 with statsmodels; **finalist, PIMTUS 2024** | — |
+| **House Price Prediction (Multiple Linear Regression)** | R² = 0.876 with statsmodels; **finalist, PIMTUS 2024** | - |
 | **S&P 500 Momentum & Low-Volatility Factor Research** | 503 stocks over 2015–2026; IC analysis, robustness checks, transaction costs | [repo](https://github.com/JonathanMangiring/sp500-factor-research) |
 | **Erigo Store Pricing & Discount Pipeline** | Scraper, ETL and SQLite; 95.5% of products on discount, 43.2% average discount | [repo](https://github.com/JonathanMangiring/erigo-data-pipeline) |
 
