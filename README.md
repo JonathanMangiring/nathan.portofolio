@@ -16,12 +16,14 @@ The site is bilingual (**English / Bahasa Indonesia**, switchable in the top-rig
 
 | Section | Contents |
 |---|---|
-| **Overview** | Who I am, GPA, current role, availability, and a downloadable CV |
-| **Skills** | Python, SQL, machine learning, NLP and network analysis, Tableau / Power BI, data engineering, statistics |
+| **Hero** | Animated network graph of skill clusters, typewriter headline, CV download (EN / ID) |
+| **About** | Who I am, GPA, current roles, contact details |
+| **Experience** | CIRCLEST research internship, BPS Statistical Agent, Pawly Glitch (student business, CEO) |
 | **Projects** | 7 featured data science projects with the problem, what I did, and the key results |
 | **Dashboards** | 6 interactive Tableau Public dashboards |
-| **Experience** | Research internship, BPS Statistics Agent, mentoring, organizations and community service |
-| **Awards** | ICDSG 2026 author and presenter, national competition finalist certificates |
+| **Skills** | Programming, machine learning, deep learning, NLP & network analysis, statistics, visualization |
+| **Leadership** | Organizational experience: budgets, teams, sponsors and fundraising |
+| **Recognition** | ICDSG 2026 author and presenter, national competition finalist certificates, mentoring |
 | **Contact** | Email, LinkedIn, GitHub, Tableau, CV download |
 
 ## Featured projects
@@ -40,6 +42,7 @@ The site is bilingual (**English / Bahasa Indonesia**, switchable in the top-rig
 
 - **Plain HTML, CSS and JavaScript** in a single `index.html` file, with no framework and no build step.
 - **Bilingual content:** every text appears in both languages (`lang="en"` / `lang="id"`), and a toggle shows one of them. The visitor's choice is remembered.
+- **Dark, graph-inspired design:** the hero is a `<canvas>` network of skill clusters that drifts and reacts to the cursor, and pauses when it is off screen.
 - **Responsive** for desktop, tablet and mobile, with a lightbox for certificates and charts.
 - **Hosted on [Vercel](https://vercel.com).** Every push to `main` deploys the site automatically.
 
@@ -47,7 +50,7 @@ The site is bilingual (**English / Bahasa Indonesia**, switchable in the top-rig
 .
 ├── index.html            # the whole website
 ├── assets/
-│   ├── cv/               # downloadable CV (PDF)
+│   ├── cv/               # downloadable CV, English and Indonesian (PDF)
 │   ├── img/              # certificates, activity photos, infographic
 │   ├── projects/         # project charts
 │   └── tableau/          # Tableau dashboard thumbnails

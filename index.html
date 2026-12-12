@@ -3,828 +3,890 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jonathan Mangiring Panggabean - Data Science Portfolio</title>
-<meta name="description" content="Data Science student at Telkom University Surabaya. NLP, network analysis, machine learning and Tableau dashboards. Open to data science and data analyst internships.">
+<title>Jonathan Mangiring Panggabean - Data Scientist Portfolio</title>
+<meta name="description" content="Data Science undergraduate at Telkom University Surabaya (GPA 3.57). Machine learning, deep learning, NLP, network analysis and Tableau dashboards. ICDSG 2026 presenter. Open to data science internships.">
+<meta name="theme-color" content="#22272e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#f7f8fa;--surface:#ffffff;--surface-2:#f0f3f7;
-  --ink:#0f172a;--ink-2:#334155;--ink-3:#64748b;--ink-4:#94a3b8;
-  --line:#e2e8f0;--line-2:#cbd5e1;
-  --accent:#0f766e;--accent-2:#14b8a6;--accent-soft:#e6f6f4;
-  --blue:#1d4ed8;--blue-soft:#e8eefc;--amber:#b45309;--amber-soft:#fdf3e6;
-  --radius:10px;--shadow:0 1px 2px rgba(15,23,42,.04),0 4px 16px rgba(15,23,42,.06);
-  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  --bg:#22272e;--bg-2:#29303a;--bg-3:#303741;
+  --card:#2c333d;--card-2:#353d48;--line:rgba(255,255,255,.08);--line-2:rgba(255,255,255,.14);
+  --pink:#dc76b4;--pink-2:#e996c8;--pink-soft:rgba(220,118,180,.14);
+  --text:#ffffff;--text-2:#d5d8dc;--muted:#9da1a6;--muted-2:#7c828a;
+  --teal:#4fd1c5;--violet:#a78bfa;--sky:#63b3ed;--amber:#f6ad55;--lime:#9ae6b4;
+  --radius:14px;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
 }
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:15px;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:70px;background:var(--bg)}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
 img{max-width:100%;display:block}
-.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
 
-/* language toggle: content is written in both languages side by side */
+/* bilingual content: both languages live in the page, the toggle shows one */
 body:not(.lang-id) [lang="id"]{display:none!important}
 body.lang-id [lang="en"]{display:none!important}
 
-/* NAV */
-nav{position:sticky;top:0;z-index:50;background:rgba(247,248,250,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav-in{display:flex;align-items:center;justify-content:space-between;height:60px;gap:20px}
-.logo{font-family:var(--mono);font-size:13px;font-weight:500;text-decoration:none;color:var(--ink)}
-.logo b{color:var(--accent)}
-.nav-links{display:flex;gap:22px;list-style:none}
-.nav-links a{font-size:13.5px;text-decoration:none;color:var(--ink-3);font-weight:500}
-.nav-links a:hover{color:var(--ink)}
-.nav-right{display:flex;align-items:center;gap:10px}
-.lang-switch{display:flex;border:1px solid var(--line-2);border-radius:999px;overflow:hidden}
-.lang-switch button{font:500 12px var(--mono);padding:5px 11px;border:0;background:transparent;color:var(--ink-3);cursor:pointer}
-.lang-switch button.on{background:var(--ink);color:#fff}
+/* ---------- NAV ---------- */
+nav{position:fixed;inset:0 0 auto 0;z-index:60;transition:background .25s,border-color .25s;border-bottom:1px solid transparent}
+nav.solid{background:rgba(34,39,46,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:64px;gap:20px}
+.brand{font-weight:800;font-size:19px;color:var(--pink);text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.nav-links{display:flex;gap:26px;list-style:none}
+.nav-links a{font-size:15px;font-weight:500;color:var(--pink);text-decoration:none;opacity:.9}
+.nav-links a:hover{opacity:1;color:var(--pink-2)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.lang{display:flex;background:rgba(255,255,255,.07);border-radius:999px;padding:3px}
+.lang button{font:600 12px var(--mono);border:0;background:transparent;color:var(--muted);padding:5px 10px;border-radius:999px;cursor:pointer}
+.lang button.on{background:var(--pink);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 14px 'Inter',sans-serif;border-radius:8px;padding:10px 18px;text-decoration:none;border:0;cursor:pointer;transition:background .15s,transform .15s}
+.btn-pink{background:var(--pink);color:#fff}
+.btn-pink:hover{background:#e486bf}
+.btn-ghost{background:rgba(255,255,255,.07);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
 
-/* BUTTONS */
-.btn{display:inline-flex;align-items:center;gap:8px;font:600 14px 'Inter',sans-serif;padding:11px 20px;border-radius:8px;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:.15s}
-.btn-primary{background:var(--ink);color:#fff}
-.btn-primary:hover{background:#1e293b}
-.btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line-2)}
-.btn-ghost:hover{border-color:var(--ink-3)}
-.btn-sm{padding:7px 14px;font-size:13px}
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;background:var(--bg);overflow:hidden;padding:110px 0 70px}
+#graph{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-fade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(34,39,46,.92) 0%,rgba(34,39,46,.55) 42%,rgba(34,39,46,0) 70%);pointer-events:none}
+.hero .wrap{position:relative;width:100%}
+.hero-inner{max-width:640px}
+.pill{position:absolute;right:28px;top:-26px;display:flex;flex-direction:column;align-items:center;text-decoration:none;background:#e9eaec;color:#22272e;border-radius:999px;padding:10px 26px;font-size:14px;line-height:1.35;box-shadow:0 8px 30px rgba(0,0,0,.25);transition:transform .2s}
+.pill:hover{transform:translateY(-2px)}
+.pill b{font-weight:700}
+.hello{font:500 14px var(--mono);color:var(--pink);margin-bottom:18px;letter-spacing:.02em}
+.hero h1{font-size:clamp(44px,7vw,80px);line-height:1.04;font-weight:700;letter-spacing:-.035em;margin-bottom:26px}
+.typed{color:#fff;white-space:nowrap}
+.caret{display:inline-block;width:4px;height:.9em;background:var(--pink);margin-left:4px;vertical-align:-.08em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero .sub{font-size:19px;color:var(--text-2);margin-bottom:8px}
+.hero .sub b{color:#fff;font-weight:600}
+.hero .sub2{font-size:15.5px;color:var(--muted);max-width:540px;margin-bottom:34px}
+.cta-big{display:flex;width:100%;max-width:430px;height:60px;font-size:19px;border-radius:10px}
+.cta-row{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:14px;font-size:13.5px}
+.cta-row a{color:var(--muted);text-decoration:none}
+.cta-row a:hover{color:#fff}
+.legend{position:absolute;right:28px;bottom:26px;font:12px var(--mono);color:var(--muted-2);display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end;max-width:520px}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:0}
 
-/* HERO */
-.hero{position:relative;padding:72px 0 56px;overflow:hidden}
-.hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(var(--line-2) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(180deg,rgba(0,0,0,.55),transparent 85%);-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.55),transparent 85%);pointer-events:none}
-.hero-grid{position:relative;display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center}
-.status{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:6px 12px;border-radius:999px;margin-bottom:22px}
-.status::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--accent-2);box-shadow:0 0 0 3px rgba(20,184,166,.25)}
-.hero h1{font-size:46px;line-height:1.1;font-weight:700;letter-spacing:-.02em;margin-bottom:10px}
-.hero .role{font-size:20px;font-weight:600;color:var(--accent);margin-bottom:18px}
-.hero .lead{font-size:16px;color:var(--ink-2);max-width:540px;margin-bottom:28px}
-.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
-.quick{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--ink-3)}
-.quick a{text-decoration:none;color:var(--ink-2);font-weight:500}
-.quick a:hover{color:var(--accent)}
+/* ---------- STATS ---------- */
+.stats{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats .wrap{display:grid;grid-template-columns:repeat(5,1fr)}
+.stat{padding:30px 18px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0}
+.stat-n{font-size:34px;font-weight:800;letter-spacing:-.03em;color:#fff;line-height:1.1}
+.stat-n em{font-style:normal;color:var(--pink)}
+.stat-l{font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.4}
 
-/* notebook card */
-.nb{background:#0f172a;color:#e2e8f0;border-radius:12px;box-shadow:0 20px 50px rgba(15,23,42,.18);font-family:var(--mono);font-size:13px;overflow:hidden}
-.nb-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#1e293b}
-.nb-bar i{width:10px;height:10px;border-radius:50%;background:#475569;display:block}
-.nb-bar span{margin-left:10px;font-size:11.5px;color:#94a3b8}
-.nb-body{padding:18px 20px 22px}
-.nb .p{color:#64748b}
-.nb .fn{color:#5eead4}
-.nb table{border-collapse:collapse;margin-top:10px;width:100%}
-.nb td{padding:4px 0;vertical-align:top}
-.nb td:first-child{color:#94a3b8;width:92px;padding-right:12px}
-.nb .ok{color:#5eead4}
+/* ---------- SECTIONS ---------- */
+section{padding:110px 0}
+.s1{background:var(--bg)}.s2{background:var(--bg-2)}.s3{background:var(--bg-3)}
+.head{text-align:center;max-width:760px;margin:0 auto 60px}
+.kicker{font:500 13px var(--mono);color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+.head h2{font-size:clamp(42px,6.4vw,76px);font-weight:700;letter-spacing:-.035em;color:var(--pink);line-height:1.05}
+.head p{color:var(--muted);font-size:17px;margin-top:16px}
 
-/* KPI */
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px;position:relative}
-.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
-.kpi-n{font-size:28px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
-.kpi-n small{font-size:18px;color:var(--accent)}
-.kpi-l{font-size:13px;color:var(--ink-3);line-height:1.4}
+/* ---------- ABOUT ---------- */
+.about{display:grid;grid-template-columns:1.25fr 1fr;gap:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
+.about-text{padding:36px 38px}
+.about-text h3{font-size:26px;font-weight:700;letter-spacing:-.02em;margin-bottom:18px}
+.about-text p{color:var(--text-2);margin-bottom:14px;font-size:16px}
+.about-text strong{color:#fff}
+.facts{display:flex;flex-direction:column;gap:14px}
+.fact-card{padding:22px 24px}
+.fact-k{font:500 12px var(--mono);color:var(--pink);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.fact-card h4{font-size:17px;font-weight:600}
+.fact-card p{font-size:14px;color:var(--muted);margin-top:2px}
+.fact-list{list-style:none;font-size:14.5px}
+.fact-list li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid var(--line)}
+.fact-list li:first-child{border-top:0;padding-top:0}
+.fact-list span:first-child{color:var(--muted)}
+.fact-list a{color:var(--pink);text-decoration:none}
 
-/* SECTIONS */
-section{padding:64px 0;border-top:1px solid var(--line)}
-.sec-head{margin-bottom:30px}
-.eyebrow{font:500 12px var(--mono);color:var(--accent);letter-spacing:.04em;margin-bottom:6px}
-.sec-head h2{font-size:28px;font-weight:700;letter-spacing:-.015em}
-.sec-head p{color:var(--ink-3);margin-top:6px;max-width:640px}
+/* ---------- EXPERIENCE ---------- */
+.xp{display:flex;flex-direction:column;gap:16px;max-width:980px;margin:0 auto}
+.xp-card{display:grid;grid-template-columns:200px 1fr;gap:28px;padding:30px 34px;transition:border-color .2s}
+.xp-card:hover{border-color:rgba(220,118,180,.4)}
+.xp-when{font:500 13px var(--mono);color:var(--muted)}
+.xp-when .now{display:inline-block;margin-top:8px;font-size:11.5px;color:var(--pink);background:var(--pink-soft);padding:3px 9px;border-radius:999px}
+.xp-card h3{font-size:21px;font-weight:700;letter-spacing:-.01em}
+.xp-org{color:var(--pink);font-weight:500;margin:2px 0 12px;font-size:15px}
+.xp-org small{color:var(--muted);font-weight:400}
+ul.dots{list-style:none}
+ul.dots li{position:relative;padding-left:18px;color:var(--text-2);font-size:15px;margin-bottom:7px}
+ul.dots li::before{content:'';position:absolute;left:2px;top:10px;width:6px;height:6px;border-radius:50%;background:var(--pink)}
+ul.dots b{color:#fff;font-weight:600}
 
-/* ABOUT */
-.about{display:grid;grid-template-columns:1.3fr 1fr;gap:40px}
-.about-text p{color:var(--ink-2);margin-bottom:14px}
-.about-text strong{color:var(--ink)}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
-.edu{padding:22px 24px}
-.edu h3{font-size:17px;font-weight:600}
-.edu .sch{color:var(--ink-2);font-weight:500}
-.edu .meta{font:12.5px var(--mono);color:var(--ink-3);margin:4px 0 14px}
-.edu .cw-t{font-size:12px;font-weight:600;color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
-.facts{margin-top:14px}
-.fact{display:flex;justify-content:space-between;gap:12px;padding:11px 24px;border-top:1px solid var(--line);font-size:13.5px}
-.fact span:first-child{color:var(--ink-3)}
-.fact span:last-child{font-weight:500;text-align:right}
-.fact a{color:var(--accent);text-decoration:none}
-
-/* SKILLS */
-.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.skill{padding:20px 22px}
-.skill h3{font-size:14.5px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px}
-.skill h3 .ic{font:500 11px var(--mono);color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:3px 7px}
+/* ---------- PROJECTS ---------- */
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.proj{display:flex;flex-direction:column;overflow:hidden;transition:transform .2s,border-color .2s}
+.proj:hover{transform:translateY(-3px);border-color:rgba(220,118,180,.35)}
+.proj.wide{grid-column:span 2;flex-direction:row}
+.proj.wide .p-fig{width:48%;aspect-ratio:auto;min-height:100%}
+@media(min-width:1061px){.proj.wide-lg{grid-column:span 2;flex-direction:row}.proj.wide-lg .p-fig{width:48%;aspect-ratio:auto;min-height:100%}}
+.p-fig{aspect-ratio:16/10;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;cursor:zoom-in}
+.p-fig img{width:100%;height:100%;object-fit:contain;padding:10px}
+.p-fig.dark{background:#1b1f25;cursor:default}
+.p-fig svg{width:100%;height:100%;padding:14px}
+.p-body{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
+.p-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+.chip{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--text-2)}
+.chip.pink{background:var(--pink-soft);color:var(--pink-2)}
+.chip.award{background:rgba(246,173,85,.14);color:var(--amber)}
+.p-yr{font:12px var(--mono);color:var(--muted-2);margin-left:auto}
+.proj h3{font-size:19px;font-weight:700;line-height:1.3;letter-spacing:-.01em;margin-bottom:8px}
+.proj .p-sum{font-size:14.5px;color:var(--muted);margin-bottom:14px}
+.proj ul.dots li{font-size:14px}
+.p-foot{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
-.tag{font-size:12.5px;font-weight:500;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);padding:3px 9px;border-radius:6px}
-.tag.core{background:var(--accent-soft);color:var(--accent);border-color:#b9e6df}
-.legend{font-size:12.5px;color:var(--ink-3);margin-top:12px;display:flex;align-items:center;gap:8px}
+.tag{font:500 11.5px var(--mono);color:var(--muted);border:1px solid var(--line-2);padding:2px 8px;border-radius:6px}
+.lnk{font-size:13.5px;font-weight:700;color:var(--pink);text-decoration:none;white-space:nowrap}
+.lnk:hover{color:var(--pink-2)}
+.more-h{font-size:22px;font-weight:700;margin:64px 0 18px}
+.more{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.mini{padding:18px 22px;display:flex;gap:16px;align-items:flex-start}
+.mini .ic{flex:none;width:38px;height:38px;border-radius:10px;background:var(--pink-soft);color:var(--pink);display:flex;align-items:center;justify-content:center;font:700 13px var(--mono)}
+.mini h4{font-size:15.5px;font-weight:600}
+.mini p{font-size:13.5px;color:var(--muted);margin:2px 0 6px}
+.mini .lnk{font-size:13px;margin-right:12px;background:none;border:0;cursor:pointer;font-family:inherit}
 
-/* PROJECTS */
-.proj-list{display:flex;flex-direction:column;gap:18px}
-.proj{display:grid;grid-template-columns:340px 1fr;overflow:hidden}
-.proj-fig{background:#fff;border-right:1px solid var(--line);display:flex;align-items:center;justify-content:center;cursor:zoom-in;min-height:220px;position:relative}
-.proj-fig img{width:100%;height:100%;object-fit:contain;max-height:280px;padding:10px}
-.proj-fig .zoom{position:absolute;right:10px;bottom:10px;font:500 11px var(--mono);background:rgba(15,23,42,.75);color:#fff;padding:3px 8px;border-radius:5px;opacity:0;transition:.15s}
-.proj-fig:hover .zoom{opacity:1}
-.proj-fig.svg{cursor:default;background:var(--surface-2)}
-.proj-body{padding:24px 28px}
-.proj-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
-.badge{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px}
-.b-ml{background:var(--accent-soft);color:var(--accent)}
-.b-nlp{background:var(--blue-soft);color:var(--blue)}
-.b-bi{background:var(--amber-soft);color:var(--amber)}
-.b-de{background:#f1e9fb;color:#7c3aed}
-.b-q{background:#fde8ec;color:#be123c}
-.yr{font:12px var(--mono);color:var(--ink-4)}
-.proj h3{font-size:19px;font-weight:700;letter-spacing:-.01em;margin-bottom:6px}
-.proj .sum{color:var(--ink-2);font-size:14.5px;margin-bottom:12px}
-.res-t{font-size:12px;font-weight:600;color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
-.res{list-style:none;margin-bottom:14px}
-.res li{position:relative;padding-left:18px;font-size:14px;color:var(--ink-2);margin-bottom:5px}
-.res li::before{content:'';position:absolute;left:3px;top:9px;width:6px;height:6px;border-radius:2px;background:var(--accent-2)}
-.res b{color:var(--ink);font-weight:600}
-.proj-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
-.links{display:flex;gap:8px;flex-wrap:wrap}
-.chip-link{font-size:12.5px;font-weight:600;text-decoration:none;color:var(--ink);border:1px solid var(--line-2);padding:5px 11px;border-radius:7px;background:#fff;display:inline-flex;gap:6px;align-items:center}
-.chip-link:hover{border-color:var(--accent);color:var(--accent)}
-
-.more{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
-.more-t{font-size:15px;font-weight:600;margin:36px 0 0}
-.mini{padding:18px 20px;display:flex;flex-direction:column;gap:6px}
-.mini h4{font-size:14.5px;font-weight:600}
-.mini p{font-size:13.5px;color:var(--ink-3);flex:1}
-.mini .links{margin-top:6px}
-
-/* TABLEAU */
-.tab-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
-.tab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.viz{overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
-.viz:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(15,23,42,.1)}
-.viz-img{aspect-ratio:16/10;background:var(--surface-2);overflow:hidden;border-bottom:1px solid var(--line)}
+/* ---------- DASHBOARDS ---------- */
+.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.viz{overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+.viz:hover{transform:translateY(-3px);border-color:rgba(220,118,180,.35)}
+.viz-img{aspect-ratio:16/10;overflow:hidden;background:#fff}
 .viz-img img{width:100%;height:100%;object-fit:cover;object-position:top left}
-.viz-b{padding:14px 16px 16px}
-.viz-b h4{font-size:14.5px;font-weight:600;margin-bottom:4px;line-height:1.35}
-.viz-b p{font-size:13px;color:var(--ink-3)}
-.viz-b .v{font:11.5px var(--mono);color:var(--ink-4);margin-top:8px;display:flex;justify-content:space-between}
-.viz-b .v span:last-child{color:var(--accent)}
+.viz-b{padding:18px 20px 20px;text-align:center}
+.viz-b h4{font-size:17px;font-weight:700;margin-bottom:6px;line-height:1.3}
+.viz-b p{font-size:14px;color:var(--muted)}
+.viz-b .v{font:12px var(--mono);color:var(--muted-2);margin-top:10px}
+.center{text-align:center;margin-top:36px}
 
-/* EXPERIENCE */
-.timeline{display:flex;flex-direction:column}
-.tl{display:grid;grid-template-columns:150px 1fr auto;gap:20px;padding:16px 4px;border-bottom:1px solid var(--line);align-items:baseline}
-.tl:first-child{border-top:1px solid var(--line)}
-.tl-d{font:12.5px var(--mono);color:var(--ink-3)}
-.tl h4{font-size:15px;font-weight:600}
-.tl .org{font-size:13.5px;color:var(--ink-3)}
-.tl .badge{white-space:nowrap}
-.tl-ul{list-style:none;margin-top:6px}
-.tl-ul li{position:relative;padding-left:14px;font-size:13.5px;color:var(--ink-2);margin-bottom:3px}
-.tl-ul li::before{content:'';position:absolute;left:2px;top:9px;width:5px;height:5px;border-radius:50%;background:var(--ink-4)}
-.b-grey{background:var(--surface-2);color:var(--ink-3)}
+/* ---------- SKILLS ---------- */
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.skill{padding:28px 28px 30px}
+.skill .sk-ic{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font:700 14px var(--mono);margin-bottom:16px}
+.skill h3{font-size:20px;font-weight:700;margin-bottom:6px;letter-spacing:-.01em}
+.skill p{font-size:14px;color:var(--muted);margin-bottom:14px}
+.skill .tags .tag{font-family:'Inter',sans-serif;font-size:13px;color:var(--text-2);background:rgba(255,255,255,.05);border-color:transparent;padding:4px 10px}
 
-/* AWARDS & GALLERY */
-.awards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.awards-2{grid-template-columns:repeat(2,1fr)}
-.awards-2 .shot-img{aspect-ratio:1200/849}
-.shot{overflow:hidden;cursor:zoom-in;display:flex;flex-direction:column}
-.shot-img{aspect-ratio:4/3;overflow:hidden;background:var(--surface-2);border-bottom:1px solid var(--line)}
-.shot-img img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
-.shot:hover .shot-img img{transform:scale(1.03)}
-.shot-c{padding:14px 16px}
-.shot-c h4{font-size:14px;font-weight:600;line-height:1.35}
-.shot-c p{font-size:12.5px;color:var(--ink-3);margin-top:2px}
-.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+/* ---------- LEADERSHIP ---------- */
+.lgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.lead{padding:26px 28px}
+.lead-top{display:flex;justify-content:space-between;gap:14px;align-items:baseline;margin-bottom:2px}
+.lead h3{font-size:18px;font-weight:700}
+.lead .when{font:12.5px var(--mono);color:var(--muted);white-space:nowrap}
+.lead .role{color:var(--pink);font-size:14.5px;font-weight:500;margin-bottom:12px}
+.lead ul.dots li{font-size:14px}
+
+/* ---------- RECOGNITION ---------- */
+.rgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.shot{overflow:hidden;cursor:zoom-in;grid-column:span 2;display:flex;flex-direction:column;transition:transform .2s}
+.shot:hover{transform:translateY(-3px)}
+.shot.big{grid-column:span 3}
+.shot-img{aspect-ratio:4/3;background:#fff;overflow:hidden}
+.shot.big .shot-img{aspect-ratio:1200/849}
+.shot-img img{width:100%;height:100%;object-fit:cover}
+.shot-c{padding:16px 20px 18px}
+.shot-c h4{font-size:16px;font-weight:700;line-height:1.35}
+.shot-c p{font-size:13.5px;color:var(--muted);margin-top:3px}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+.gal .shot{grid-column:auto}
 .gal .shot-img{aspect-ratio:1/1}
-.sub-h{font-size:15px;font-weight:600;margin-top:36px}
+.sub-h{font-size:22px;font-weight:700;margin:56px 0 4px;text-align:center}
 
-/* CONTACT */
-.contact{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-.contact h2{font-size:30px;font-weight:700;letter-spacing:-.02em;margin-bottom:10px}
-.contact p{color:var(--ink-2)}
-.c-list{display:flex;flex-direction:column;gap:10px}
-.c-item{display:flex;align-items:center;justify-content:space-between;padding:15px 20px;text-decoration:none;transition:border-color .15s}
-.c-item:hover{border-color:var(--accent)}
-.c-item span:first-child{font:12px var(--mono);color:var(--ink-3);width:90px}
-.c-item span:nth-child(2){flex:1;font-weight:600;font-size:14px}
-.c-item span:last-child{color:var(--accent)}
+/* ---------- CONTACT ---------- */
+.contact{text-align:center}
+.contact h2{font-size:clamp(46px,7vw,88px);font-weight:700;letter-spacing:-.04em;line-height:1.02;margin-bottom:20px}
+.contact h2 span.pk{color:var(--pink)}
+.contact p{color:var(--muted);font-size:18px;max-width:600px;margin:0 auto 34px}
+.c-row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px}
+.c-row a{font-size:15px;font-weight:600;color:var(--text-2);text-decoration:none;padding:10px 16px;border-radius:8px;background:rgba(255,255,255,.06)}
+.c-row a:hover{background:rgba(255,255,255,.11);color:#fff}
 
-footer{border-top:1px solid var(--line);padding:24px 0;font-size:12.5px;color:var(--ink-3)}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer{background:#fff;color:#22272e;padding:28px 0}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:14px}
+footer b{color:var(--pink)}
+footer a{text-decoration:none;color:#555b63;margin-left:18px}
+footer a:hover{color:var(--pink)}
 
-/* LIGHTBOX */
+/* ---------- LIGHTBOX ---------- */
 dialog.lb{border:0;padding:0;background:transparent;max-width:94vw;max-height:94vh;margin:auto}
-dialog.lb::backdrop{background:rgba(2,6,23,.88)}
-.lb img{max-width:92vw;max-height:84vh;border-radius:6px;background:#fff;margin:0 auto}
+dialog.lb::backdrop{background:rgba(12,14,18,.9)}
+.lb img{max-width:92vw;max-height:84vh;border-radius:8px;background:#fff;margin:0 auto}
 .lb-cap{color:#e2e8f0;text-align:center;font-size:14px;margin-top:12px}
-.lb-x{position:fixed;top:14px;right:20px;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:8px;font-size:20px;width:40px;height:40px;cursor:pointer}
+.lb-x{position:fixed;top:14px;right:20px;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:8px;font-size:20px;width:42px;height:42px;cursor:pointer}
 
 /* reveal */
-.rv{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
 .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.caret{animation:none}}
 
-/* RESPONSIVE */
-@media(max-width:980px){
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:1060px){
   .nav-links{display:none}
-  .hero-grid,.about,.contact{grid-template-columns:1fr}
-  .hero h1{font-size:38px}
-  .kpis{grid-template-columns:repeat(2,1fr)}
-  .skills,.tab-grid,.more,.awards{grid-template-columns:repeat(2,1fr)}
-  .proj{grid-template-columns:1fr}
-  .proj-fig{border-right:0;border-bottom:1px solid var(--line)}
-  .gal{grid-template-columns:repeat(2,1fr)}
+  .stats .wrap{grid-template-columns:repeat(3,1fr)}
+  .stat:nth-child(4){border-left:0}
+  .stat:nth-child(n+4){border-top:1px solid var(--line)}
+  .pgrid,.vgrid,.sgrid{grid-template-columns:repeat(2,1fr)}
+  .proj.wide{grid-column:span 2}
+  .about{grid-template-columns:1fr}
+  .rgrid{grid-template-columns:repeat(2,1fr)}
+  .shot,.shot.big{grid-column:auto}
+  .pill{display:none}
+  .legend{display:none}
 }
-@media(max-width:620px){
+@media(max-width:720px){
   .wrap{padding:0 18px}
-  .hero{padding:44px 0 40px}
-  .hero h1{font-size:32px}
-  .skills,.tab-grid,.more,.awards,.awards-2{grid-template-columns:1fr}
-  .tl{grid-template-columns:1fr;gap:4px}
-  .proj-body{padding:20px}
+  section{padding:80px 0}
+  .hero-fade{background:rgba(34,39,46,.62)}
+  .stats .wrap{grid-template-columns:repeat(2,1fr)}
+  .stat{border-left:0!important;border-top:1px solid var(--line)}
+  .stat:nth-child(-n+2){border-top:0}
+  .stat:last-child{grid-column:span 2}
+  .pgrid,.vgrid,.sgrid,.lgrid,.more,.rgrid{grid-template-columns:1fr}
+  .proj.wide{grid-column:auto;flex-direction:column}
+  .proj.wide .p-fig{width:100%;aspect-ratio:16/10;min-height:0}
+  .xp-card{grid-template-columns:1fr;gap:10px;padding:24px}
+  .about-text{padding:26px 24px}
+  .gal{grid-template-columns:repeat(2,1fr)}
   .nav-right .btn{display:none}
+  .lead-top{flex-direction:column;gap:0}
+  footer .wrap{flex-direction:column;text-align:center}
+  footer a{margin:0 9px}
 }
-
-/* PRINT - "Save as PDF" gives a clean, CV-like document */
 @media print{
-  @page{margin:14mm}
-  body{background:#fff;font-size:11pt}
-  nav,.ctas,.lang-switch,.hero::before,dialog,.proj-fig,.gal,.sub-h.gal-h,.zoom,#gallery-wrap,.viz-img,.shot-img,footer .print-hide{display:none!important}
+  nav,#graph,.hero-fade,.pill,.legend,.cta-row,.cta-big,dialog,.gal,.p-fig,.viz-img,.shot-img{display:none!important}
+  body,section,.hero,.stats,html{background:#fff!important;color:#111!important}
   .rv{opacity:1!important;transform:none!important}
-  section{padding:18px 0;break-inside:auto}
-  .hero{padding:0 0 10px}
-  .hero-grid{grid-template-columns:1fr}
-  .nb{display:none}
-  .card,.kpi{box-shadow:none}
-  .proj{grid-template-columns:1fr;break-inside:avoid}
-  .viz,.shot,.tl,.mini{break-inside:avoid}
-  .tab-grid,.awards,.more{grid-template-columns:repeat(3,1fr)}
-  a{text-decoration:none}
+  .card{background:#fff;border:1px solid #ddd}
+  .head h2,.xp-org,.lead .role{color:#b0407f}
+  .hero{min-height:auto;padding:0 0 20px}
+  section{padding:24px 0}
+  p,li,.stat-l{color:#333!important}
 }
 </style>
 </head>
 <body>
 
-<nav>
+<nav id="nav">
   <div class="wrap nav-in">
-    <a class="logo" href="#top"><b>&gt;</b> jonathan.mangiring</a>
+    <a class="brand" href="#top">Jonathan Mangiring</a>
     <ul class="nav-links">
       <li><a href="#about"><span lang="en">About</span><span lang="id">Tentang</span></a></li>
-      <li><a href="#skills"><span lang="en">Skills</span><span lang="id">Keahlian</span></a></li>
+      <li><a href="#experience"><span lang="en">Experience</span><span lang="id">Pengalaman</span></a></li>
       <li><a href="#projects"><span lang="en">Projects</span><span lang="id">Proyek</span></a></li>
       <li><a href="#dashboards">Dashboards</a></li>
-      <li><a href="#experience"><span lang="en">Experience</span><span lang="id">Pengalaman</span></a></li>
-      <li><a href="#awards"><span lang="en">Awards</span><span lang="id">Penghargaan</span></a></li>
-      <li><a href="#contact"><span lang="en">Contact</span><span lang="id">Kontak</span></a></li>
+      <li><a href="#skills"><span lang="en">Skills</span><span lang="id">Keahlian</span></a></li>
+      <li><a href="#leadership"><span lang="en">Leadership</span><span lang="id">Organisasi</span></a></li>
+      <li><a href="#recognition"><span lang="en">Awards</span><span lang="id">Penghargaan</span></a></li>
     </ul>
     <div class="nav-right">
-      <div class="lang-switch" role="group" aria-label="Language">
+      <div class="lang" role="group" aria-label="Language">
         <button type="button" data-lang="en" class="on">EN</button>
         <button type="button" data-lang="id">ID</button>
       </div>
-      <a class="btn btn-primary btn-sm" href="#contact"><span lang="en">Hire me</span><span lang="id">Hubungi</span></a>
+      <a class="btn btn-pink" href="#contact"><span lang="en">Contact</span><span lang="id">Kontak</span></a>
     </div>
   </div>
 </nav>
 
-<!-- ============ HERO ============ -->
+<!-- ================= HERO ================= -->
 <header class="hero" id="top">
+  <canvas id="graph" aria-hidden="true"></canvas>
+  <div class="hero-fade"></div>
   <div class="wrap">
-    <div class="hero-grid">
-      <div>
-        <div class="status"><span lang="en">Open to Data Science &amp; Data Analyst internships</span><span lang="id">Terbuka untuk magang Data Science &amp; Data Analyst</span></div>
-        <h1>Jonathan Mangiring Panggabean</h1>
-        <div class="role"><span lang="en">Data Science Student · Data Analyst</span><span lang="id">Mahasiswa Sains Data · Data Analyst</span></div>
-        <p class="lead">
-          <span lang="en">I turn messy, real-world data into clear answers. I build end-to-end pipelines - from web scraping and cleaning, to NLP &amp; machine learning models, to Tableau dashboards that decision-makers can actually read.</span>
-          <span lang="id">Saya mengubah data mentah yang berantakan menjadi jawaban yang jelas. Saya membangun pipeline end-to-end - mulai dari web scraping dan data cleaning, model NLP &amp; machine learning, hingga dashboard Tableau yang mudah dipahami oleh pengambil keputusan.</span>
-        </p>
-        <div class="ctas">
-          <a class="btn btn-primary" href="#projects"><span lang="en">View projects</span><span lang="id">Lihat proyek</span> →</a>
-          <a class="btn btn-ghost" href="#contact"><span lang="en">Contact me</span><span lang="id">Hubungi saya</span></a>
-          <a class="btn btn-ghost" href="assets/cv/CV-Jonathan-Mangiring-Panggabean.pdf" target="_blank" rel="noopener">⤓ <span lang="en">Download CV</span><span lang="id">Unduh CV</span></a>
-        </div>
-        <div class="quick">
-          <span>📍 Surabaya, Indonesia</span>
-          <a href="https://www.linkedin.com/in/jonathannmangiring/" target="_blank" rel="noopener">LinkedIn ↗</a>
-          <a href="https://github.com/JonathanMangiring" target="_blank" rel="noopener">GitHub ↗</a>
-          <a href="https://public.tableau.com/app/profile/jonathan.panggabean/vizzes" target="_blank" rel="noopener">Tableau Public ↗</a>
-        </div>
+    <a class="pill" href="#recognition">
+      <span>✨ <span lang="en">Presented my research at</span><span lang="id">Mempresentasikan riset di</span></span>
+      <b>ICDSG 2026 International Conference</b>
+    </a>
+    <div class="hero-inner">
+      <div class="hello">&gt; jonathan.describe()</div>
+      <h1>
+        <span lang="en">Turning data into</span><span lang="id">Mengubah data menjadi</span><br>
+        <span class="typed" id="typed">decisions</span><span class="caret" aria-hidden="true"></span>
+      </h1>
+      <p class="sub"><b>Jonathan Mangiring Panggabean</b> · Data Scientist</p>
+      <p class="sub2">
+        <span lang="en">Data Science undergraduate at Telkom University Surabaya (GPA 3.57). I build machine learning, deep learning and NLP models, and turn the results into dashboards people can act on.</span>
+        <span lang="id">Mahasiswa S1 Sains Data di Telkom University Surabaya (IPK 3.57). Saya membangun model machine learning, deep learning, dan NLP, lalu menyajikan hasilnya dalam dashboard yang bisa langsung dipakai untuk mengambil keputusan.</span>
+      </p>
+      <a class="btn btn-pink cta-big" href="#projects"><span lang="en">Explore my work</span><span lang="id">Lihat karya saya</span></a>
+      <div class="cta-row">
+        <a lang="en" href="assets/cv/CV-Jonathan-Mangiring-Panggabean-EN.pdf" target="_blank" rel="noopener">⤓ Download CV (PDF) →</a>
+        <a lang="id" href="assets/cv/CV-Jonathan-Mangiring-Panggabean-ID.pdf" target="_blank" rel="noopener">⤓ Unduh CV (PDF) →</a>
+        <a href="https://www.linkedin.com/in/jonathannmangiring/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://github.com/JonathanMangiring" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://public.tableau.com/app/profile/jonathan.panggabean/vizzes" target="_blank" rel="noopener">Tableau ↗</a>
       </div>
-
-      <div class="nb" aria-label="Profile summary">
-        <div class="nb-bar"><i></i><i></i><i></i><span>profile.ipynb</span></div>
-        <div class="nb-body">
-          <div><span class="p">In [1]:</span> jonathan.<span class="fn">describe</span>()</div>
-          <div class="p" style="margin-top:8px">Out[1]:</div>
-          <table>
-            <tr><td>education</td><td><span lang="en">B.Sc. Data Science, Telkom University Surabaya</span><span lang="id">S1 Sains Data, Telkom University Surabaya</span></td></tr>
-            <tr><td>gpa</td><td>3.57 / 4.00</td></tr>
-            <tr><td>current</td><td><span lang="en">Research Intern @ CIRCLEST</span><span lang="id">Research Intern di CIRCLEST</span></td></tr>
-            <tr><td>focus</td><td>NLP · Network Analysis · Machine Learning · BI</td></tr>
-            <tr><td>stack</td><td>Python · SQL · Tableau · Power BI</td></tr>
-            <tr><td>languages</td><td><span lang="en">Indonesian (native), English</span><span lang="id">Indonesia (native), Inggris</span></td></tr>
-            <tr><td>status</td><td class="ok"><span lang="en">✓ available for internship</span><span lang="id">✓ siap magang</span></td></tr>
-          </table>
-        </div>
-      </div>
-    </div>
-
-    <div class="kpis">
-      <div class="kpi rv"><div class="kpi-n">3.57</div><div class="kpi-l"><span lang="en">GPA (out of 4.00) · B.Sc. Data Science</span><span lang="id">IPK (dari 4,00) · S1 Sains Data</span></div></div>
-      <div class="kpi rv"><div class="kpi-n">8<small>+</small></div><div class="kpi-l"><span lang="en">data science projects · 8 public Tableau dashboards</span><span lang="id">proyek data science · 8 dashboard Tableau publik</span></div></div>
-      <div class="kpi rv"><div class="kpi-n">2<small>×</small></div><div class="kpi-l"><span lang="en">competition finalist (incl. national dashboard competition)</span><span lang="id">finalis kompetisi (termasuk kompetisi dashboard nasional)</span></div></div>
-      <div class="kpi rv"><div class="kpi-n">ICDSG</div><div class="kpi-l"><span lang="en">author &amp; presenter · international conference 2026</span><span lang="id">author &amp; presenter · konferensi internasional 2026</span></div></div>
     </div>
   </div>
+  <div class="legend" id="legend" aria-hidden="true"></div>
 </header>
 
-<!-- ============ ABOUT ============ -->
-<section id="about">
+<!-- ================= STATS ================= -->
+<div class="stats">
   <div class="wrap">
-    <div class="sec-head rv">
-      <div class="eyebrow">01 · about</div>
+    <div class="stat rv"><div class="stat-n">3.57<em>/4</em></div><div class="stat-l"><span lang="en">GPA · Bachelor of Data Science</span><span lang="id">IPK · S1 Sains Data</span></div></div>
+    <div class="stat rv"><div class="stat-n">0.90</div><div class="stat-l"><span lang="en">recall on scabies image classification (MCC 0.79)</span><span lang="id">recall klasifikasi citra scabies (MCC 0,79)</span></div></div>
+    <div class="stat rv"><div class="stat-n">40K<em>+</em></div><div class="stat-l"><span lang="en">reviews analyzed with IndoBERT sentiment models</span><span lang="id">ulasan dianalisis dengan model sentimen IndoBERT</span></div></div>
+    <div class="stat rv"><div class="stat-n">2<em>×</em></div><div class="stat-l"><span lang="en">national data competition finalist</span><span lang="id">finalis kompetisi data nasional</span></div></div>
+    <div class="stat rv"><div class="stat-n">ICDSG</div><div class="stat-l"><span lang="en">international conference author &amp; presenter, 2026</span><span lang="id">author &amp; presenter konferensi internasional, 2026</span></div></div>
+  </div>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<section class="s1" id="about">
+  <div class="wrap">
+    <div class="head rv">
+      <div class="kicker">01 · about</div>
       <h2><span lang="en">About me</span><span lang="id">Tentang saya</span></h2>
     </div>
     <div class="about">
-      <div class="about-text rv">
-        <p lang="en">I'm a <strong>Data Science undergraduate at Telkom University Surabaya</strong> who enjoys understanding <em>why</em> the numbers say what they say - not just <em>what</em> they say.</p>
-        <p lang="id">Saya mahasiswa <strong>S1 Sains Data di Telkom University Surabaya</strong> yang senang memahami <em>mengapa</em> data menunjukkan suatu hasil - bukan hanya <em>apa</em> hasilnya.</p>
-        <p lang="en">My recent work combines <strong>Aspect-Based Sentiment Analysis (IndoBERT)</strong> and <strong>Social Network Analysis</strong> on Indonesian e-commerce data, plus <strong>quantitative factor research</strong> on the S&amp;P 500. I'm comfortable owning the full workflow: collecting data, cleaning it, modelling, validating, and presenting insights in <strong>Tableau / Power BI</strong>.</p>
-        <p lang="id">Proyek terbaru saya menggabungkan <strong>Aspect-Based Sentiment Analysis (IndoBERT)</strong> dan <strong>Social Network Analysis</strong> pada data e-commerce Indonesia, serta <strong>riset faktor kuantitatif</strong> pada saham S&amp;P 500. Saya terbiasa mengerjakan seluruh alur kerja: mengumpulkan data, membersihkan, memodelkan, memvalidasi, hingga menyajikan insight di <strong>Tableau / Power BI</strong>.</p>
-        <p lang="en">I'm currently a <strong>Research Intern at CIRCLEST, Telkom University</strong>, and a <strong>Statistics Agent at Pojok Statistik (BPS × Telkom University Surabaya)</strong>. In November 2026 I presented my research as an <strong>author and presenter at ICDSG 2026</strong>, an international conference on data science. I have also mentored a machine-learning bootcamp and contributed to student organizations and community service.</p>
-        <p lang="id">Saat ini saya menjadi <strong>Research Intern di CIRCLEST, Telkom University</strong>, sekaligus <strong>Agen Statistik di Pojok Statistik (BPS × Telkom University Surabaya)</strong>. Pada November 2026 saya mempresentasikan penelitian sebagai <strong>author dan presenter di ICDSG 2026</strong>, konferensi internasional bidang data science. Saya juga pernah menjadi mentor bootcamp machine learning serta aktif di organisasi mahasiswa dan pengabdian masyarakat.</p>
+      <div class="card about-text rv">
+        <h3><span lang="en">Data scientist in the making, with research to show for it.</span><span lang="id">Calon data scientist dengan hasil riset yang nyata.</span></h3>
+        <p lang="en">I'm a <strong>Data Science undergraduate (GPA 3.57/4.00) at Telkom University Surabaya</strong> with hands-on experience in machine learning, deep learning and statistical analysis using <strong>Python, SQL, PyTorch and TensorFlow</strong>.</p>
+        <p lang="id">Saya mahasiswa <strong>S1 Sains Data (IPK 3.57/4.00) di Telkom University Surabaya</strong> dengan pengalaman langsung di machine learning, deep learning, dan analisis statistik menggunakan <strong>Python, SQL, PyTorch, dan TensorFlow</strong>.</p>
+        <p lang="en">I built a <strong>two-stage transfer-learning model for scabies image classification (MCC 0.7875)</strong>, presented research at <strong>ICDSG 2026</strong>, and reached the finals of <strong>2 national data competitions</strong>.</p>
+        <p lang="id">Saya membangun <strong>model transfer learning dua tahap untuk klasifikasi citra scabies (MCC 0,7875)</strong>, mempresentasikan riset di <strong>ICDSG 2026</strong>, dan menjadi finalis di <strong>2 kompetisi data nasional</strong>.</p>
+        <p lang="en">I'm currently a <strong>Research Intern at CIRCLEST</strong>, applying sentiment analysis and social network analysis to consumer data, and a <strong>Statistical Agent at Pojok Statistik (BPS × Telkom University Surabaya)</strong>.</p>
+        <p lang="id">Saat ini saya <strong>Research Intern di CIRCLEST</strong>, menerapkan analisis sentimen dan social network analysis pada data konsumen, sekaligus <strong>Agen Statistik di Pojok Statistik (BPS × Telkom University Surabaya)</strong>.</p>
       </div>
-      <div class="card rv">
-        <div class="edu">
-          <h3><span lang="en">Bachelor of Data Science (S1 Sains Data)</span><span lang="id">S1 Sains Data</span></h3>
-          <div class="sch">Telkom University Surabaya</div>
-          <div class="meta">2024 - <span lang="en">present</span><span lang="id">sekarang</span> · <span lang="en">GPA</span><span lang="id">IPK</span> <b style="color:var(--ink)">3.57 / 4.00</b></div>
-          <div class="cw-t"><span lang="en">Relevant coursework</span><span lang="id">Mata kuliah relevan</span></div>
-          <div class="tags">
-            <span class="tag"><span lang="en">Data Visualization</span><span lang="id">Visualisasi Data</span></span>
-            <span class="tag"><span lang="en">Data Science Infrastructure &amp; Platforms</span><span lang="id">Infrastruktur &amp; Platform Sains Data</span></span>
-            <span class="tag"><span lang="en">Algorithms &amp; Programming</span><span lang="id">Algoritma &amp; Pemrograman</span></span>
-            <span class="tag"><span lang="en">Project Management</span><span lang="id">Manajemen Proyek</span></span>
-            <span class="tag"><span lang="en">Data Science for Society</span><span lang="id">Sains Data untuk Masyarakat</span></span>
-          </div>
+      <div class="facts">
+        <div class="card fact-card rv">
+          <div class="fact-k"><span lang="en">Education</span><span lang="id">Pendidikan</span></div>
+          <h4><span lang="en">Bachelor of Data Science</span><span lang="id">S1 Sains Data</span></h4>
+          <p>Telkom University Surabaya · <span lang="en">GPA 3.57/4.00 · expected 2027</span><span lang="id">IPK 3.57/4.00 · lulus 2027</span></p>
         </div>
-        <div class="facts">
-          <div class="fact"><span><span lang="en">Location</span><span lang="id">Lokasi</span></span><span>Surabaya, Indonesia</span></div>
-          <div class="fact"><span>Email</span><span><a href="mailto:jojomangiring@gmail.com">jojomangiring@gmail.com</a></span></div>
-          <div class="fact"><span><span lang="en">Phone</span><span lang="id">Telepon</span></span><span>+62 881-3219-709</span></div>
-          <div class="fact"><span><span lang="en">Availability</span><span lang="id">Ketersediaan</span></span><span><span lang="en">Internship · part-time · project</span><span lang="id">Magang · paruh waktu · proyek</span></span></div>
+        <div class="card fact-card rv">
+          <div class="fact-k"><span lang="en">Conference</span><span lang="id">Konferensi</span></div>
+          <h4>ICDSG 2026 · <span lang="en">Author &amp; Presenter</span><span lang="id">Author &amp; Presenter</span></h4>
+          <p>2nd International Conference on Data Science and Geoinformatics · INABIMS · Nov 2026</p>
+        </div>
+        <div class="card fact-card rv">
+          <ul class="fact-list">
+            <li><span><span lang="en">Location</span><span lang="id">Lokasi</span></span><span>Surabaya, Indonesia</span></li>
+            <li><span>Email</span><span><a href="mailto:jojomangiring@gmail.com">jojomangiring@gmail.com</a></span></li>
+            <li><span><span lang="en">Phone</span><span lang="id">Telepon</span></span><span>+62 881-3219-709</span></li>
+            <li><span><span lang="en">Looking for</span><span lang="id">Mencari</span></span><span><span lang="en">Data science / analyst internship</span><span lang="id">Magang data science / analyst</span></span></li>
+          </ul>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ SKILLS ============ -->
-<section id="skills">
+<!-- ================= EXPERIENCE ================= -->
+<section class="s2" id="experience">
   <div class="wrap">
-    <div class="sec-head rv">
-      <div class="eyebrow">02 · skills</div>
-      <h2><span lang="en">Technical skills</span><span lang="id">Keahlian teknis</span></h2>
-      <p><span lang="en">Grouped by what I use them for. Highlighted = used across multiple projects.</span><span lang="id">Dikelompokkan berdasarkan kegunaannya. Yang disorot = dipakai di banyak proyek.</span></p>
+    <div class="head rv">
+      <div class="kicker">02 · experience</div>
+      <h2><span lang="en">Experience</span><span lang="id">Pengalaman</span></h2>
+      <p><span lang="en">Where I apply data science today.</span><span lang="id">Tempat saya menerapkan data science saat ini.</span></p>
     </div>
-    <div class="skills rv">
-      <div class="card skill">
-        <h3><span class="ic">py</span><span lang="en">Programming &amp; Data</span><span lang="id">Pemrograman &amp; Data</span></h3>
-        <div class="tags"><span class="tag core">Python</span><span class="tag core">SQL</span><span class="tag core">pandas</span><span class="tag">NumPy</span><span class="tag">Jupyter</span><span class="tag">Git / GitHub</span></div>
-      </div>
-      <div class="card skill">
-        <h3><span class="ic">ml</span>Machine Learning</h3>
-        <div class="tags"><span class="tag core">scikit-learn</span><span class="tag core">PyTorch / TensorFlow</span><span class="tag">Transfer Learning (ResNet50, MobileNetV2)</span><span class="tag">Fine-Tuning</span><span class="tag">Grad-CAM</span><span class="tag">MCC · AUC-ROC</span></div>
-      </div>
-      <div class="card skill">
-        <h3><span class="ic">nlp</span>NLP &amp; Network Analysis</h3>
-        <div class="tags"><span class="tag core">Sentiment Analysis (ABSA)</span><span class="tag">IndoBERT / Hugging Face</span><span class="tag">Text Preprocessing</span><span class="tag core">NetworkX</span><span class="tag">Centrality</span><span class="tag">Louvain Communities</span></div>
-      </div>
-      <div class="card skill">
-        <h3><span class="ic">bi</span><span lang="en">Visualization &amp; BI</span><span lang="id">Visualisasi &amp; BI</span></h3>
-        <div class="tags"><span class="tag core">Tableau</span><span class="tag">Power BI</span><span class="tag">Excel</span><span class="tag">matplotlib / seaborn</span><span class="tag">Data Storytelling</span><span class="tag">Dashboard Design</span></div>
-      </div>
-      <div class="card skill">
-        <h3><span class="ic">etl</span>Data Engineering</h3>
-        <div class="tags"><span class="tag core">Web Scraping</span><span class="tag">ETL Pipelines</span><span class="tag">Data Cleaning</span><span class="tag">SQLite / MySQL</span><span class="tag">Parquet</span><span class="tag">REST API</span></div>
-      </div>
-      <div class="card skill">
-        <h3><span class="ic">+</span><span lang="en">Statistics &amp; Other</span><span lang="id">Statistika &amp; Lainnya</span></h3>
-        <div class="tags"><span class="tag core">EDA</span><span class="tag"><span lang="en">Multiple Linear Regression</span><span lang="id">Regresi Linier Berganda</span></span><span class="tag">statsmodels</span><span class="tag">McNemar Test</span><span class="tag"><span lang="en">Descriptive Analysis</span><span lang="id">Analisis Deskriptif</span></span><span class="tag">Backtesting</span><span class="tag">Public Speaking</span></div>
-      </div>
+    <div class="xp">
+      <article class="card xp-card rv">
+        <div class="xp-when">Aug 2026 - <span lang="en">Present</span><span lang="id">Sekarang</span><br><span class="now"><span lang="en">current</span><span lang="id">aktif</span></span></div>
+        <div>
+          <h3>Research Intern</h3>
+          <div class="xp-org">CIRCLEST, Telkom University <small>· Surabaya</small></div>
+          <ul class="dots">
+            <li lang="en">Researched consumer motivations, barriers and risk perceptions toward <b>preloved fashion</b> by analyzing social media conversations and key actors.</li>
+            <li lang="id">Meriset motivasi, hambatan, dan persepsi risiko konsumen terhadap <b>fashion preloved</b> dengan menganalisis percakapan media sosial dan aktor kunci.</li>
+            <li lang="en">Reviewed literature on <b>Aspect-Based Sentiment Analysis (ABSA)</b> and <b>Social Network Analysis (SNA)</b> to identify research gaps and approaches.</li>
+            <li lang="id">Meninjau literatur <b>Aspect-Based Sentiment Analysis (ABSA)</b> dan <b>Social Network Analysis (SNA)</b> untuk mengidentifikasi research gap dan pendekatan penelitian.</li>
+            <li lang="en">Evaluated marketplace review datasets and coordinated data collection for a manuscript targeting a <b>Scopus-indexed journal</b>.</li>
+            <li lang="id">Mengevaluasi dataset ulasan marketplace dan mengoordinasikan pengumpulan data untuk manuskrip yang ditargetkan ke <b>jurnal terindeks Scopus</b>.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="card xp-card rv">
+        <div class="xp-when">Nov 2025 - <span lang="en">Present</span><span lang="id">Sekarang</span><br><span class="now"><span lang="en">current</span><span lang="id">aktif</span></span></div>
+        <div>
+          <h3><span lang="en">Statistical Agent</span><span lang="id">Agen Statistik</span></h3>
+          <div class="xp-org">Pojok Statistik (BPS × Telkom University Surabaya) <small>· Surabaya</small></div>
+          <ul class="dots">
+            <li lang="en">Provided statistical data access and consultation services to users.</li>
+            <li lang="id">Memberikan layanan akses dan konsultasi data statistik kepada pengguna.</li>
+            <li lang="en">Processed <b>BPS (Statistics Indonesia) data</b> into visualizations and concise analytical summaries for academic research.</li>
+            <li lang="id">Mengolah <b>data BPS</b> menjadi visualisasi dan ringkasan analitis untuk kebutuhan riset akademik.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="card xp-card rv">
+        <div class="xp-when">Feb 2026 - Jun 2026</div>
+        <div>
+          <h3>Chief Executive Officer (CEO)</h3>
+          <div class="xp-org">Pawly Glitch <small>· <span lang="en">student business project</span><span lang="id">proyek bisnis mahasiswa</span></small></div>
+          <ul class="dots">
+            <li lang="en">Led a <b>7-person team</b> to launch a blind-bag acrylic keychain brand with reusable packaging, aligned with SDG 12.</li>
+            <li lang="id">Memimpin <b>tim 7 orang</b> meluncurkan brand gantungan kunci akrilik blind-bag dengan kemasan yang dapat digunakan ulang, selaras dengan SDG 12.</li>
+            <li lang="en">Validated demand with a <b>60-respondent survey (97% purchase interest)</b> and set a Rp15,000 price using willingness-to-pay, COGS and cash-flow analysis.</li>
+            <li lang="id">Memvalidasi permintaan lewat <b>survei 60 responden (97% berminat membeli)</b> dan menetapkan harga Rp15.000 berdasarkan analisis willingness-to-pay, HPP, dan arus kas.</li>
+            <li lang="en">Sold 80 blind bags and 35 accessories across 2 batches: <b>Rp1,403,000 revenue, Rp649,000 profit</b>.</li>
+            <li lang="id">Menjual 80 blind bag dan 35 aksesori dalam 2 batch: <b>pendapatan Rp1.403.000, laba Rp649.000</b>.</li>
+          </ul>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- ============ PROJECTS ============ -->
-<section id="projects">
+<!-- ================= PROJECTS ================= -->
+<section class="s1" id="projects">
   <div class="wrap">
-    <div class="sec-head rv">
-      <div class="eyebrow">03 · projects</div>
-      <h2><span lang="en">Featured data science projects</span><span lang="id">Proyek data science unggulan</span></h2>
-      <p><span lang="en">Each project shows the problem, what I did, and the key result. Click a chart to enlarge it.</span><span lang="id">Setiap proyek menampilkan masalah, apa yang saya kerjakan, dan hasil utamanya. Klik grafik untuk memperbesar.</span></p>
+    <div class="head rv">
+      <div class="kicker">03 · projects</div>
+      <h2><span lang="en">Showcase</span><span lang="id">Proyek</span></h2>
+      <p><span lang="en">Research and data science projects, each with the problem, what I did and the result. Click a chart to enlarge it.</span><span lang="id">Proyek riset dan data science, masing-masing dengan masalah, apa yang saya kerjakan, dan hasilnya. Klik grafik untuk memperbesar.</span></p>
     </div>
 
-    <div class="proj-list">
-
-      <!-- P0: Scabies -->
-      <article class="card proj rv">
-        <div class="proj-fig svg" aria-hidden="true">
-          <svg viewBox="0 0 320 210" width="100%" style="max-width:320px;padding:16px" font-family="JetBrains Mono, monospace" font-size="10.5">
-            <text x="10" y="16" fill="#64748b">two-stage fine-tuning</text>
+    <div class="pgrid">
+      <!-- Scabies (featured) -->
+      <article class="card proj wide rv">
+        <div class="p-fig dark" aria-hidden="true">
+          <svg viewBox="0 0 340 230" font-family="JetBrains Mono, monospace" font-size="11">
+            <text x="14" y="22" fill="#9da1a6">two-stage transfer learning</text>
             <g text-anchor="middle">
-              <rect x="10" y="28" width="86" height="40" rx="7" fill="#fff" stroke="#cbd5e1"/><text x="53" y="46" fill="#0f172a">1,725</text><text x="53" y="59" fill="#64748b">skin images</text>
-              <rect x="117" y="28" width="86" height="40" rx="7" fill="#e6f6f4" stroke="#14b8a6"/><text x="160" y="46" fill="#0f766e">stage 1</text><text x="160" y="59" fill="#64748b">train head</text>
-              <rect x="224" y="28" width="86" height="40" rx="7" fill="#e6f6f4" stroke="#14b8a6"/><text x="267" y="46" fill="#0f766e">stage 2</text><text x="267" y="59" fill="#64748b">Auto-RGN</text>
+              <rect x="14" y="36" width="94" height="44" rx="8" fill="#2c333d" stroke="#4a525e"/><text x="61" y="55" fill="#fff">1,725</text><text x="61" y="70" fill="#9da1a6">skin images</text>
+              <rect x="124" y="36" width="94" height="44" rx="8" fill="rgba(220,118,180,.15)" stroke="#dc76b4"/><text x="171" y="55" fill="#e996c8">stage 1</text><text x="171" y="70" fill="#9da1a6">train head</text>
+              <rect x="234" y="36" width="94" height="44" rx="8" fill="rgba(220,118,180,.15)" stroke="#dc76b4"/><text x="281" y="55" fill="#e996c8">stage 2</text><text x="281" y="70" fill="#9da1a6">Auto-RGN</text>
             </g>
-            <g stroke="#64748b" stroke-width="1.4"><path d="M96 48H117"/><path d="M203 48H224"/></g>
-            <text x="10" y="104" fill="#0f172a">Recall</text>
-            <rect x="80" y="95" width="200" height="12" rx="6" fill="#e2e8f0"/><rect x="80" y="95" width="180.4" height="12" rx="6" fill="#14b8a6"/>
-            <text x="286" y="105" fill="#0f766e">0.90</text>
-            <text x="10" y="134" fill="#0f172a">MCC</text>
-            <rect x="80" y="125" width="200" height="12" rx="6" fill="#e2e8f0"/><rect x="80" y="125" width="157.5" height="12" rx="6" fill="#1d4ed8"/>
-            <text x="286" y="135" fill="#1d4ed8">0.79</text>
-            <text x="10" y="176" fill="#64748b">ResNet50 · MobileNetV2 · Grad-CAM</text>
+            <g stroke="#6b7380" stroke-width="1.4"><path d="M108 58H124"/><path d="M218 58H234"/></g>
+            <text x="14" y="124" fill="#fff">Recall</text>
+            <rect x="84" y="113" width="200" height="13" rx="6.5" fill="#2c333d"/><rect x="84" y="113" width="180.4" height="13" rx="6.5" fill="#dc76b4"/>
+            <text x="292" y="124" fill="#e996c8">0.902</text>
+            <text x="14" y="156" fill="#fff">MCC</text>
+            <rect x="84" y="145" width="200" height="13" rx="6.5" fill="#2c333d"/><rect x="84" y="145" width="157.5" height="13" rx="6.5" fill="#4fd1c5"/>
+            <text x="292" y="156" fill="#4fd1c5">0.788</text>
+            <text x="14" y="204" fill="#7c828a">ResNet50 · MobileNetV2 · Grad-CAM</text>
           </svg>
         </div>
-        <div class="proj-body">
-          <div class="proj-top"><span class="badge b-ml">Deep Learning · Medical Imaging</span><span class="badge b-grey">📄 <span lang="en">Research manuscript</span><span lang="id">Manuskrip riset</span></span><span class="yr">Feb - Jun</span></div>
+        <div class="p-body">
+          <div class="p-meta"><span class="chip pink">Deep Learning · Medical Imaging</span><span class="chip">📄 <span lang="en">Research manuscript</span><span lang="id">Manuskrip riset</span></span><span class="p-yr">Feb - Jun</span></div>
           <h3 class="cap"><span lang="en">Scabies Classification using Two-Stage Fine-Tuning</span><span lang="id">Klasifikasi Scabies dengan Two-Stage Fine-Tuning</span></h3>
-          <p class="sum"><span lang="en">Can a model reliably detect scabies from skin photos? I compared transfer-learning strategies on medical images and tested an automatic fine-tuning method against the best manual setup.</span><span lang="id">Bisakah model mendeteksi scabies dari foto kulit secara andal? Saya membandingkan strategi transfer learning pada citra medis dan menguji metode fine-tuning otomatis terhadap konfigurasi manual terbaik.</span></p>
-          <div class="res-t"><span lang="en">What I did &amp; results</span><span lang="id">Yang saya kerjakan &amp; hasil</span></div>
-          <ul class="res">
-            <li lang="en">Classified <b>1,725 SkinDisNet images</b> with transfer learning on <b>ResNet50 and MobileNetV2</b>.</li>
-            <li lang="id">Mengklasifikasikan <b>1.725 citra SkinDisNet</b> dengan transfer learning <b>ResNet50 dan MobileNetV2</b>.</li>
-            <li lang="en">Reached <b>MCC 0.7875 and recall 0.9020</b> with the Auto-RGN method - on par with the best manual configuration.</li>
-            <li lang="id">Mencapai <b>MCC 0,7875 dan recall 0,9020</b> dengan metode Auto-RGN - setara konfigurasi manual terbaik.</li>
-            <li lang="en">Wrote a manuscript for publication in <b>Jurnal Ilmu Komputer dan Informasi (JIKI)</b>.</li>
-            <li lang="id">Menulis manuskrip untuk publikasi di <b>Jurnal Ilmu Komputer dan Informasi (JIKI)</b>.</li>
+          <p class="p-sum"><span lang="en">Can a model reliably detect scabies from skin photos? I compared transfer-learning strategies and tested an automatic fine-tuning method against the best manual setup.</span><span lang="id">Bisakah model mendeteksi scabies dari foto kulit secara andal? Saya membandingkan strategi transfer learning dan menguji metode fine-tuning otomatis terhadap konfigurasi manual terbaik.</span></p>
+          <ul class="dots">
+            <li lang="en">Fine-tuned <b>ResNet50 and MobileNetV2</b> with two-stage transfer learning on <b>1,725 SkinDisNet images</b>.</li>
+            <li lang="id">Fine-tuning <b>ResNet50 dan MobileNetV2</b> dengan transfer learning dua tahap pada <b>1.725 citra SkinDisNet</b>.</li>
+            <li lang="en">Achieved <b>MCC 0.7875 and recall 0.9020</b> with Auto-RGN, matching the best manually tuned configuration.</li>
+            <li lang="id">Mencapai <b>MCC 0,7875 dan recall 0,9020</b> dengan Auto-RGN, setara konfigurasi manual terbaik.</li>
+            <li lang="en">Authored a research manuscript for <b>Jurnal Ilmu Komputer dan Informasi (JIKI)</b>.</li>
+            <li lang="id">Menulis manuskrip riset untuk <b>Jurnal Ilmu Komputer dan Informasi (JIKI)</b>.</li>
           </ul>
-          <div class="proj-foot">
-            <div class="tags"><span class="tag">Python</span><span class="tag">PyTorch / TensorFlow</span><span class="tag">ResNet50</span><span class="tag">MobileNetV2</span><span class="tag">Grad-CAM</span><span class="tag">McNemar Test</span></div>
-          </div>
+          <div class="p-foot"><div class="tags"><span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">Grad-CAM</span><span class="tag">McNemar</span></div></div>
         </div>
       </article>
 
-      <!-- P1 -->
+      <!-- SSDC -->
       <article class="card proj rv">
-        <div class="proj-fig" data-lb><img src="assets/projects/preloved-communities.png" alt="Buyer–seller network with Louvain communities" loading="lazy"><span class="zoom">⤢ zoom</span></div>
-        <div class="proj-body">
-          <div class="proj-top"><span class="badge b-nlp">NLP</span><span class="badge b-ml">Machine Learning</span><span class="badge b-de">Data Engineering</span><span class="yr">2026</span></div>
-          <h3 class="cap"><span lang="en">Preloved Fashion Marketplace - Network &amp; Sentiment Research</span><span lang="id">Marketplace Fashion Preloved - Riset Jaringan &amp; Sentimen</span></h3>
-          <p class="sum"><span lang="en">An end-to-end research pipeline on Indonesia's largest preloved-fashion platform: who are the influential sellers (KOLs), and how does their position in the network relate to customer sentiment on price, quality and risk?</span><span lang="id">Pipeline riset end-to-end pada platform fashion preloved terbesar di Indonesia: siapa seller paling berpengaruh (KOL), dan bagaimana posisi mereka di jaringan berhubungan dengan sentimen pelanggan terhadap harga, kualitas, dan risiko?</span></p>
-          <div class="res-t"><span lang="en">What I did &amp; results</span><span lang="id">Yang saya kerjakan &amp; hasil</span></div>
-          <ul class="res">
-            <li lang="en">Built a custom scraper and collected <b>8,593 products, 8,879 reviews and 4,176 users</b>.</li>
-            <li lang="id">Membangun scraper sendiri dan mengumpulkan <b>8.593 produk, 8.879 ulasan, dan 4.176 pengguna</b>.</li>
-            <li lang="en">Modelled a buyer–seller network (2,355 nodes) - Louvain detected <b>507 communities</b> and identified <b>236 KOLs</b>.</li>
-            <li lang="id">Memodelkan jaringan buyer–seller (2.355 node) - algoritma Louvain mendeteksi <b>507 komunitas</b> dan mengidentifikasi <b>236 KOL</b>.</li>
-            <li lang="en">Labelled review aspects &amp; sentiment, then compared <b>4 classifiers</b> (Random Forest, Gradient Boosting, Logistic Regression, SVM) with cross-validation.</li>
-            <li lang="id">Memberi label aspek &amp; sentimen ulasan, lalu membandingkan <b>4 model klasifikasi</b> (Random Forest, Gradient Boosting, Logistic Regression, SVM) dengan cross-validation.</li>
+        <div class="p-fig" data-lb><img src="assets/tableau/ssdc.png" alt="E-commerce Tableau dashboard" loading="lazy"></div>
+        <div class="p-body">
+          <div class="p-meta"><span class="chip award">🏆 <span lang="en">National finalist</span><span lang="id">Finalis nasional</span></span><span class="p-yr">Sep 2025</span></div>
+          <h3 class="cap">E-Commerce Sales &amp; Satisfaction Dashboard</h3>
+          <p class="p-sum"><span lang="en">Statistics Dashboard Competition, Sebelas Maret Statistics Fair 2025.</span><span lang="id">Statistics Dashboard Competition, Sebelas Maret Statistics Fair 2025.</span></p>
+          <ul class="dots">
+            <li lang="en">Built an interactive Tableau dashboard with <b>9 visualizations</b> from a multi-table dataset.</li>
+            <li lang="id">Membangun dashboard Tableau interaktif dengan <b>9 visualisasi</b> dari dataset multi-tabel.</li>
+            <li lang="en">Found <b>São Paulo</b> as the top sales hub and <b>credit cards (78.34%)</b> as the dominant payment method.</li>
+            <li lang="id">Menemukan <b>São Paulo</b> sebagai pusat penjualan tertinggi dan <b>kartu kredit (78,34%)</b> sebagai metode bayar dominan.</li>
           </ul>
-          <div class="proj-foot">
-            <div class="tags"><span class="tag">Python</span><span class="tag">Web Scraping</span><span class="tag">NetworkX</span><span class="tag">scikit-learn</span><span class="tag">ABSA</span><span class="tag">Parquet</span></div>
-            <div class="links"><a class="chip-link" href="https://github.com/JonathanMangiring/preloved-sna-absa" target="_blank" rel="noopener">GitHub ↗</a></div>
-          </div>
+          <div class="p-foot"><div class="tags"><span class="tag">Tableau</span></div><a class="lnk" href="https://public.tableau.com/app/profile/jonathan.panggabean/viz/SSDCWorkbook_17530292297530/Story1" target="_blank" rel="noopener"><span lang="en">Open dashboard</span><span lang="id">Buka dashboard</span> ↗</a></div>
         </div>
       </article>
 
-      <!-- P2 -->
+      <!-- Preloved -->
       <article class="card proj rv">
-        <div class="proj-fig" data-lb><img src="assets/projects/aspect-network.png" alt="Aspect co-occurrence network" loading="lazy"><span class="zoom">⤢ zoom</span></div>
-        <div class="proj-body">
-          <div class="proj-top"><span class="badge b-nlp">NLP · Deep Learning</span><span class="badge b-ml">Network Analysis</span><span class="yr">2026</span></div>
-          <h3 class="cap"><span lang="en">What Do Tokopedia Customers Complain About? - Aspect Co-occurrence Network</span><span lang="id">Apa yang Dikeluhkan Pembeli Tokopedia? - Jaringan Ko-okurensi Aspek</span></h3>
-          <p class="sum"><span lang="en">Combined Aspect-Based Sentiment Analysis with Social Network Analysis to see which product aspects (price, quality, delivery, service, packing) are mentioned together - and which ones drag sentiment down.</span><span lang="id">Menggabungkan Aspect-Based Sentiment Analysis dengan Social Network Analysis untuk melihat aspek produk mana (harga, kualitas, pengiriman, pelayanan, packing) yang sering dibahas bersamaan - dan mana yang menurunkan sentimen.</span></p>
-          <div class="res-t"><span lang="en">What I did &amp; results</span><span lang="id">Yang saya kerjakan &amp; hasil</span></div>
-          <ul class="res">
-            <li lang="en">Applied a fine-tuned <b>IndoBERT ABSA</b> model to <b>~40,600 product reviews</b>; validated predictions against real star ratings.</li>
-            <li lang="id">Menerapkan model <b>IndoBERT ABSA</b> pada <b>~40.600 ulasan produk</b>; hasil prediksi divalidasi dengan rating bintang asli.</li>
-            <li lang="en">Key insight: <b>delivery and customer service</b> have the highest share of negative sentiment and act as "bridge" aspects - logistics and CS are the main complaint hotspots.</li>
-            <li lang="id">Insight utama: aspek <b>pengiriman dan pelayanan</b> memiliki proporsi sentimen negatif tertinggi dan menjadi aspek "jembatan" - logistik dan CS adalah titik rawan komplain.</li>
-            <li lang="en">Delivered <b>15 visualizations</b> and a one-page summary dashboard for business stakeholders.</li>
-            <li lang="id">Menghasilkan <b>15 visualisasi</b> dan dashboard ringkasan satu halaman untuk stakeholder bisnis.</li>
+        <div class="p-fig" data-lb><img src="assets/projects/preloved-communities.png" alt="Buyer-seller network with Louvain communities" loading="lazy"></div>
+        <div class="p-body">
+          <div class="p-meta"><span class="chip pink">NLP · SNA</span><span class="chip">Machine Learning</span><span class="p-yr">2026</span></div>
+          <h3 class="cap"><span lang="en">Preloved Fashion: Network &amp; Sentiment Research</span><span lang="id">Fashion Preloved: Riset Jaringan &amp; Sentimen</span></h3>
+          <ul class="dots">
+            <li lang="en">Scraped <b>8,593 products, 8,879 reviews, 4,176 users</b> from Indonesia's largest preloved marketplace.</li>
+            <li lang="id">Scraping <b>8.593 produk, 8.879 ulasan, 4.176 pengguna</b> dari marketplace preloved terbesar di Indonesia.</li>
+            <li lang="en">Louvain detected <b>507 communities and 236 KOLs</b>; compared 4 classifiers (RF, GB, LR, SVM).</li>
+            <li lang="id">Louvain mendeteksi <b>507 komunitas dan 236 KOL</b>; membandingkan 4 model klasifikasi (RF, GB, LR, SVM).</li>
           </ul>
-          <div class="proj-foot">
-            <div class="tags"><span class="tag">Python</span><span class="tag">IndoBERT</span><span class="tag">Hugging Face</span><span class="tag">NetworkX</span><span class="tag">Jupyter</span></div>
-            <div class="links"><a class="chip-link" href="https://github.com/JonathanMangiring/aspect-cooccurrence-network" target="_blank" rel="noopener">GitHub ↗</a></div>
-          </div>
+          <div class="p-foot"><div class="tags"><span class="tag">NetworkX</span><span class="tag">scikit-learn</span></div><a class="lnk" href="https://github.com/JonathanMangiring/preloved-sna-absa" target="_blank" rel="noopener">GitHub ↗</a></div>
         </div>
       </article>
 
-      <!-- P3 -->
+      <!-- Aspect network -->
       <article class="card proj rv">
-        <div class="proj-fig" data-lb><img src="assets/projects/sp500-comparison.png" alt="Cumulative return comparison of momentum and low-volatility factors" loading="lazy"><span class="zoom">⤢ zoom</span></div>
-        <div class="proj-body">
-          <div class="proj-top"><span class="badge b-q">Quant Research</span><span class="badge b-ml">Statistics</span><span class="yr">2026</span></div>
-          <h3 class="cap"><span lang="en">Momentum &amp; Low-Volatility Factor Research on the S&amp;P 500 (2015–2026)</span><span lang="id">Riset Faktor Momentum &amp; Low-Volatility pada S&amp;P 500 (2015–2026)</span></h3>
-          <p class="sum"><span lang="en">Do two classic stock-market "anomalies" still work? I tested them rigorously on all 503 S&amp;P 500 stocks over 11.5 years - focusing on statistical validity rather than flashy backtest returns.</span><span lang="id">Apakah dua "anomali" klasik pasar saham masih berlaku? Saya mengujinya secara ketat pada 503 saham S&amp;P 500 selama 11,5 tahun - berfokus pada validitas statistik, bukan sekadar angka return backtest.</span></p>
-          <div class="res-t"><span lang="en">What I did &amp; results</span><span lang="id">Yang saya kerjakan &amp; hasil</span></div>
-          <ul class="res">
-            <li lang="en">Built Information Coefficient analysis, quintile long-short portfolios, sub-period robustness checks and transaction-cost estimates.</li>
-            <li lang="id">Membangun analisis Information Coefficient, portofolio long-short per kuintil, uji ketahanan sub-periode, dan estimasi biaya transaksi.</li>
-            <li lang="en">Found momentum had <b>no reliable predictive power</b> (IC ≈ 0), while low-volatility was <b>significantly reversed</b> (t-stat −2.79).</li>
-            <li lang="id">Menemukan momentum <b>tidak memiliki daya prediksi yang andal</b> (IC ≈ 0), sedangkan low-volatility <b>terbalik secara signifikan</b> (t-stat −2,79).</li>
-            <li lang="en"><b>Caught and fixed a sampling bias</b> in my own early pipeline that had inflated results - a lesson in validating before trusting a model.</li>
-            <li lang="id"><b>Mendeteksi dan memperbaiki bias sampel</b> di pipeline awal saya sendiri yang membuat hasil terlihat terlalu bagus - pelajaran untuk selalu memvalidasi sebelum memercayai model.</li>
+        <div class="p-fig" data-lb><img src="assets/projects/aspect-network.png" alt="Aspect co-occurrence network" loading="lazy"></div>
+        <div class="p-body">
+          <div class="p-meta"><span class="chip pink">NLP · IndoBERT</span><span class="p-yr">2026</span></div>
+          <h3 class="cap"><span lang="en">What Do Tokopedia Customers Complain About?</span><span lang="id">Apa yang Dikeluhkan Pembeli Tokopedia?</span></h3>
+          <ul class="dots">
+            <li lang="en">Applied <b>IndoBERT ABSA</b> to <b>~40,600 reviews</b>, validated against real star ratings.</li>
+            <li lang="id">Menerapkan <b>IndoBERT ABSA</b> pada <b>~40.600 ulasan</b>, divalidasi dengan rating bintang asli.</li>
+            <li lang="en"><b>Delivery and service</b> carry the most negative sentiment and bridge other aspects.</li>
+            <li lang="id">Aspek <b>pengiriman dan pelayanan</b> paling banyak sentimen negatif dan menjadi aspek penghubung.</li>
           </ul>
-          <div class="proj-foot">
-            <div class="tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">yfinance</span><span class="tag">Statistics</span><span class="tag">Backtesting</span></div>
-            <div class="links"><a class="chip-link" href="https://github.com/JonathanMangiring/sp500-factor-research" target="_blank" rel="noopener">GitHub ↗</a></div>
-          </div>
+          <div class="p-foot"><div class="tags"><span class="tag">Hugging Face</span><span class="tag">NetworkX</span></div><a class="lnk" href="https://github.com/JonathanMangiring/aspect-cooccurrence-network" target="_blank" rel="noopener">GitHub ↗</a></div>
         </div>
       </article>
 
-      <!-- P4 -->
+      <!-- House price -->
       <article class="card proj rv">
-        <div class="proj-fig" data-lb><img src="assets/tableau/ssdc.png" alt="E-commerce Tableau dashboard" loading="lazy"><span class="zoom">⤢ zoom</span></div>
-        <div class="proj-body">
-          <div class="proj-top"><span class="badge b-bi">BI · Dashboard</span><span class="badge b-grey">🏆 <span lang="en">National finalist</span><span lang="id">Finalis nasional</span></span><span class="yr">2025</span></div>
-          <h3 class="cap"><span lang="en">Optimizing Satisfaction &amp; Sales - E-Commerce Dashboard</span><span lang="id">Optimizing Satisfaction &amp; Sales - Dashboard E-Commerce</span></h3>
-          <p class="sum"><span lang="en">An interactive Tableau data story built for the Statistics Dashboard Competition (SSDC) at Sebelas Maret Statistics Fair 2025, where our team reached the national finals.</span><span lang="id">Data story interaktif di Tableau untuk Statistics Dashboard Competition (SSDC) di Sebelas Maret Statistics Fair 2025, di mana tim kami lolos ke final nasional.</span></p>
-          <div class="res-t"><span lang="en">What I did &amp; results</span><span lang="id">Yang saya kerjakan &amp; hasil</span></div>
-          <ul class="res">
-            <li lang="en">Built <b>9 visualizations</b> from a multi-table e-commerce dataset, structured as business questions: what sells best, who pays and how, how fast orders arrive, where &amp; when customers buy.</li>
-            <li lang="id">Membangun <b>9 visualisasi</b> dari dataset e-commerce multi-tabel, disusun sebagai pertanyaan bisnis: produk apa yang paling laku, siapa yang membayar dan caranya, seberapa cepat pesanan tiba, di mana &amp; kapan pelanggan membeli.</li>
-            <li lang="en">Identified <b>São Paulo as the top sales hub</b> and <b>credit cards as the dominant payment method (78.34%)</b>.</li>
-            <li lang="id">Mengidentifikasi <b>São Paulo sebagai pusat penjualan tertinggi</b> dan <b>dominasi kartu kredit sebagai metode pembayaran (78,34%)</b>.</li>
-            <li lang="en">My most-viewed public dashboard (<b>190+ views</b>).</li>
-            <li lang="id">Dashboard publik saya yang paling banyak dilihat (<b>190+ views</b>).</li>
-          </ul>
-          <div class="proj-foot">
-            <div class="tags"><span class="tag">Tableau</span><span class="tag">Data Storytelling</span><span class="tag">Dashboard Design</span></div>
-            <div class="links"><a class="chip-link" href="https://public.tableau.com/app/profile/jonathan.panggabean/viz/SSDCWorkbook_17530292297530/Story1" target="_blank" rel="noopener"><span lang="en">Open dashboard</span><span lang="id">Buka dashboard</span> ↗</a></div>
-          </div>
-        </div>
-      </article>
-
-      <!-- P4b: House price -->
-      <article class="card proj rv">
-        <div class="proj-fig svg" aria-hidden="true">
-          <svg viewBox="0 0 320 210" width="100%" style="max-width:320px;padding:16px" font-family="JetBrains Mono, monospace" font-size="10.5">
-            <path d="M34 20V176H306" stroke="#94a3b8" fill="none"/>
-            <text x="12" y="100" fill="#64748b" transform="rotate(-90 12 100)" text-anchor="middle">price</text>
-            <text x="170" y="196" fill="#64748b" text-anchor="middle">land / building area · location</text>
-            <g fill="#14b8a6" fill-opacity=".75">
-              <circle cx="52" cy="160" r="4"/><circle cx="66" cy="150" r="4"/><circle cx="78" cy="156" r="4"/><circle cx="92" cy="138" r="4"/><circle cx="104" cy="142" r="4"/><circle cx="118" cy="124" r="4"/><circle cx="130" cy="130" r="4"/><circle cx="146" cy="112" r="4"/><circle cx="158" cy="118" r="4"/><circle cx="172" cy="98" r="4"/><circle cx="186" cy="104" r="4"/><circle cx="198" cy="88" r="4"/><circle cx="214" cy="80" r="4"/><circle cx="226" cy="86" r="4"/><circle cx="240" cy="66" r="4"/><circle cx="256" cy="70" r="4"/><circle cx="270" cy="52" r="4"/><circle cx="286" cy="44" r="4"/>
+        <div class="p-fig dark" aria-hidden="true">
+          <svg viewBox="0 0 320 200" font-family="JetBrains Mono, monospace" font-size="11">
+            <path d="M34 18V168H306" stroke="#4a525e" fill="none"/>
+            <text x="14" y="95" fill="#7c828a" transform="rotate(-90 14 95)" text-anchor="middle">price</text>
+            <text x="170" y="190" fill="#7c828a" text-anchor="middle">land · building · location</text>
+            <g fill="#63b3ed" fill-opacity=".85">
+              <circle cx="52" cy="152" r="4"/><circle cx="66" cy="142" r="4"/><circle cx="78" cy="148" r="4"/><circle cx="92" cy="130" r="4"/><circle cx="104" cy="134" r="4"/><circle cx="118" cy="116" r="4"/><circle cx="130" cy="122" r="4"/><circle cx="146" cy="104" r="4"/><circle cx="158" cy="110" r="4"/><circle cx="172" cy="90" r="4"/><circle cx="186" cy="96" r="4"/><circle cx="198" cy="80" r="4"/><circle cx="214" cy="72" r="4"/><circle cx="226" cy="78" r="4"/><circle cx="240" cy="58" r="4"/><circle cx="256" cy="62" r="4"/><circle cx="270" cy="44" r="4"/><circle cx="286" cy="36" r="4"/>
             </g>
-            <path d="M44 162L296 40" stroke="#1d4ed8" stroke-width="2"/>
-            <rect x="46" y="24" width="96" height="24" rx="6" fill="#e8eefc"/><text x="94" y="40" text-anchor="middle" fill="#1d4ed8">R² = 0.876</text>
+            <path d="M44 154L296 32" stroke="#dc76b4" stroke-width="2.2"/>
+            <rect x="46" y="20" width="100" height="26" rx="6" fill="rgba(220,118,180,.16)"/><text x="96" y="37" text-anchor="middle" fill="#e996c8">R² = 0.876</text>
           </svg>
         </div>
-        <div class="proj-body">
-          <div class="proj-top"><span class="badge b-ml">Statistics · Regression</span><span class="badge b-grey">🏆 <span lang="en">Finalist PIMTUS</span><span lang="id">Finalis PIMTUS</span></span><span class="yr">Jun 2024</span></div>
-          <h3 class="cap"><span lang="en">House Price Prediction using Multiple Linear Regression</span><span lang="id">Prediksi Harga Rumah dengan Regresi Linier Berganda</span></h3>
-          <p class="sum"><span lang="en">A scientific paper for the Student Scientific Week (PIMTUS) at Telkom University Surabaya, which reached the finals: how do location and land/building size drive house prices?</span><span lang="id">Karya tulis ilmiah untuk Pekan Ilmiah Mahasiswa (PIMTUS) Telkom University Surabaya yang lolos ke final: seberapa besar pengaruh lokasi serta luas tanah/bangunan terhadap harga rumah?</span></p>
-          <div class="res-t"><span lang="en">What I did &amp; results</span><span lang="id">Yang saya kerjakan &amp; hasil</span></div>
-          <ul class="res">
-            <li lang="en">Built a multiple linear regression model in Python (NumPy, statsmodels) with <b>R² = 0.876</b>.</li>
-            <li lang="id">Membangun model regresi linier berganda dengan Python (NumPy, statsmodels) dengan <b>R² = 0,876</b>.</li>
-            <li lang="en">Turned the results into <b>land-use policy recommendations</b> for sustainable urban development.</li>
-            <li lang="id">Mengubah hasil analisis menjadi <b>rekomendasi kebijakan penggunaan lahan</b> untuk pembangunan kota berkelanjutan.</li>
+        <div class="p-body">
+          <div class="p-meta"><span class="chip award">🏆 <span lang="en">Finalist PIMTUS 2024</span><span lang="id">Finalis PIMTUS 2024</span></span><span class="p-yr">Jun 2024</span></div>
+          <h3 class="cap"><span lang="en">House Price Prediction with Multiple Linear Regression</span><span lang="id">Prediksi Harga Rumah dengan Regresi Linier Berganda</span></h3>
+          <ul class="dots">
+            <li lang="en">Modeled how location, land and building area drive prices (NumPy, Statsmodels): <b>R² = 0.876</b>.</li>
+            <li lang="id">Memodelkan pengaruh lokasi, luas tanah, dan luas bangunan terhadap harga (NumPy, Statsmodels): <b>R² = 0,876</b>.</li>
+            <li lang="en">Turned the findings into <b>land-use policy recommendations</b>.</li>
+            <li lang="id">Mengubah temuan menjadi <b>rekomendasi kebijakan penggunaan lahan</b>.</li>
           </ul>
-          <div class="proj-foot">
-            <div class="tags"><span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">statsmodels</span><span class="tag">Regression</span></div>
-          </div>
+          <div class="p-foot"><div class="tags"><span class="tag">Statsmodels</span><span class="tag">Regression</span></div></div>
         </div>
       </article>
 
-      <!-- P5 -->
+      <!-- S&P 500 -->
       <article class="card proj rv">
-        <div class="proj-fig svg" aria-hidden="true">
-          <svg viewBox="0 0 320 200" width="100%" style="max-width:320px;padding:16px" font-family="JetBrains Mono, monospace" font-size="10">
-            <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker></defs>
-            <g stroke="#64748b" stroke-width="1.4" fill="none" marker-end="url(#ar)">
-              <path d="M78 52H112"/><path d="M190 52H224"/><path d="M262 72V108"/><path d="M224 128H190"/>
-            </g>
+        <div class="p-fig" data-lb><img src="assets/projects/sp500-comparison.png" alt="Cumulative return of momentum and low-volatility factors" loading="lazy"></div>
+        <div class="p-body">
+          <div class="p-meta"><span class="chip pink">Quant Research</span><span class="p-yr">2026</span></div>
+          <h3 class="cap"><span lang="en">S&amp;P 500 Momentum &amp; Low-Volatility Factors</span><span lang="id">Faktor Momentum &amp; Low-Volatility S&amp;P 500</span></h3>
+          <ul class="dots">
+            <li lang="en">Tested both factors on <b>503 stocks, 2015-2026</b> with IC analysis, long-short quintiles and cost estimates.</li>
+            <li lang="id">Menguji kedua faktor pada <b>503 saham, 2015-2026</b> dengan analisis IC, portofolio kuintil long-short, dan estimasi biaya.</li>
+            <li lang="en">Caught and fixed a <b>sampling bias</b> in my own pipeline that had inflated results.</li>
+            <li lang="id">Mendeteksi dan memperbaiki <b>bias sampel</b> di pipeline saya sendiri yang membuat hasil terlalu bagus.</li>
+          </ul>
+          <div class="p-foot"><div class="tags"><span class="tag">pandas</span><span class="tag">Statistics</span></div><a class="lnk" href="https://github.com/JonathanMangiring/sp500-factor-research" target="_blank" rel="noopener">GitHub ↗</a></div>
+        </div>
+      </article>
+
+      <!-- Erigo -->
+      <article class="card proj wide-lg rv">
+        <div class="p-fig dark" aria-hidden="true">
+          <svg viewBox="0 0 320 200" font-family="JetBrains Mono, monospace" font-size="10.5">
+            <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b7380"/></marker></defs>
+            <g stroke="#6b7380" stroke-width="1.4" fill="none" marker-end="url(#ar)"><path d="M80 52H112"/><path d="M190 52H222"/><path d="M262 72V106"/><path d="M222 126H190"/></g>
             <g text-anchor="middle">
-              <rect x="10" y="32" width="68" height="40" rx="7" fill="#fff" stroke="#cbd5e1"/><text x="44" y="50" fill="#0f172a">Shopify</text><text x="44" y="63" fill="#64748b">JSON API</text>
-              <rect x="112" y="32" width="78" height="40" rx="7" fill="#e6f6f4" stroke="#14b8a6"/><text x="151" y="50" fill="#0f766e">scraper.py</text><text x="151" y="63" fill="#64748b">retry · delay</text>
-              <rect x="224" y="32" width="78" height="40" rx="7" fill="#fff" stroke="#cbd5e1"/><text x="263" y="50" fill="#0f172a">clean &amp;</text><text x="263" y="63" fill="#64748b">feature eng.</text>
-              <rect x="224" y="108" width="78" height="40" rx="7" fill="#fff" stroke="#cbd5e1"/><text x="263" y="126" fill="#0f172a">SQLite</text><text x="263" y="139" fill="#64748b">normalized</text>
-              <rect x="112" y="108" width="78" height="40" rx="7" fill="#fdf3e6" stroke="#d97706"/><text x="151" y="126" fill="#b45309">Tableau</text><text x="151" y="139" fill="#64748b">dashboard</text>
+              <rect x="10" y="32" width="70" height="40" rx="8" fill="#2c333d" stroke="#4a525e"/><text x="45" y="50" fill="#fff">Shopify</text><text x="45" y="63" fill="#9da1a6">JSON</text>
+              <rect x="112" y="32" width="78" height="40" rx="8" fill="rgba(220,118,180,.15)" stroke="#dc76b4"/><text x="151" y="50" fill="#e996c8">scraper</text><text x="151" y="63" fill="#9da1a6">retry · delay</text>
+              <rect x="222" y="32" width="80" height="40" rx="8" fill="#2c333d" stroke="#4a525e"/><text x="262" y="50" fill="#fff">clean</text><text x="262" y="63" fill="#9da1a6">features</text>
+              <rect x="222" y="106" width="80" height="40" rx="8" fill="#2c333d" stroke="#4a525e"/><text x="262" y="124" fill="#fff">SQLite</text><text x="262" y="137" fill="#9da1a6">normalized</text>
+              <rect x="112" y="106" width="78" height="40" rx="8" fill="rgba(246,173,85,.14)" stroke="#f6ad55"/><text x="151" y="124" fill="#f6ad55">Tableau</text><text x="151" y="137" fill="#9da1a6">BI</text>
             </g>
-            <text x="10" y="186" fill="#64748b">309 products · 1,623 variants</text>
+            <text x="10" y="182" fill="#7c828a">309 products · 1,623 variants</text>
           </svg>
         </div>
-        <div class="proj-body">
-          <div class="proj-top"><span class="badge b-de">Data Engineering</span><span class="badge b-bi">Business Intelligence</span><span class="yr">2026</span></div>
-          <h3 class="cap"><span lang="en">Erigo Store - Pricing &amp; Discount Analysis Pipeline</span><span lang="id">Erigo Store - Pipeline Analisis Harga &amp; Diskon</span></h3>
-          <p class="sum"><span lang="en">End-to-end ETL + BI pipeline for one of Indonesia's largest local fashion brands, analysing pricing strategy, discount depth and stock availability.</span><span lang="id">Pipeline ETL + BI end-to-end untuk salah satu brand fashion lokal terbesar di Indonesia, menganalisis strategi harga, kedalaman diskon, dan ketersediaan stok.</span></p>
-          <div class="res-t"><span lang="en">What I did &amp; results</span><span lang="id">Yang saya kerjakan &amp; hasil</span></div>
-          <ul class="res">
-            <li lang="en">Wrote a polite, server-friendly scraper (retry logic + delays), then cleaned, imputed and engineered features into a normalized SQLite database.</li>
-            <li lang="id">Menulis scraper yang ramah server (retry logic + jeda), lalu membersihkan, mengimputasi, dan membuat fitur baru ke dalam database SQLite yang ternormalisasi.</li>
-            <li lang="en">Found <b>95.5% of products on discount</b> with an <b>average discount of 43.2%</b>; ~58% of products sit in the Rp100K–200K price band.</li>
-            <li lang="id">Menemukan <b>95,5% produk sedang diskon</b> dengan <b>rata-rata diskon 43,2%</b>; ~58% produk berada di rentang harga Rp100–200 ribu.</li>
+        <div class="p-body">
+          <div class="p-meta"><span class="chip pink">Data Engineering · BI</span><span class="p-yr">2026</span></div>
+          <h3 class="cap"><span lang="en">Erigo Store Pricing &amp; Discount Pipeline</span><span lang="id">Pipeline Harga &amp; Diskon Erigo Store</span></h3>
+          <ul class="dots">
+            <li lang="en">Built a polite scraper and ETL into a normalized SQLite database.</li>
+            <li lang="id">Membangun scraper yang ramah server dan ETL ke database SQLite yang ternormalisasi.</li>
+            <li lang="en"><b>95.5% of products discounted</b>, average discount <b>43.2%</b>.</li>
+            <li lang="id"><b>95,5% produk sedang diskon</b>, rata-rata diskon <b>43,2%</b>.</li>
           </ul>
-          <div class="proj-foot">
-            <div class="tags"><span class="tag">Python</span><span class="tag">ETL</span><span class="tag">SQLite</span><span class="tag">SQL</span><span class="tag">Tableau</span></div>
-            <div class="links"><a class="chip-link" href="https://github.com/JonathanMangiring/erigo-data-pipeline" target="_blank" rel="noopener">GitHub ↗</a></div>
-          </div>
+          <div class="p-foot"><div class="tags"><span class="tag">ETL</span><span class="tag">SQL</span></div><a class="lnk" href="https://github.com/JonathanMangiring/erigo-data-pipeline" target="_blank" rel="noopener">GitHub ↗</a></div>
         </div>
       </article>
     </div>
 
-    <h3 class="more-t rv"><span lang="en">More projects</span><span lang="id">Proyek lainnya</span></h3>
+    <h3 class="more-h rv"><span lang="en">More projects</span><span lang="id">Proyek lainnya</span></h3>
     <div class="more">
-      <div class="card mini rv">
-        <div class="proj-top"><span class="badge b-ml">Computer Vision</span><span class="yr">2025</span></div>
-        <h4>CatXDog - <span lang="en">Pet Breed Classifier App</span><span lang="id">Aplikasi Klasifikasi Ras Hewan</span></h4>
-        <p><span lang="en">Streamlit web app: upload a photo and get the top-3 predicted cat/dog breeds with confidence scores. ResNet101 with transfer learning.</span><span lang="id">Aplikasi web Streamlit: unggah foto, dapatkan 3 prediksi ras kucing/anjing teratas beserta confidence score. ResNet101 dengan transfer learning.</span></p>
-        <div class="links"><a class="chip-link" href="https://github.com/JonathanMangiring/dog-breed-classifier" target="_blank" rel="noopener">GitHub ↗</a></div>
-      </div>
-      <div class="card mini rv">
-        <div class="proj-top"><span class="badge b-bi">Data Visualization</span><span class="yr">2025</span></div>
-        <h4><span lang="en">Infographic - IoT Microgrids for a Greener Indonesia</span><span lang="id">Infografis - Microgrid IoT untuk Indonesia Hijau</span></h4>
-        <p><span lang="en">Competition infographic on Indonesia's carbon emissions, renewable-energy potential by region and how IoT microgrids work.</span><span lang="id">Infografis kompetisi tentang emisi karbon Indonesia, potensi EBT per wilayah, dan cara kerja microgrid berbasis IoT.</span></p>
-        <div class="links"><button class="chip-link" type="button" data-lb-src="assets/img/infographic-microgrid.png" data-lb-cap="Infographic - IoT Microgrids for a Greener Indonesia"><span lang="en">View infographic</span><span lang="id">Lihat infografis</span> ⤢</button></div>
-      </div>
-      <div class="card mini rv">
-        <div class="proj-top"><span class="badge b-ml">EDA</span><span class="yr">2024</span></div>
-        <h4><span lang="en">Spotify Streams - Exploratory Data Analysis</span><span lang="id">Spotify Streams - Exploratory Data Analysis</span></h4>
-        <p><span lang="en">Cleaning, missing-value handling, duplicate checks, box plots and correlation analysis on 2,500 top Spotify songs.</span><span lang="id">Pembersihan data, penanganan missing value, cek duplikat, box plot, dan analisis korelasi pada 2.500 lagu teratas Spotify.</span></p>
-        <div class="links"><a class="chip-link" href="https://github.com/JonathanMangiring/Infarstruktur-dan-platfrom-untuk-Datascience" target="_blank" rel="noopener">GitHub ↗</a></div>
-      </div>
-      <div class="card mini rv">
-        <div class="proj-top"><span class="badge b-grey">Full-Stack</span><span class="yr">2025</span></div>
-        <h4><span lang="en">Logistic Center - Campus Asset Booking System</span><span lang="id">Logistic Center - Sistem Peminjaman Aset Kampus</span></h4>
-        <p><span lang="en">Multi-role web app (students, lecturers, staff, verifiers) with booking calendar, approvals and reports. React + TypeScript, Java Servlet, MySQL.</span><span lang="id">Aplikasi web multi-role (mahasiswa, dosen, staff, verifikator) dengan kalender peminjaman, verifikasi, dan laporan. React + TypeScript, Java Servlet, MySQL.</span></p>
-        <div class="links"><a class="chip-link" href="https://github.com/JonathanMangiring/logisticcenter" target="_blank" rel="noopener">Frontend ↗</a><a class="chip-link" href="https://github.com/JonathanMangiring/logisticcenter-backend" target="_blank" rel="noopener">Backend ↗</a></div>
-      </div>
-      <div class="card mini rv">
-        <div class="proj-top"><span class="badge b-grey">Project Management</span><span class="yr">2025</span></div>
-        <h4><span lang="en">PTSP KLHK - Digital Licensing Information System</span><span lang="id">PTSP KLHK - Sistem Informasi Perizinan Digital</span></h4>
-        <p><span lang="en">Academic project for the Ministry of Environment &amp; Forestry: PMBOK-based project plan, 10-module SRS and Figma UI/UX. Approved by the sponsor.</span><span lang="id">Proyek akademik untuk KLHK: Project Management Plan berbasis PMBOK, SRS 10 modul, dan desain UI/UX di Figma. Disetujui oleh sponsor.</span></p>
-        <div class="links"><a class="chip-link" href="https://youtu.be/JS9f00hmzTw" target="_blank" rel="noopener">Demo ↗</a><a class="chip-link" href="https://github.com/JonathanMangiring/SISTEM-INFORMASI-PELAYANAN-TERPADU-SATU-PINTU-PTSP-" target="_blank" rel="noopener">GitHub ↗</a></div>
-      </div>
+      <div class="card mini rv"><div class="ic">CV</div><div><h4>CatXDog · <span lang="en">Pet Breed Classifier App</span><span lang="id">Aplikasi Klasifikasi Ras Hewan</span></h4><p><span lang="en">Streamlit app: top-3 cat/dog breed predictions with confidence, ResNet101 transfer learning.</span><span lang="id">Aplikasi Streamlit: 3 prediksi ras kucing/anjing teratas beserta confidence, transfer learning ResNet101.</span></p><a class="lnk" href="https://github.com/JonathanMangiring/dog-breed-classifier" target="_blank" rel="noopener">GitHub ↗</a></div></div>
+      <div class="card mini rv"><div class="ic">viz</div><div><h4><span lang="en">Infographic · IoT Microgrids for a Greener Indonesia</span><span lang="id">Infografis · Microgrid IoT untuk Indonesia Hijau</span></h4><p><span lang="en">Competition infographic on emissions, renewable potential by region and IoT microgrids.</span><span lang="id">Infografis kompetisi tentang emisi, potensi EBT per wilayah, dan microgrid IoT.</span></p><button class="lnk" type="button" data-lb-src="assets/img/infographic-microgrid.png" data-lb-cap="Infographic · IoT Microgrids for a Greener Indonesia"><span lang="en">View</span><span lang="id">Lihat</span> ⤢</button></div></div>
+      <div class="card mini rv"><div class="ic">EDA</div><div><h4>Spotify Streams · Exploratory Data Analysis</h4><p><span lang="en">Cleaning, missing values, duplicates, box plots and correlations on 2,500 top songs.</span><span lang="id">Pembersihan data, missing value, duplikat, box plot, dan korelasi pada 2.500 lagu teratas.</span></p><a class="lnk" href="https://github.com/JonathanMangiring/Infarstruktur-dan-platfrom-untuk-Datascience" target="_blank" rel="noopener">GitHub ↗</a></div></div>
+      <div class="card mini rv"><div class="ic">web</div><div><h4>Logistic Center · <span lang="en">Campus Asset Booking</span><span lang="id">Peminjaman Aset Kampus</span></h4><p><span lang="en">Multi-role web app with booking calendar and approvals. React, TypeScript, Java Servlet, MySQL.</span><span lang="id">Aplikasi web multi-role dengan kalender peminjaman dan verifikasi. React, TypeScript, Java Servlet, MySQL.</span></p><a class="lnk" href="https://github.com/JonathanMangiring/logisticcenter" target="_blank" rel="noopener">Frontend ↗</a><a class="lnk" href="https://github.com/JonathanMangiring/logisticcenter-backend" target="_blank" rel="noopener">Backend ↗</a></div></div>
     </div>
   </div>
 </section>
 
-<!-- ============ TABLEAU ============ -->
-<section id="dashboards">
+<!-- ================= DASHBOARDS ================= -->
+<section class="s2" id="dashboards">
   <div class="wrap">
-    <div class="sec-head rv tab-head">
-      <div>
-        <div class="eyebrow">04 · dashboards</div>
-        <h2><span lang="en">Tableau Public dashboards</span><span lang="id">Dashboard Tableau Public</span></h2>
-        <p><span lang="en">Interactive dashboards published on Tableau Public - click any card to open it.</span><span lang="id">Dashboard interaktif yang dipublikasikan di Tableau Public - klik kartu untuk membukanya.</span></p>
-      </div>
-      <a class="btn btn-ghost btn-sm" href="https://public.tableau.com/app/profile/jonathan.panggabean/vizzes" target="_blank" rel="noopener"><span lang="en">Full Tableau profile</span><span lang="id">Profil Tableau lengkap</span> ↗</a>
+    <div class="head rv">
+      <div class="kicker">04 · dashboards</div>
+      <h2>Dashboards</h2>
+      <p><span lang="en">Interactive Tableau Public dashboards. Click any card to explore it live.</span><span lang="id">Dashboard interaktif di Tableau Public. Klik kartu untuk membukanya langsung.</span></p>
     </div>
-    <div class="tab-grid">
-      <a class="card viz rv" href="https://public.tableau.com/app/profile/jonathan.panggabean/viz/SSDCWorkbook_17530292297530/Story1" target="_blank" rel="noopener">
-        <div class="viz-img"><img src="assets/tableau/ssdc.png" alt="" loading="lazy"></div>
-        <div class="viz-b"><h4><span lang="en">E-Commerce Satisfaction &amp; Sales</span><span lang="id">Kepuasan &amp; Penjualan E-Commerce</span></h4><p><span lang="en">Data story · national competition finalist</span><span lang="id">Data story · finalis kompetisi nasional</span></p><div class="v"><span>194 views</span><span>Open ↗</span></div></div>
-      </a>
-      <a class="card viz rv" href="https://public.tableau.com/app/profile/jonathan.panggabean/viz/visdat1_17497238987180/Story1" target="_blank" rel="noopener">
-        <div class="viz-img"><img src="assets/tableau/visdat1.png" alt="" loading="lazy"></div>
-        <div class="viz-b"><h4><span lang="en">Waves of Inequality: Water Access in the Pacific</span><span lang="id">Waves of Inequality: Akses Air di Pasifik</span></h4><p><span lang="en">Water, health &amp; economy in Samoa, PNG and Kiribati</span><span lang="id">Air, kesehatan &amp; ekonomi di Samoa, PNG, dan Kiribati</span></p><div class="v"><span>134 views</span><span>Open ↗</span></div></div>
-      </a>
-      <a class="card viz rv" href="https://public.tableau.com/app/profile/jonathan.panggabean/viz/PersebaranPenduduk_17472279932930/Dashboard1" target="_blank" rel="noopener">
-        <div class="viz-img"><img src="assets/tableau/persebaran-penduduk.png" alt="" loading="lazy"></div>
-        <div class="viz-b"><h4><span lang="en">Surabaya Population by District</span><span lang="id">Persebaran Penduduk Surabaya per Kecamatan</span></h4><p><span lang="en">Population, generations, births &amp; deaths</span><span lang="id">Penduduk, generasi, kelahiran &amp; kematian</span></p><div class="v"><span>46 views</span><span>Open ↗</span></div></div>
-      </a>
-      <a class="card viz rv" href="https://public.tableau.com/app/profile/jonathan.panggabean/viz/Book2_17472266957500/Sheet3" target="_blank" rel="noopener">
-        <div class="viz-img"><img src="assets/tableau/book2.png" alt="" loading="lazy"></div>
-        <div class="viz-b"><h4><span lang="en">Surabaya Births Map</span><span lang="id">Peta Kelahiran Surabaya</span></h4><p><span lang="en">Geospatial map of births vs. population per district</span><span lang="id">Peta geospasial kelahiran vs. jumlah penduduk per kecamatan</span></p><div class="v"><span>41 views</span><span>Open ↗</span></div></div>
-      </a>
-      <a class="card viz rv" href="https://public.tableau.com/app/profile/jonathan.panggabean/viz/Visdatkelompok5/GlobalOverview" target="_blank" rel="noopener">
-        <div class="viz-img"><img src="assets/tableau/global-overview.png" alt="" loading="lazy"></div>
-        <div class="viz-b"><h4><span lang="en">Global Development Overview</span><span lang="id">Gambaran Pembangunan Global</span></h4><p><span lang="en">Birth vs. fertility rate, GDP and unemployment by country</span><span lang="id">Birth rate vs. fertility rate, GDP, dan pengangguran per negara</span></p><div class="v"><span>34 views</span><span>Open ↗</span></div></div>
-      </a>
-      <a class="card viz rv" href="https://public.tableau.com/app/profile/jonathan.panggabean/viz/Kelompok21_DolananData_16977855267940/Dashboard1" target="_blank" rel="noopener">
-        <div class="viz-img"><img src="assets/tableau/dolanan-data.png" alt="" loading="lazy"></div>
-        <div class="viz-b"><h4><span lang="en">Coffee Shop Sales Dashboard</span><span lang="id">Dashboard Penjualan Coffee Shop</span></h4><p><span lang="en">Product categories, customers by generation, sales over time</span><span lang="id">Kategori produk, pelanggan per generasi, tren penjualan</span></p><div class="v"><span>35 views</span><span>Open ↗</span></div></div>
-      </a>
+    <div class="vgrid">
+      <a class="card viz rv" href="https://public.tableau.com/app/profile/jonathan.panggabean/viz/SSDCWorkbook_17530292297530/Story1" target="_blank" rel="noopener"><div class="viz-img"><img src="assets/tableau/ssdc.png" alt="" loading="lazy"></div><div class="viz-b"><h4><span lang="en">E-Commerce Satisfaction &amp; Sales</span><span lang="id">Kepuasan &amp; Penjualan E-Commerce</span></h4><p><span lang="en">Data story · national competition finalist</span><span lang="id">Data story · finalis kompetisi nasional</span></p><div class="v">194 views ↗</div></div></a>
+      <a class="card viz rv" href="https://public.tableau.com/app/profile/jonathan.panggabean/viz/visdat1_17497238987180/Story1" target="_blank" rel="noopener"><div class="viz-img"><img src="assets/tableau/visdat1.png" alt="" loading="lazy"></div><div class="viz-b"><h4>Waves of Inequality</h4><p><span lang="en">Water access in Samoa, Papua New Guinea and Kiribati</span><span lang="id">Akses air di Samoa, Papua Nugini, dan Kiribati</span></p><div class="v">134 views ↗</div></div></a>
+      <a class="card viz rv" href="https://public.tableau.com/app/profile/jonathan.panggabean/viz/PersebaranPenduduk_17472279932930/Dashboard1" target="_blank" rel="noopener"><div class="viz-img"><img src="assets/tableau/persebaran-penduduk.png" alt="" loading="lazy"></div><div class="viz-b"><h4><span lang="en">Surabaya Population by District</span><span lang="id">Persebaran Penduduk Surabaya</span></h4><p><span lang="en">Population, generations, births and deaths</span><span lang="id">Penduduk, generasi, kelahiran, dan kematian</span></p><div class="v">46 views ↗</div></div></a>
+      <a class="card viz rv" href="https://public.tableau.com/app/profile/jonathan.panggabean/viz/Book2_17472266957500/Sheet3" target="_blank" rel="noopener"><div class="viz-img"><img src="assets/tableau/book2.png" alt="" loading="lazy"></div><div class="viz-b"><h4><span lang="en">Surabaya Births Map</span><span lang="id">Peta Kelahiran Surabaya</span></h4><p><span lang="en">Births vs. population per district</span><span lang="id">Kelahiran vs. jumlah penduduk per kecamatan</span></p><div class="v">41 views ↗</div></div></a>
+      <a class="card viz rv" href="https://public.tableau.com/app/profile/jonathan.panggabean/viz/Visdatkelompok5/GlobalOverview" target="_blank" rel="noopener"><div class="viz-img"><img src="assets/tableau/global-overview.png" alt="" loading="lazy"></div><div class="viz-b"><h4><span lang="en">Global Development Overview</span><span lang="id">Gambaran Pembangunan Global</span></h4><p><span lang="en">Birth vs. fertility rate, GDP and unemployment</span><span lang="id">Birth rate vs. fertility rate, GDP, dan pengangguran</span></p><div class="v">34 views ↗</div></div></a>
+      <a class="card viz rv" href="https://public.tableau.com/app/profile/jonathan.panggabean/viz/Kelompok21_DolananData_16977855267940/Dashboard1" target="_blank" rel="noopener"><div class="viz-img"><img src="assets/tableau/dolanan-data.png" alt="" loading="lazy"></div><div class="viz-b"><h4><span lang="en">Coffee Shop Sales</span><span lang="id">Penjualan Coffee Shop</span></h4><p><span lang="en">Categories, customers by generation, sales over time</span><span lang="id">Kategori, pelanggan per generasi, tren penjualan</span></p><div class="v">35 views ↗</div></div></a>
     </div>
+    <div class="center rv"><a class="btn btn-pink" href="https://public.tableau.com/app/profile/jonathan.panggabean/vizzes" target="_blank" rel="noopener"><span lang="en">Full Tableau Public profile</span><span lang="id">Profil Tableau Public lengkap</span> ↗</a></div>
   </div>
 </section>
 
-<!-- ============ EXPERIENCE ============ -->
-<section id="experience">
+<!-- ================= SKILLS ================= -->
+<section class="s3" id="skills">
   <div class="wrap">
-    <div class="sec-head rv">
-      <div class="eyebrow">05 · experience</div>
-      <h2><span lang="en">Experience &amp; organizations</span><span lang="id">Pengalaman &amp; organisasi</span></h2>
+    <div class="head rv">
+      <div class="kicker">05 · skills</div>
+      <h2><span lang="en">Why teams hire me</span><span lang="id">Keahlian saya</span></h2>
+      <p><span lang="en">The toolkit I use across research and projects.</span><span lang="id">Perangkat yang saya gunakan di riset dan proyek.</span></p>
     </div>
-    <div class="timeline">
-      <div class="tl rv"><div class="tl-d"><span lang="en">Aug 2026 - Present</span><span lang="id">Agu 2026 - Sekarang</span></div><div><h4>Research Intern</h4><div class="org">CIRCLEST - Telkom University</div><ul class="tl-ul"><li lang="en">Research on consumer motivation, barriers and risk perception toward preloved fashion through social-media conversation and key-actor analysis.</li><li lang="id">Meriset motivasi, hambatan, dan persepsi risiko konsumen terhadap fashion preloved melalui analisis percakapan media sosial dan aktor kunci.</li><li lang="en">Literature review on Aspect-Based Sentiment Analysis (ABSA) and Social Network Analysis (SNA) to identify research gaps.</li><li lang="id">Melakukan tinjauan literatur ABSA dan SNA untuk mengidentifikasi research gap dan pendekatan penelitian.</li><li lang="en">Evaluated marketplace review datasets and coordinated data-collection strategy for a manuscript targeting a Scopus-indexed journal.</li><li lang="id">Mengevaluasi dataset ulasan marketplace dan berkoordinasi dalam strategi pengumpulan data untuk manuskrip yang ditargetkan ke jurnal terindeks Scopus.</li></ul></div><span class="badge b-ml"><span lang="en">Research · Active</span><span lang="id">Riset · Aktif</span></span></div>
-      <div class="tl rv"><div class="tl-d"><span lang="en">Nov 2025 - Present</span><span lang="id">Nov 2025 - Sekarang</span></div><div><h4><span lang="en">Statistics Agent</span><span lang="id">Agen Statistik</span></h4><div class="org"><span lang="en">Pojok Statistik - BPS (Statistics Indonesia) × Telkom University Surabaya</span><span lang="id">Pojok Statistik - BPS × Telkom University Surabaya</span></div><ul class="tl-ul"><li lang="en">Provide statistical data access and consultation services to users.</li><li lang="id">Memberikan layanan akses dan konsultasi data statistik kepada pengguna.</li><li lang="en">Process and present data as visualizations and concise summaries.</li><li lang="id">Mengolah dan menyajikan data dalam bentuk visualisasi dan ringkasan informatif.</li><li lang="en">Support dissemination and use of official statistics for academic and research needs.</li><li lang="id">Mendukung diseminasi dan pemanfaatan data untuk kebutuhan akademik dan riset.</li></ul></div><span class="badge b-ml"><span lang="en">Data · Active</span><span lang="id">Data · Aktif</span></span></div>
-      <div class="tl rv"><div class="tl-d"><span lang="en">May 2025</span><span lang="id">Mei 2025</span></div><div><h4>Mentor - Dolanan Data Batch 5</h4><div class="org"><span lang="en">"Machine Learning for Social Good" bootcamp · HIMASDATA Telkom University Surabaya</span><span lang="id">Bootcamp "Machine Learning for Social Good" · HIMASDATA Telkom University Surabaya</span></div><ul class="tl-ul"></ul></div><span class="badge b-ml"><span lang="en">Data · Teaching</span><span lang="id">Data · Mentor</span></span></div>
-      <div class="tl rv"><div class="tl-d">Sep - Nov 2025</div><div><h4><span lang="en">Secretary &amp; Treasurer</span><span lang="id">Sekretaris &amp; Bendahara</span></h4><div class="org"><span lang="en">TUS Cultural Festival</span><span lang="id">Festival Budaya TUS</span></div><ul class="tl-ul"><li lang="en">Managed administration: attendance, records, official letters and documentation.</li><li lang="id">Mengelola administrasi kegiatan: pendataan, absensi, penyusunan surat, dan dokumentasi.</li><li lang="en">Prepared and tracked the event budget and kept financial reports in order.</li><li lang="id">Menyusun dan mencatat anggaran kegiatan serta memastikan laporan keuangan tersusun rapi.</li></ul></div><span class="badge b-grey"><span lang="en">Committee</span><span lang="id">Kepanitiaan</span></span></div>
-      <div class="tl rv"><div class="tl-d">Sep - Nov 2025</div><div><h4><span lang="en">Administrative Assistant</span><span lang="id">Asisten Administrasi</span></h4><div class="org"><span lang="en">Community Service "Data Science for Society" - SMK Antartika 1 Sidoarjo</span><span lang="id">Pengabdian Masyarakat "Sains Data untuk Masyarakat" - SMK Antartika 1 Sidoarjo</span></div><ul class="tl-ul"><li lang="en">Managed participant data, attendance and documentation; supported preparation and reporting of school activities.</li><li lang="id">Mengelola pendataan, absensi, dan dokumentasi; mendukung persiapan dan laporan kegiatan di sekolah.</li></ul></div><span class="badge b-bi"><span lang="en">Community</span><span lang="id">Sosial</span></span></div>
-      <div class="tl rv"><div class="tl-d">Mar - Sep 2025</div><div><h4><span lang="en">Research &amp; Technology Staff</span><span lang="id">Staff Riset &amp; Teknologi</span></h4><div class="org"><span lang="en">Student Executive Board (BEM KEMA) - Telkom University Surabaya</span><span lang="id">BEM KEMA Telkom University Surabaya</span></div><ul class="tl-ul"><li lang="en">Supported the research &amp; technology ministry's work programs.</li><li lang="id">Membantu pelaksanaan program kerja kementerian riset dan teknologi.</li></ul></div><span class="badge b-grey"><span lang="en">Organization</span><span lang="id">Organisasi</span></span></div>
-      <div class="tl rv"><div class="tl-d">Jul 2025</div><div><h4><span lang="en">Event Division Member</span><span lang="id">Anggota Divisi Acara</span></h4><div class="org"><span lang="en">New Student Orientation Training (DIKLAT PKKMB) - TUS</span><span lang="id">DIKLAT PKKMB TUS</span></div><ul class="tl-ul"><li lang="en">Prepared the event rundown and managed speaker logistics.</li><li lang="id">Menyusun rundown acara dan mengelola kebutuhan logistik narasumber.</li></ul></div><span class="badge b-grey"><span lang="en">Committee</span><span lang="id">Kepanitiaan</span></span></div>
-      <div class="tl rv"><div class="tl-d">Jun - Jul 2025</div><div><h4><span lang="en">Public Relations Member</span><span lang="id">Anggota Humas</span></h4><div class="org">Telxplore - TUS</div><ul class="tl-ul"><li lang="en">Secured sponsors and media partners; handled external communication for publicity.</li><li lang="id">Mencari dan menjalin kerja sama dengan sponsor dan media partner; berkomunikasi dengan pihak eksternal untuk publikasi.</li></ul></div><span class="badge b-grey"><span lang="en">Committee</span><span lang="id">Kepanitiaan</span></span></div>
-      <div class="tl rv"><div class="tl-d"><span lang="en">May 2025</span><span lang="id">Mei 2025</span></div><div><h4><span lang="en">Public Relations Member</span><span lang="id">Anggota Humas</span></h4><div class="org">KMS Volunteer</div><ul class="tl-ul"><li lang="en">Managed external communication and helped create publicity materials.</li><li lang="id">Mengelola komunikasi eksternal dan membantu pembuatan materi publikasi.</li></ul></div><span class="badge b-grey">Volunteer</span></div>
+    <div class="sgrid">
+      <div class="card skill rv"><div class="sk-ic" style="background:rgba(220,118,180,.15);color:#e996c8">py</div><h3><span lang="en">Programming &amp; Tools</span><span lang="id">Pemrograman &amp; Tools</span></h3><p><span lang="en">Clean, reproducible analysis code.</span><span lang="id">Kode analisis yang rapi dan bisa direproduksi.</span></p><div class="tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">NumPy</span><span class="tag">Statsmodels</span><span class="tag">SQL (MySQL)</span><span class="tag">Jupyter</span><span class="tag">Git / GitHub</span></div></div>
+      <div class="card skill rv"><div class="sk-ic" style="background:rgba(79,209,197,.14);color:#4fd1c5">ml</div><h3>Machine Learning</h3><p><span lang="en">Classical models, validated properly.</span><span lang="id">Model klasik dengan validasi yang benar.</span></p><div class="tags"><span class="tag">scikit-learn</span><span class="tag">Random Forest</span><span class="tag">Gradient Boosting</span><span class="tag">Logistic Regression</span><span class="tag">SVM</span><span class="tag">Cross-Validation</span><span class="tag">MCC · AUC-ROC</span></div></div>
+      <div class="card skill rv"><div class="sk-ic" style="background:rgba(167,139,250,.15);color:#a78bfa">dl</div><h3>Deep Learning</h3><p><span lang="en">Transfer learning for image data.</span><span lang="id">Transfer learning untuk data citra.</span></p><div class="tags"><span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">ResNet50</span><span class="tag">MobileNetV2</span><span class="tag">Fine-Tuning</span><span class="tag">Grad-CAM</span></div></div>
+      <div class="card skill rv"><div class="sk-ic" style="background:rgba(99,179,237,.15);color:#63b3ed">nlp</div><h3>NLP &amp; Network Analysis</h3><p><span lang="en">What people say, and who influences whom.</span><span lang="id">Apa kata orang, dan siapa memengaruhi siapa.</span></p><div class="tags"><span class="tag">ABSA (IndoBERT)</span><span class="tag">Hugging Face</span><span class="tag">Text Preprocessing</span><span class="tag">NetworkX</span><span class="tag">Centrality</span><span class="tag">Louvain</span></div></div>
+      <div class="card skill rv"><div class="sk-ic" style="background:rgba(246,173,85,.15);color:#f6ad55">σ</div><h3><span lang="en">Data Analysis &amp; Statistics</span><span lang="id">Analisis Data &amp; Statistika</span></h3><p><span lang="en">From raw scraped data to tested conclusions.</span><span lang="id">Dari data mentah hasil scraping hingga kesimpulan yang teruji.</span></p><div class="tags"><span class="tag">Web Scraping</span><span class="tag">Data Cleaning</span><span class="tag">EDA</span><span class="tag">McNemar Test</span><span class="tag"><span lang="en">Multiple Linear Regression</span><span lang="id">Regresi Linier Berganda</span></span></div></div>
+      <div class="card skill rv"><div class="sk-ic" style="background:rgba(154,230,180,.14);color:#9ae6b4">bi</div><h3><span lang="en">Visualization &amp; Deployment</span><span lang="id">Visualisasi &amp; Deployment</span></h3><p><span lang="en">Insights that decision-makers can read.</span><span lang="id">Insight yang mudah dibaca pengambil keputusan.</span></p><div class="tags"><span class="tag">Tableau</span><span class="tag">Power BI</span><span class="tag">matplotlib</span><span class="tag">seaborn</span><span class="tag">Excel</span><span class="tag">Streamlit</span></div></div>
     </div>
   </div>
 </section>
 
-<!-- ============ AWARDS & CERTIFICATES ============ -->
-<section id="awards">
+<!-- ================= LEADERSHIP ================= -->
+<section class="s2" id="leadership">
   <div class="wrap">
-    <div class="sec-head rv">
-      <div class="eyebrow">06 · awards</div>
-      <h2><span lang="en">Awards &amp; certificates</span><span lang="id">Penghargaan &amp; sertifikat</span></h2>
-      <p><span lang="en">Click a certificate to view it in full size.</span><span lang="id">Klik sertifikat untuk melihat ukuran penuh.</span></p>
+    <div class="head rv">
+      <div class="kicker">06 · leadership</div>
+      <h2><span lang="en">Beyond data</span><span lang="id">Organisasi</span></h2>
+      <p><span lang="en">Organizational experience: budgets, teams, sponsors and people.</span><span lang="id">Pengalaman organisasi: anggaran, tim, sponsor, dan orang.</span></p>
     </div>
-    <h3 class="sub-h rv" style="margin-top:0;margin-bottom:16px"><span lang="en">International conference</span><span lang="id">Konferensi internasional</span></h3>
-    <div class="awards awards-2">
-      <figure class="card shot rv" data-lb>
-        <div class="shot-img"><img src="assets/img/cert-icdsg-presenter.jpg" alt="ICDSG 2026 presenter certificate" loading="lazy"></div>
-        <figcaption class="shot-c cap"><h4>🎤 <span lang="en">Presenter - ICDSG 2026</span><span lang="id">Presenter - ICDSG 2026</span></h4><p><span lang="en">2nd International Conference on Data Science and Geoinformatics · INABIMS · Nov 25–27, 2026</span><span lang="id">2nd International Conference on Data Science and Geoinformatics · INABIMS · 25–27 Nov 2026</span></p></figcaption>
-      </figure>
-      <figure class="card shot rv" data-lb>
-        <div class="shot-img"><img src="assets/img/cert-icdsg-author.jpg" alt="ICDSG 2026 author certificate" loading="lazy"></div>
-        <figcaption class="shot-c cap"><h4>📄 <span lang="en">Author - ICDSG 2026</span><span lang="id">Author - ICDSG 2026</span></h4><p><span lang="en">Co-authored with Amalia Nur Alifah and Sulthan Rafif · INABIMS · 2026</span><span lang="id">Bersama Amalia Nur Alifah dan Sulthan Rafif · INABIMS · 2026</span></p></figcaption>
-      </figure>
-    </div>
-
-    <h3 class="sub-h rv" style="margin-bottom:16px"><span lang="en">Competitions &amp; mentoring</span><span lang="id">Kompetisi &amp; mentoring</span></h3>
-    <div class="awards">
-      <figure class="card shot rv" data-lb>
-        <div class="shot-img"><img src="assets/img/cert-ssdc.jpg" alt="SSDC finalist certificate" loading="lazy"></div>
-        <figcaption class="shot-c cap"><h4>🏆 <span lang="en">Finalist - Statistics Dashboard Competition (SSDC)</span><span lang="id">Finalis - Statistics Dashboard Competition (SSDC)</span></h4><p>Sebelas Maret Statistics Fair · Universitas Sebelas Maret · 2025</p></figcaption>
-      </figure>
-      <figure class="card shot rv" data-lb>
-        <div class="shot-img"><img src="assets/img/cert-pimtus.jpg" alt="PIMTUS 2024 finalist certificate" loading="lazy"></div>
-        <figcaption class="shot-c cap"><h4>🏆 <span lang="en">Finalist - PIMTUS 2024 Scientific Paper Competition</span><span lang="id">Finalis - Lomba Karya Tulis Ilmiah PIMTUS 2024</span></h4><p>Telkom University Surabaya · 2024</p></figcaption>
-      </figure>
-      <figure class="card shot rv" data-lb>
-        <div class="shot-img"><img src="assets/img/cert-mentor-dolanan-data.jpg" alt="Dolanan Data mentor certificate" loading="lazy"></div>
-        <figcaption class="shot-c cap"><h4>🎓 <span lang="en">Mentor - Dolanan Data Batch 5 (ML for Social Good)</span><span lang="id">Mentor - Dolanan Data Batch 5 (ML for Social Good)</span></h4><p>HIMASDATA Telkom University Surabaya · 2025</p></figcaption>
-      </figure>
-    </div>
-
-    <div id="gallery-wrap">
-      <h3 class="sub-h rv"><span lang="en">Activities &amp; community service</span><span lang="id">Kegiatan &amp; pengabdian masyarakat</span></h3>
-      <div class="gal">
-        <figure class="card shot rv" data-lb><div class="shot-img"><img src="assets/img/pengmas-smk-antartika.jpg" alt="Community service at SMK Antartika 1 Sidoarjo" loading="lazy"></div><figcaption class="shot-c cap"><h4><span lang="en">Data Science for Society</span><span lang="id">Sains Data untuk Masyarakat</span></h4><p>SMK Antartika 1 Sidoarjo · 2025</p></figcaption></figure>
-        <figure class="card shot rv" data-lb><div class="shot-img"><img src="assets/img/org-bem-1.jpg" alt="BEM KEMA TUS" loading="lazy"></div><figcaption class="shot-c cap"><h4>BEM KEMA TUS</h4><p><span lang="en">Research &amp; Technology · 2025</span><span lang="id">Riset &amp; Teknologi · 2025</span></p></figcaption></figure>
-        <figure class="card shot rv" data-lb><div class="shot-img"><img src="assets/img/org-bem-team.jpg" alt="Research and Technology team" loading="lazy"></div><figcaption class="shot-c cap"><h4><span lang="en">Research &amp; Tech team</span><span lang="id">Tim Riset &amp; Teknologi</span></h4><p>BEM KEMA TUS · 2025</p></figcaption></figure>
-        <figure class="card shot rv" data-lb><div class="shot-img"><img src="assets/img/org-event.jpg" alt="Student organization event" loading="lazy"></div><figcaption class="shot-c cap"><h4><span lang="en">Student organization event</span><span lang="id">Event organisasi mahasiswa</span></h4><p>Telkom University Surabaya · 2025</p></figcaption></figure>
-      </div>
+    <div class="lgrid">
+      <div class="card lead rv"><div class="lead-top"><h3><span lang="en">Cultural Festival</span><span lang="id">Festival Budaya</span></h3><span class="when">Sep - Nov 2025</span></div><div class="role"><span lang="en">Secretary &amp; Treasurer</span><span lang="id">Sekretaris &amp; Bendahara</span></div><ul class="dots"><li lang="en">Managed a <b>Rp1,510,000 budget</b> with a fully reconciled financial report.</li><li lang="id">Mengelola <b>anggaran Rp1.510.000</b> dengan laporan keuangan yang sepenuhnya terekonsiliasi.</li><li lang="en">Kept attendance and documentation for <b>80+ participants</b> audit-ready.</li><li lang="id">Mengelola absensi dan dokumentasi <b>80+ peserta</b> agar rapi dan siap diaudit.</li></ul></div>
+      <div class="card lead rv"><div class="lead-top"><h3>BEM KEMA Telkom University Surabaya</h3><span class="when">Mar - Sep 2025</span></div><div class="role"><span lang="en">Staff, Ministry of Research &amp; Technology</span><span lang="id">Staff Kementerian Riset &amp; Teknologi</span></div><ul class="dots"><li lang="en">Executed <b>4 work programs</b> reaching <b>4,397 students</b>.</li><li lang="id">Menjalankan <b>4 program kerja</b> yang menjangkau <b>4.397 mahasiswa</b>.</li><li lang="en">Coordinated logistics and reporting with <b>12 ministry members</b>.</li><li lang="id">Mengoordinasikan logistik dan pelaporan bersama <b>12 anggota kementerian</b>.</li></ul></div>
+      <div class="card lead rv"><div class="lead-top"><h3>Telxplore</h3><span class="when">Jun - Jul 2025</span></div><div class="role"><span lang="en">Public Relations</span><span lang="id">Humas</span></div><ul class="dots"><li lang="en">Secured <b>4 sponsors and 10 media partners</b>.</li><li lang="id">Mendapatkan <b>4 sponsor dan 10 media partner</b>.</li><li lang="en">Managed partner communication for an event with <b>50 attendees</b>.</li><li lang="id">Mengelola komunikasi mitra untuk acara dengan <b>50 peserta</b>.</li></ul></div>
+      <div class="card lead rv"><div class="lead-top"><h3>Volunteer KMS</h3><span class="when">May 2025</span></div><div class="role"><span lang="en">Public Relations</span><span lang="id">Humas</span></div><ul class="dots"><li lang="en">Raised about <b>Rp800,000 in donations</b> for the Panti Asuhan Berdikari Maju Bersama orphanage.</li><li lang="id">Menggalang sekitar <b>Rp800.000 donasi</b> untuk Panti Asuhan Berdikari Maju Bersama.</li><li lang="en">Built relationships with external stakeholders and donors.</li><li lang="id">Menjalin hubungan dengan pihak eksternal dan donatur.</li></ul></div>
+      <div class="card lead rv"><div class="lead-top"><h3><span lang="en">Community Service, SMK Antartika Sidoarjo</span><span lang="id">Pengabdian Masyarakat, SMK Antartika Sidoarjo</span></h3><span class="when">Sep - Nov 2025</span></div><div class="role"><span lang="en">Administrative Assistant</span><span lang="id">Asisten Administrasi</span></div><ul class="dots"><li lang="en">Managed participant data, attendance and documentation; supported activity preparation and reports.</li><li lang="id">Mengelola data peserta, absensi, dan dokumentasi; mendukung persiapan dan laporan kegiatan.</li></ul></div>
+      <div class="card lead rv"><div class="lead-top"><h3>DIKLAT PKKMB</h3><span class="when">Jul 2025</span></div><div class="role"><span lang="en">Event Division · New Student Orientation Training</span><span lang="id">Divisi Acara · Diklat PKKMB</span></div><ul class="dots"><li lang="en">Prepared and ran the event rundown and handled speaker logistics.</li><li lang="id">Menyusun dan menjalankan rundown acara serta mengelola logistik narasumber.</li></ul></div>
     </div>
   </div>
 </section>
 
-<!-- ============ CONTACT ============ -->
-<section id="contact">
-  <div class="wrap contact">
-    <div class="rv">
-      <div class="eyebrow">07 · contact</div>
-      <h2><span lang="en">Let's work together.</span><span lang="id">Mari bekerja sama.</span></h2>
-      <p><span lang="en">I'm looking for a <b>data science / data analyst internship</b> and am happy to discuss projects or collaborations. I usually reply within 24 hours.</span><span lang="id">Saya sedang mencari <b>kesempatan magang data science / data analyst</b> dan terbuka untuk diskusi proyek maupun kolaborasi. Biasanya saya membalas dalam 24 jam.</span></p>
+<!-- ================= RECOGNITION ================= -->
+<section class="s1" id="recognition">
+  <div class="wrap">
+    <div class="head rv">
+      <div class="kicker">07 · recognition</div>
+      <h2><span lang="en">Recognition</span><span lang="id">Penghargaan</span></h2>
+      <p><span lang="en">Conference, competitions and mentoring. Click a certificate to view it.</span><span lang="id">Konferensi, kompetisi, dan mentoring. Klik sertifikat untuk melihatnya.</span></p>
     </div>
-    <div class="c-list rv">
-      <a class="card c-item" href="assets/cv/CV-Jonathan-Mangiring-Panggabean.pdf" target="_blank" rel="noopener"><span>cv</span><span><span lang="en">Download CV (PDF)</span><span lang="id">Unduh CV (PDF)</span></span><span>⤓</span></a>
-      <a class="card c-item" href="mailto:jojomangiring@gmail.com"><span>email</span><span>jojomangiring@gmail.com</span><span>↗</span></a>
-      <a class="card c-item" href="https://www.linkedin.com/in/jonathannmangiring/" target="_blank" rel="noopener"><span>linkedin</span><span>in/jonathannmangiring</span><span>↗</span></a>
-      <a class="card c-item" href="https://github.com/JonathanMangiring" target="_blank" rel="noopener"><span>github</span><span>JonathanMangiring</span><span>↗</span></a>
-      <a class="card c-item" href="https://public.tableau.com/app/profile/jonathan.panggabean/vizzes" target="_blank" rel="noopener"><span>tableau</span><span>jonathan.panggabean</span><span>↗</span></a>
+    <div class="rgrid">
+      <figure class="card shot big rv" data-lb><div class="shot-img"><img src="assets/img/cert-icdsg-presenter.jpg" alt="ICDSG 2026 presenter certificate" loading="lazy"></div><figcaption class="shot-c cap"><h4>🎤 Presenter · ICDSG 2026</h4><p>2nd International Conference on Data Science and Geoinformatics · INABIMS · Nov 25-27, 2026</p></figcaption></figure>
+      <figure class="card shot big rv" data-lb><div class="shot-img"><img src="assets/img/cert-icdsg-author.jpg" alt="ICDSG 2026 author certificate" loading="lazy"></div><figcaption class="shot-c cap"><h4>📄 Author · ICDSG 2026</h4><p><span lang="en">Co-authored with Amalia Nur Alifah and Sulthan Rafif</span><span lang="id">Bersama Amalia Nur Alifah dan Sulthan Rafif</span></p></figcaption></figure>
+      <figure class="card shot rv" data-lb><div class="shot-img"><img src="assets/img/cert-ssdc.jpg" alt="SSDC finalist certificate" loading="lazy"></div><figcaption class="shot-c cap"><h4>🏆 <span lang="en">Finalist · Statistics Dashboard Competition</span><span lang="id">Finalis · Statistics Dashboard Competition</span></h4><p>Sebelas Maret Statistics Fair 2025</p></figcaption></figure>
+      <figure class="card shot rv" data-lb><div class="shot-img"><img src="assets/img/cert-pimtus.jpg" alt="PIMTUS 2024 finalist certificate" loading="lazy"></div><figcaption class="shot-c cap"><h4>🏆 <span lang="en">Finalist · PIMTUS 2024</span><span lang="id">Finalis · PIMTUS 2024</span></h4><p>Telkom University Surabaya</p></figcaption></figure>
+      <figure class="card shot rv" data-lb><div class="shot-img"><img src="assets/img/cert-mentor-dolanan-data.jpg" alt="Dolanan Data mentor certificate" loading="lazy"></div><figcaption class="shot-c cap"><h4>🎓 Mentor · Dolanan Data Batch 5</h4><p>Machine Learning for Social Good · HIMASDATA 2025</p></figcaption></figure>
+    </div>
+
+    <h3 class="sub-h rv"><span lang="en">In the field</span><span lang="id">Dokumentasi kegiatan</span></h3>
+    <div class="gal">
+      <figure class="card shot rv" data-lb><div class="shot-img"><img src="assets/img/pengmas-smk-antartika.jpg" alt="Community service at SMK Antartika 1 Sidoarjo" loading="lazy"></div><figcaption class="shot-c cap"><h4><span lang="en">Data Science for Society</span><span lang="id">Sains Data untuk Masyarakat</span></h4><p>SMK Antartika 1 Sidoarjo</p></figcaption></figure>
+      <figure class="card shot rv" data-lb><div class="shot-img"><img src="assets/img/org-bem-1.jpg" alt="BEM KEMA TUS" loading="lazy"></div><figcaption class="shot-c cap"><h4>BEM KEMA TUS</h4><p><span lang="en">Research &amp; Technology</span><span lang="id">Riset &amp; Teknologi</span></p></figcaption></figure>
+      <figure class="card shot rv" data-lb><div class="shot-img"><img src="assets/img/org-bem-team.jpg" alt="Research and Technology team" loading="lazy"></div><figcaption class="shot-c cap"><h4><span lang="en">Research &amp; Tech team</span><span lang="id">Tim Riset &amp; Teknologi</span></h4><p>BEM KEMA TUS</p></figcaption></figure>
+      <figure class="card shot rv" data-lb><div class="shot-img"><img src="assets/img/org-event.jpg" alt="Student organization event" loading="lazy"></div><figcaption class="shot-c cap"><h4><span lang="en">Student events</span><span lang="id">Acara mahasiswa</span></h4><p>Telkom University Surabaya</p></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="s3 contact" id="contact">
+  <div class="wrap">
+    <div class="kicker rv">08 · contact</div>
+    <h2 class="rv"><span lang="en">Let's make sense<br>of <span class="pk">your data.</span></span><span lang="id">Mari pahami<br><span class="pk">data Anda.</span></span></h2>
+    <p class="rv"><span lang="en">I'm looking for a data science or data analyst internship and I'm happy to talk about research or projects. I usually reply within 24 hours.</span><span lang="id">Saya sedang mencari magang data science atau data analyst, dan terbuka untuk diskusi riset maupun proyek. Biasanya saya membalas dalam 24 jam.</span></p>
+    <a class="btn btn-pink cta-big rv" style="margin:0 auto" href="mailto:jojomangiring@gmail.com">jojomangiring@gmail.com</a>
+    <div class="c-row rv">
+      <a href="https://www.linkedin.com/in/jonathannmangiring/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://github.com/JonathanMangiring" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://public.tableau.com/app/profile/jonathan.panggabean/vizzes" target="_blank" rel="noopener">Tableau Public ↗</a>
+      <a lang="en" href="assets/cv/CV-Jonathan-Mangiring-Panggabean-EN.pdf" target="_blank" rel="noopener">⤓ CV (PDF)</a>
+      <a lang="id" href="assets/cv/CV-Jonathan-Mangiring-Panggabean-ID.pdf" target="_blank" rel="noopener">⤓ CV (PDF)</a>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Jonathan Mangiring Panggabean · Telkom University Surabaya</span>
-    <a class="print-hide" href="#top" style="text-decoration:none">↑ <span lang="en">Back to top</span><span lang="id">Kembali ke atas</span></a>
+    <span><b>Jonathan Mangiring</b> · © 2026 · Surabaya, Indonesia</span>
+    <span><a href="#about"><span lang="en">About</span><span lang="id">Tentang</span></a><a href="#projects"><span lang="en">Projects</span><span lang="id">Proyek</span></a><a href="#contact"><span lang="en">Contact</span><span lang="id">Kontak</span></a><a href="#top">↑ <span lang="en">Top</span><span lang="id">Atas</span></a></span>
   </div>
 </footer>
 
 <dialog class="lb" id="lb">
   <button class="lb-x" type="button" aria-label="Close">✕</button>
-  <img id="lb-img" src="" alt="">
+  <img id="lb-img" alt="">
   <div class="lb-cap" id="lb-cap"></div>
 </dialog>
 
 <script>
-// Language toggle (remembers the visitor's choice)
-const setLang = l => {
-  document.body.classList.toggle('lang-id', l === 'id');
-  document.documentElement.lang = l;
-  document.querySelectorAll('.lang-switch button').forEach(b => b.classList.toggle('on', b.dataset.lang === l));
-  try { localStorage.setItem('lang', l); } catch (e) {}
-};
-document.querySelectorAll('.lang-switch button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
-try { const saved = localStorage.getItem('lang'); if (saved) setLang(saved); } catch (e) {}
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Lightbox for charts, certificates and photos
-const lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap');
-const openLb = (src, cap) => { lbImg.src = src; lbImg.alt = cap; lbCap.textContent = cap; lb.showModal(); };
-document.querySelectorAll('[data-lb]').forEach(el => el.addEventListener('click', () => {
-  const img = el.querySelector('img');
-  const capEl = el.querySelector('.cap') || el.closest('.proj')?.querySelector('.cap');
-  openLb(img.src, capEl ? capEl.innerText.split('\n')[0].trim() : img.alt);
-}));
-document.querySelectorAll('[data-lb-src]').forEach(el => el.addEventListener('click', () => openLb(el.dataset.lbSrc, el.dataset.lbCap)));
-lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb-x')) lb.close(); });
+  /* ---------- language ---------- */
+  const WORDS = {
+    en: ['decisions', 'insights', 'stories', 'impact'],
+    id: ['keputusan', 'insight', 'cerita', 'dampak']
+  };
+  let lang = 'en';
+  const setLang = l => {
+    lang = l;
+    document.body.classList.toggle('lang-id', l === 'id');
+    document.documentElement.lang = l;
+    document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === l));
+    try { localStorage.setItem('lang', l); } catch (e) {}
+    restartTyping();
+  };
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
 
-// Reveal on scroll
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.08 });
-document.querySelectorAll('.rv').forEach(el => io.observe(el));
-window.addEventListener('beforeprint', () => document.querySelectorAll('.rv').forEach(el => el.classList.add('in')));
+  /* ---------- typewriter ---------- */
+  const typed = document.getElementById('typed');
+  let tTimer = null, wi = 0, ci = 0, deleting = false;
+  function tick() {
+    const words = WORDS[lang], w = words[wi % words.length];
+    if (!deleting) {
+      ci++; typed.textContent = w.slice(0, ci);
+      if (ci === w.length) { deleting = true; tTimer = setTimeout(tick, 1800); return; }
+      tTimer = setTimeout(tick, 85);
+    } else {
+      ci--; typed.textContent = w.slice(0, ci);
+      if (ci === 0) { deleting = false; wi++; tTimer = setTimeout(tick, 300); return; }
+      tTimer = setTimeout(tick, 40);
+    }
+  }
+  function restartTyping() {
+    clearTimeout(tTimer); wi = 0; ci = 0; deleting = false;
+    if (reduce) { typed.textContent = WORDS[lang][0]; return; }
+    typed.textContent = ''; tTimer = setTimeout(tick, 250);
+  }
+
+  try { const s = localStorage.getItem('lang'); setLang(s === 'id' ? 'id' : 'en'); } catch (e) { setLang('en'); }
+
+  /* ---------- nav background on scroll ---------- */
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('solid', scrollY > 40);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* ---------- hero: animated skill-graph clusters ---------- */
+  const canvas = document.getElementById('graph'), ctx = canvas.getContext('2d');
+  const CLUSTERS = [
+    { label: 'machine learning', color: '#dc76b4' },
+    { label: 'deep learning',    color: '#a78bfa' },
+    { label: 'NLP · sentiment',  color: '#63b3ed' },
+    { label: 'network analysis', color: '#4fd1c5' },
+    { label: 'statistics',       color: '#f6ad55' },
+    { label: 'BI dashboards',    color: '#f687b3' },
+    { label: 'data engineering', color: '#9ae6b4' }
+  ];
+  const ACCENTS = ['#dc76b4', '#a78bfa', '#63b3ed', '#4fd1c5', '#f6ad55', '#9ae6b4', '#ffffff'];
+  document.getElementById('legend').innerHTML = CLUSTERS.map(c => `<span><i style="background:${c.color}"></i>${c.label}</span>`).join('');
+
+  let W = 0, H = 0, dpr = 1, nodes = [], links = [], cl = [];
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+
+  function build() {
+    const r = canvas.getBoundingClientRect();
+    W = r.width; H = r.height; dpr = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = W * dpr; canvas.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const mobile = W < 720;
+    const x0 = mobile ? 0.1 : 0.48, x1 = 0.94;
+    const R = Math.max(30, Math.min(W, H) * (mobile ? 0.08 : 0.072));
+    cl = CLUSTERS.map((c, i) => {
+      const t = i / CLUSTERS.length;
+      return {
+        ...c,
+        bx: W * (x0 + (x1 - x0) * ((i % 3 + 0.5 + (Math.floor(i / 3) % 2) * 0.45) / 3.3)),
+        by: H * (0.18 + 0.68 * ((i * 0.618) % 1)),
+        r: R * rand(0.85, 1.25), ph: rand(0, Math.PI * 2), sp: rand(0.00012, 0.00022), amp: rand(14, 30), t
+      };
+    });
+    nodes = [];
+    cl.forEach((c, ci) => {
+      const n = mobile ? 110 : 190;
+      for (let k = 0; k < n; k++) {
+        const ang = Math.random() * Math.PI * 2, rad = Math.min(1.25, Math.abs(gauss()) * 0.55) * c.r;
+        nodes.push({
+          ci, ox: Math.cos(ang) * rad, oy: Math.sin(ang) * rad, a: ang, w: rand(-0.0004, 0.0004),
+          s: rand(0.7, 1.7), col: Math.random() < 0.62 ? c.color : ACCENTS[(Math.random() * ACCENTS.length) | 0], al: rand(0.55, 0.95)
+        });
+      }
+    });
+    links = [];
+    for (let i = 0; i < cl.length; i++) for (let j = i + 1; j < cl.length; j++) {
+      if (Math.random() < 0.45) for (let k = 0; k < 5; k++) links.push([i, j, rand(-0.6, 0.6), rand(-0.6, 0.6), rand(-0.6, 0.6), rand(-0.6, 0.6)]);
+    }
+  }
+
+  let mx = -9999, my = -9999;
+  addEventListener('pointermove', e => { const r = canvas.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; }, { passive: true });
+
+  function frame(now) {
+    ctx.clearRect(0, 0, W, H);
+    cl.forEach(c => {
+      c.x = c.bx + Math.cos(now * c.sp + c.ph) * c.amp;
+      c.y = c.by + Math.sin(now * c.sp * 1.3 + c.ph) * c.amp;
+      const dx = c.x - mx, dy = c.y - my, d = Math.hypot(dx, dy);
+      if (d < 160) { const f = (160 - d) / 160 * 26; c.x += dx / (d || 1) * f; c.y += dy / (d || 1) * f; }
+      c.hover = d < c.r * 1.6;
+    });
+    ctx.lineWidth = 0.6;
+    links.forEach(([i, j, a, b, e, f]) => {
+      const A = cl[i], B = cl[j];
+      ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+      ctx.beginPath(); ctx.moveTo(A.x + a * A.r, A.y + b * A.r); ctx.lineTo(B.x + e * B.r, B.y + f * B.r); ctx.stroke();
+    });
+    nodes.forEach(n => {
+      const c = cl[n.ci];
+      const ang = now * n.w;
+      const x = c.x + n.ox * Math.cos(ang) - n.oy * Math.sin(ang);
+      const y = c.y + n.ox * Math.sin(ang) + n.oy * Math.cos(ang);
+      ctx.globalAlpha = c.hover ? Math.min(1, n.al + 0.25) : n.al;
+      ctx.fillStyle = n.col;
+      ctx.beginPath(); ctx.arc(x, y, c.hover ? n.s * 1.25 : n.s, 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+    ctx.font = '12px "JetBrains Mono", monospace';
+    ctx.textAlign = 'center';
+    cl.forEach(c => {
+      ctx.fillStyle = c.hover ? '#ffffff' : 'rgba(255,255,255,0.32)';
+      ctx.fillText(c.label, c.x, c.y + c.r + 22);
+    });
+  }
+
+  let running = false, raf = 0;
+  const loop = t => { frame(t); raf = requestAnimationFrame(loop); };
+  const start = () => { if (!running && !reduce) { running = true; raf = requestAnimationFrame(loop); } };
+  const stop = () => { running = false; cancelAnimationFrame(raf); };
+  build(); frame(0);
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { build(); frame(performance.now()); }, 150); });
+  new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? start() : stop())).observe(canvas);
+  document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+
+  /* ---------- lightbox ---------- */
+  const lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap');
+  const openLb = (src, cap) => { lbImg.src = src; lbImg.alt = cap; lbCap.textContent = cap; lb.showModal(); };
+  document.querySelectorAll('[data-lb]').forEach(el => el.addEventListener('click', () => {
+    const img = el.querySelector('img');
+    const capEl = el.querySelector('.cap') || el.closest('.proj')?.querySelector('.cap');
+    openLb(img.src, capEl ? capEl.innerText.split('\n')[0].trim() : img.alt);
+  }));
+  document.querySelectorAll('[data-lb-src]').forEach(el => el.addEventListener('click', () => openLb(el.dataset.lbSrc, el.dataset.lbCap)));
+  lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb-x')) lb.close(); });
+
+  /* ---------- reveal on scroll ---------- */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.08 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+  addEventListener('beforeprint', () => document.querySelectorAll('.rv').forEach(el => el.classList.add('in')));
+})();
 </script>
 </body>
 </html>
