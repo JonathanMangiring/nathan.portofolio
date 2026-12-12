@@ -29,18 +29,14 @@ img{max-width:100%;display:block}
 body:not(.lang-id) [lang="id"]{display:none!important}
 body.lang-id [lang="en"]{display:none!important}
 
-/* ---------- ANIMATED PAGE BACKGROUND ---------- */
-#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.9}
-.bg-grid{position:fixed;inset:0;z-index:-2;pointer-events:none;
-  background-image:linear-gradient(90deg,rgba(236,228,212,.035) 1px,transparent 1px),linear-gradient(rgba(236,228,212,.035) 1px,transparent 1px);
-  background-size:56px 56px;
-  -webkit-mask-image:radial-gradient(ellipse 85% 75% at 50% 35%,#000 35%,transparent 100%);
-          mask-image:radial-gradient(ellipse 85% 75% at 50% 35%,#000 35%,transparent 100%)}
-.aurora{position:fixed;z-index:-3;pointer-events:none;width:80vmax;height:80vmax;left:50%;top:-30vmax;margin-left:-40vmax;border-radius:50%;
-  background:conic-gradient(from 120deg,rgba(201,169,110,.20),rgba(143,179,160,.14),rgba(138,161,193,.13),rgba(165,156,196,.10),rgba(201,169,110,.20));
-  filter:blur(90px);opacity:.75;will-change:transform;animation:aurora 28s ease-in-out infinite alternate}
-@keyframes aurora{0%{transform:rotate(0deg) scale(1) translateY(0)}50%{transform:rotate(140deg) scale(1.12) translateY(6vmax)}100%{transform:rotate(280deg) scale(.95) translateY(-2vmax)}}
-@media (prefers-reduced-motion:reduce){.aurora{animation:none}}
+/* ---------- ANIMATED PAGE BACKGROUND: flowing silk lines ---------- */
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.glow{position:fixed;z-index:-2;pointer-events:none;border-radius:50%;filter:blur(70px);will-change:transform}
+.glow.g1{width:60vmax;height:60vmax;left:-18vmax;top:-22vmax;background:radial-gradient(circle,rgba(201,169,110,.16),transparent 65%);animation:drift1 34s ease-in-out infinite alternate}
+.glow.g2{width:55vmax;height:55vmax;right:-20vmax;bottom:-25vmax;background:radial-gradient(circle,rgba(143,179,160,.11),transparent 65%);animation:drift2 40s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(18vmax,14vmax) scale(1.15)}}
+@keyframes drift2{to{transform:translate(-16vmax,-12vmax) scale(1.1)}}
+@media (prefers-reduced-motion:reduce){.glow{animation:none}}
 
 /* ---------- NAV ---------- */
 nav{position:fixed;inset:0 0 auto 0;z-index:60;transition:background .25s,border-color .25s;border-bottom:1px solid transparent}
@@ -274,7 +270,7 @@ dialog.lb::backdrop{background:rgba(8,9,11,.92)}
   footer a{margin:0 9px}
 }
 @media print{
-  nav,#graph,#bg,.bg-grid,.aurora,.hero-fade,.pill,.legend,.cta-row,.cta-big,dialog,.gal,.p-fig,.viz-img,.shot-img{display:none!important}
+  nav,#graph,#bg,.glow,.hero-fade,.pill,.legend,.cta-row,.cta-big,dialog,.gal,.p-fig,.viz-img,.shot-img{display:none!important}
   body,section,.hero,.stats,html{background:#fff!important;color:#111!important}
   .rv{opacity:1!important;transform:none!important}
   .card{background:#fff;border:1px solid #ddd}
@@ -286,8 +282,8 @@ dialog.lb::backdrop{background:rgba(8,9,11,.92)}
 </style>
 </head>
 <body>
-<div class="aurora" aria-hidden="true"></div>
-<div class="bg-grid" aria-hidden="true"></div>
+<div class="glow g1" aria-hidden="true"></div>
+<div class="glow g2" aria-hidden="true"></div>
 <canvas id="bg" aria-hidden="true"></canvas>
 
 <nav id="nav">
@@ -889,71 +885,60 @@ dialog.lb::backdrop{background:rgba(8,9,11,.92)}
   new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? start() : stop())).observe(canvas);
   document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
 
-  /* ---------- page background: drifting particle network ---------- */
+  /* ---------- page background: particles flowing along a slowly changing field ---------- */
   (() => {
     const bg = document.getElementById('bg'), g = bg.getContext('2d');
-    let BW = 0, BH = 0, pts = [], glows = [];
-    const LINK = 135;
+    const COLORS = ['201,169,110', '201,169,110', '220,195,147', '242,237,228', '143,179,160'];
+    let BW = 0, BH = 0, ps = [];
+    const spawn = p => {
+      p.x = Math.random() * BW; p.y = Math.random() * BH;
+      p.life = 0; p.max = 160 + Math.random() * 260;
+      p.c = COLORS[(Math.random() * COLORS.length) | 0];
+      p.w = Math.random() < .15 ? 1.3 : .7;
+      return p;
+    };
     function size() {
       const d = Math.min(devicePixelRatio || 1, 2);
       BW = innerWidth; BH = innerHeight;
       bg.width = BW * d; bg.height = BH * d; g.setTransform(d, 0, 0, d, 0, 0);
-      const n = Math.min(120, Math.round(BW * BH / 13000));
-      pts = Array.from({ length: n }, () => ({
-        x: Math.random() * BW, y: Math.random() * BH,
-        vx: (Math.random() - .5) * .28, vy: (Math.random() - .5) * .28,
-        r: Math.random() * 1.3 + .5, gold: Math.random() < .35
-      }));
-      glows = Array.from({ length: BW < 720 ? 3 : 6 }, () => ({
-        i: (Math.random() * pts.length) | 0, ph: Math.random() * Math.PI * 2,
-        c: Math.random() < .5 ? '201,169,110' : '143,179,160'
-      }));
+      const n = Math.min(260, Math.round(BW * BH / 7000));
+      ps = Array.from({ length: n }, () => spawn({}));
+      ps.forEach(p => p.life = Math.random() * p.max);
     }
+    // smooth angle field built from layered sine waves (cheap stand-in for noise)
+    const field = (x, y, t) =>
+      Math.sin(x * .0023 + t * .00011) * 1.6 +
+      Math.cos(y * .0027 - t * .00009) * 1.6 +
+      Math.sin((x - y) * .0011 + t * .00006) * 1.2;
     let px = -9999, py = -9999;
     addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; }, { passive: true });
-    addEventListener('pointerleave', () => { px = py = -9999; });
-    function draw(t) {
-      g.clearRect(0, 0, BW, BH);
-      for (const p of pts) {
-        p.x += p.vx; p.y += p.vy;
-        if (p.x < -20) p.x = BW + 20; else if (p.x > BW + 20) p.x = -20;
-        if (p.y < -20) p.y = BH + 20; else if (p.y > BH + 20) p.y = -20;
-      }
-      g.lineWidth = .7;
-      for (let i = 0; i < pts.length; i++) {
-        const a = pts[i];
-        for (let j = i + 1; j < pts.length; j++) {
-          const b = pts[j], dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
-          if (d2 < LINK * LINK) {
-            g.strokeStyle = `rgba(201,169,110,${(1 - Math.sqrt(d2) / LINK) * .16})`;
-            g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
-          }
-        }
-        const mx = a.x - px, my = a.y - py, m2 = mx * mx + my * my;
-        if (m2 < 180 * 180) {
-          g.strokeStyle = `rgba(220,195,147,${(1 - Math.sqrt(m2) / 180) * .35})`;
-          g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(px, py); g.stroke();
-        }
-      }
-      for (const p of pts) {
-        g.fillStyle = p.gold ? 'rgba(220,195,147,.75)' : 'rgba(242,237,228,.45)';
-        g.beginPath(); g.arc(p.x, p.y, p.r, 0, Math.PI * 2); g.fill();
-      }
-      for (const o of glows) {
-        const p = pts[o.i]; if (!p) continue;
-        const k = .55 + .45 * Math.sin(t * .0015 + o.ph), R = 16 + 8 * k;
-        const grd = g.createRadialGradient(p.x, p.y, 0, p.x, p.y, R);
-        grd.addColorStop(0, `rgba(${o.c},${.55 * k})`); grd.addColorStop(1, `rgba(${o.c},0)`);
-        g.fillStyle = grd; g.beginPath(); g.arc(p.x, p.y, R, 0, Math.PI * 2); g.fill();
-        g.fillStyle = `rgba(${o.c},.95)`; g.beginPath(); g.arc(p.x, p.y, 2.4, 0, Math.PI * 2); g.fill();
+    function step(t) {
+      // fade previous frame so lines leave soft trails
+      g.globalCompositeOperation = 'destination-out';
+      g.fillStyle = 'rgba(0,0,0,.05)';
+      g.fillRect(0, 0, BW, BH);
+      g.globalCompositeOperation = 'source-over';
+      for (const p of ps) {
+        let a = field(p.x, p.y, t);
+        const dx = p.x - px, dy = p.y - py, d2 = dx * dx + dy * dy;
+        if (d2 < 150 * 150) a += (1 - Math.sqrt(d2) / 150) * 1.8;   // gentle swirl around the cursor
+        const nx = p.x + Math.cos(a) * .9, ny = p.y + Math.sin(a) * .9;
+        const k = Math.sin(Math.PI * p.life / p.max);                // fade in and out over its life
+        g.strokeStyle = `rgba(${p.c},${.55 * k})`;
+        g.lineWidth = p.w;
+        g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(nx, ny); g.stroke();
+        p.x = nx; p.y = ny;
+        if (++p.life > p.max || nx < -10 || nx > BW + 10 || ny < -10 || ny > BH + 10) spawn(p);
       }
     }
     let on = false, id = 0;
-    const run = t => { draw(t); id = requestAnimationFrame(run); };
+    const run = t => { step(t); id = requestAnimationFrame(run); };
     const go = () => { if (!on && !reduce && !document.hidden) { on = true; id = requestAnimationFrame(run); } };
     const halt = () => { on = false; cancelAnimationFrame(id); };
-    size(); draw(0); go();
-    let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { size(); draw(performance.now()); }, 150); });
+    size();
+    if (reduce) for (let i = 0; i < 90; i++) step(i * 16);   // a still frame of trails
+    go();
+    let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(size, 150); });
     document.addEventListener('visibilitychange', () => document.hidden ? halt() : go());
   })();
 
