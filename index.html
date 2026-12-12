@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Jonathan Mangiring Panggabean - Data Scientist Portfolio</title>
 <meta name="description" content="Data Science undergraduate at Telkom University Surabaya (GPA 3.57). Machine learning, deep learning, NLP, network analysis and Tableau dashboards. ICDSG 2026 presenter. Open to data science internships.">
-<meta name="theme-color" content="#22272e">
+<meta name="theme-color" content="#101215">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#22272e;--bg-2:#29303a;--bg-3:#303741;
-  --card:#2c333d;--card-2:#353d48;--line:rgba(255,255,255,.08);--line-2:rgba(255,255,255,.14);
-  --pink:#dc76b4;--pink-2:#e996c8;--pink-soft:rgba(220,118,180,.14);
-  --text:#ffffff;--text-2:#d5d8dc;--muted:#9da1a6;--muted-2:#7c828a;
-  --teal:#4fd1c5;--violet:#a78bfa;--sky:#63b3ed;--amber:#f6ad55;--lime:#9ae6b4;
+  --bg:#101215;--bg-2:#14171b;--bg-3:#181b20;
+  --card:#1b1f25;--card-2:#101215;--line:rgba(236,228,212,.08);--line-2:rgba(236,228,212,.16);
+  --gold:#c9a96e;--gold-2:#dcc393;--gold-soft:rgba(201,169,110,.12);
+  --text:#f2ede4;--text-2:#cfcac1;--muted:#9a9890;--muted-2:#75736d;
+  --sage:#8fb3a0;--slate:#8aa1c1;--rose:#c99a9e;--lav:#a59cc4;--sand:#d9c7a3;
   --radius:14px;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
 }
 html{scroll-behavior:smooth;scroll-padding-top:70px;background:var(--bg)}
@@ -31,35 +31,35 @@ body.lang-id [lang="en"]{display:none!important}
 
 /* ---------- NAV ---------- */
 nav{position:fixed;inset:0 0 auto 0;z-index:60;transition:background .25s,border-color .25s;border-bottom:1px solid transparent}
-nav.solid{background:rgba(34,39,46,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--line)}
+nav.solid{background:rgba(16,18,21,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--line)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;height:64px;gap:20px}
-.brand{font-weight:800;font-size:19px;color:var(--pink);text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.brand{font-weight:800;font-size:19px;color:var(--gold);text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
 .nav-links{display:flex;gap:26px;list-style:none}
-.nav-links a{font-size:15px;font-weight:500;color:var(--pink);text-decoration:none;opacity:.9}
-.nav-links a:hover{opacity:1;color:var(--pink-2)}
+.nav-links a{font-size:14.5px;font-weight:500;color:var(--text-2);text-decoration:none}
+.nav-links a:hover{color:var(--gold-2)}
 .nav-right{display:flex;align-items:center;gap:12px}
 .lang{display:flex;background:rgba(255,255,255,.07);border-radius:999px;padding:3px}
 .lang button{font:600 12px var(--mono);border:0;background:transparent;color:var(--muted);padding:5px 10px;border-radius:999px;cursor:pointer}
-.lang button.on{background:var(--pink);color:#fff}
+.lang button.on{background:var(--gold);color:#14171b}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 14px 'Inter',sans-serif;border-radius:8px;padding:10px 18px;text-decoration:none;border:0;cursor:pointer;transition:background .15s,transform .15s}
-.btn-pink{background:var(--pink);color:#fff}
-.btn-pink:hover{background:#e486bf}
+.btn-gold{background:var(--gold);color:#14171b}
+.btn-gold:hover{background:var(--gold-2)}
 .btn-ghost{background:rgba(255,255,255,.07);color:#fff}
 .btn-ghost:hover{background:rgba(255,255,255,.12)}
 
 /* ---------- HERO ---------- */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;background:var(--bg);overflow:hidden;padding:110px 0 70px}
 #graph{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hero-fade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(34,39,46,.92) 0%,rgba(34,39,46,.55) 42%,rgba(34,39,46,0) 70%);pointer-events:none}
+.hero-fade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,18,21,.92) 0%,rgba(16,18,21,.55) 42%,rgba(16,18,21,0) 70%);pointer-events:none}
 .hero .wrap{position:relative;width:100%}
 .hero-inner{max-width:640px}
-.pill{position:absolute;right:28px;top:-26px;display:flex;flex-direction:column;align-items:center;text-decoration:none;background:#e9eaec;color:#22272e;border-radius:999px;padding:10px 26px;font-size:14px;line-height:1.35;box-shadow:0 8px 30px rgba(0,0,0,.25);transition:transform .2s}
+.pill{position:absolute;right:28px;top:-26px;display:flex;flex-direction:column;align-items:center;text-decoration:none;background:rgba(201,169,110,.1);color:var(--text);border:1px solid rgba(201,169,110,.35);border-radius:999px;padding:10px 26px;font-size:14px;line-height:1.35;backdrop-filter:blur(6px);transition:transform .2s}
 .pill:hover{transform:translateY(-2px)}
-.pill b{font-weight:700}
-.hello{font:500 14px var(--mono);color:var(--pink);margin-bottom:18px;letter-spacing:.02em}
-.hero h1{font-size:clamp(44px,7vw,80px);line-height:1.04;font-weight:700;letter-spacing:-.035em;margin-bottom:26px}
-.typed{color:#fff;white-space:nowrap}
-.caret{display:inline-block;width:4px;height:.9em;background:var(--pink);margin-left:4px;vertical-align:-.08em;animation:blink 1s steps(1) infinite}
+.pill b{font-weight:600;color:var(--gold-2)}
+.hello{font:500 14px var(--mono);color:var(--gold);margin-bottom:18px;letter-spacing:.02em}
+.hero h1{font-size:clamp(42px,6.6vw,76px);line-height:1.05;font-weight:600;letter-spacing:-.035em;margin-bottom:26px}
+.typed{color:var(--gold-2);white-space:nowrap}
+.caret{display:inline-block;width:4px;height:.9em;background:var(--gold);margin-left:4px;vertical-align:-.08em;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .hero .sub{font-size:19px;color:var(--text-2);margin-bottom:8px}
 .hero .sub b{color:#fff;font-weight:600}
@@ -74,18 +74,20 @@ nav.solid{background:rgba(34,39,46,.86);backdrop-filter:blur(12px);-webkit-backd
 /* ---------- STATS ---------- */
 .stats{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .stats .wrap{display:grid;grid-template-columns:repeat(5,1fr)}
-.stat{padding:30px 18px;border-left:1px solid var(--line)}
+.stat{padding:32px 24px;border-left:1px solid var(--line)}
 .stat:first-child{border-left:0}
-.stat-n{font-size:34px;font-weight:800;letter-spacing:-.03em;color:#fff;line-height:1.1}
-.stat-n em{font-style:normal;color:var(--pink)}
-.stat-l{font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.4}
+.stat-n{font-size:36px;font-weight:700;letter-spacing:-.03em;color:var(--text);line-height:1.1}
+.stat-n em{font-style:normal;color:var(--gold)}
+.stat-n small{font-size:.5em;font-weight:500;color:var(--gold);margin-left:2px}
+.stat-t{font-size:14.5px;font-weight:600;color:var(--text);margin-top:10px}
+.stat-l{font-size:13px;color:var(--muted);margin-top:2px;line-height:1.45}
 
 /* ---------- SECTIONS ---------- */
 section{padding:110px 0}
 .s1{background:var(--bg)}.s2{background:var(--bg-2)}.s3{background:var(--bg-3)}
 .head{text-align:center;max-width:760px;margin:0 auto 60px}
-.kicker{font:500 13px var(--mono);color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
-.head h2{font-size:clamp(42px,6.4vw,76px);font-weight:700;letter-spacing:-.035em;color:var(--pink);line-height:1.05}
+.kicker{font:500 13px var(--mono);color:var(--gold);letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+.head h2{font-size:clamp(40px,6vw,68px);font-weight:600;letter-spacing:-.035em;color:var(--text);line-height:1.05}
 .head p{color:var(--muted);font-size:17px;margin-top:16px}
 
 /* ---------- ABOUT ---------- */
@@ -97,45 +99,45 @@ section{padding:110px 0}
 .about-text strong{color:#fff}
 .facts{display:flex;flex-direction:column;gap:14px}
 .fact-card{padding:22px 24px}
-.fact-k{font:500 12px var(--mono);color:var(--pink);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.fact-k{font:500 12px var(--mono);color:var(--gold);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
 .fact-card h4{font-size:17px;font-weight:600}
 .fact-card p{font-size:14px;color:var(--muted);margin-top:2px}
 .fact-list{list-style:none;font-size:14.5px}
 .fact-list li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid var(--line)}
 .fact-list li:first-child{border-top:0;padding-top:0}
 .fact-list span:first-child{color:var(--muted)}
-.fact-list a{color:var(--pink);text-decoration:none}
+.fact-list a{color:var(--gold);text-decoration:none}
 
 /* ---------- EXPERIENCE ---------- */
 .xp{display:flex;flex-direction:column;gap:16px;max-width:980px;margin:0 auto}
 .xp-card{display:grid;grid-template-columns:200px 1fr;gap:28px;padding:30px 34px;transition:border-color .2s}
-.xp-card:hover{border-color:rgba(220,118,180,.4)}
+.xp-card:hover{border-color:rgba(201,169,110,.4)}
 .xp-when{font:500 13px var(--mono);color:var(--muted)}
-.xp-when .now{display:inline-block;margin-top:8px;font-size:11.5px;color:var(--pink);background:var(--pink-soft);padding:3px 9px;border-radius:999px}
+.xp-when .now{display:inline-block;margin-top:8px;font-size:11.5px;color:var(--gold);background:var(--gold-soft);padding:3px 9px;border-radius:999px}
 .xp-card h3{font-size:21px;font-weight:700;letter-spacing:-.01em}
-.xp-org{color:var(--pink);font-weight:500;margin:2px 0 12px;font-size:15px}
+.xp-org{color:var(--gold);font-weight:500;margin:2px 0 12px;font-size:15px}
 .xp-org small{color:var(--muted);font-weight:400}
 ul.dots{list-style:none}
 ul.dots li{position:relative;padding-left:18px;color:var(--text-2);font-size:15px;margin-bottom:7px}
-ul.dots li::before{content:'';position:absolute;left:2px;top:10px;width:6px;height:6px;border-radius:50%;background:var(--pink)}
+ul.dots li::before{content:'';position:absolute;left:2px;top:10px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
 ul.dots b{color:#fff;font-weight:600}
 
 /* ---------- PROJECTS ---------- */
 .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .proj{display:flex;flex-direction:column;overflow:hidden;transition:transform .2s,border-color .2s}
-.proj:hover{transform:translateY(-3px);border-color:rgba(220,118,180,.35)}
+.proj:hover{transform:translateY(-3px);border-color:rgba(201,169,110,.35)}
 .proj.wide{grid-column:span 2;flex-direction:row}
 .proj.wide .p-fig{width:48%;aspect-ratio:auto;min-height:100%}
 @media(min-width:1061px){.proj.wide-lg{grid-column:span 2;flex-direction:row}.proj.wide-lg .p-fig{width:48%;aspect-ratio:auto;min-height:100%}}
 .p-fig{aspect-ratio:16/10;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;cursor:zoom-in}
 .p-fig img{width:100%;height:100%;object-fit:contain;padding:10px}
-.p-fig.dark{background:#1b1f25;cursor:default}
+.p-fig.dark{background:#14171b;cursor:default}
 .p-fig svg{width:100%;height:100%;padding:14px}
 .p-body{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
 .p-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
 .chip{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--text-2)}
-.chip.pink{background:var(--pink-soft);color:var(--pink-2)}
-.chip.award{background:rgba(246,173,85,.14);color:var(--amber)}
+.chip.gold{background:var(--gold-soft);color:var(--gold-2)}
+.chip.award{background:rgba(217,199,163,.12);color:var(--sand)}
 .p-yr{font:12px var(--mono);color:var(--muted-2);margin-left:auto}
 .proj h3{font-size:19px;font-weight:700;line-height:1.3;letter-spacing:-.01em;margin-bottom:8px}
 .proj .p-sum{font-size:14.5px;color:var(--muted);margin-bottom:14px}
@@ -143,12 +145,12 @@ ul.dots b{color:#fff;font-weight:600}
 .p-foot{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tag{font:500 11.5px var(--mono);color:var(--muted);border:1px solid var(--line-2);padding:2px 8px;border-radius:6px}
-.lnk{font-size:13.5px;font-weight:700;color:var(--pink);text-decoration:none;white-space:nowrap}
-.lnk:hover{color:var(--pink-2)}
+.lnk{font-size:13.5px;font-weight:700;color:var(--gold);text-decoration:none;white-space:nowrap}
+.lnk:hover{color:var(--gold-2)}
 .more-h{font-size:22px;font-weight:700;margin:64px 0 18px}
 .more{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .mini{padding:18px 22px;display:flex;gap:16px;align-items:flex-start}
-.mini .ic{flex:none;width:38px;height:38px;border-radius:10px;background:var(--pink-soft);color:var(--pink);display:flex;align-items:center;justify-content:center;font:700 13px var(--mono)}
+.mini .ic{flex:none;width:38px;height:38px;border-radius:10px;background:var(--gold-soft);color:var(--gold);display:flex;align-items:center;justify-content:center;font:700 13px var(--mono)}
 .mini h4{font-size:15.5px;font-weight:600}
 .mini p{font-size:13.5px;color:var(--muted);margin:2px 0 6px}
 .mini .lnk{font-size:13px;margin-right:12px;background:none;border:0;cursor:pointer;font-family:inherit}
@@ -156,7 +158,7 @@ ul.dots b{color:#fff;font-weight:600}
 /* ---------- DASHBOARDS ---------- */
 .vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .viz{overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
-.viz:hover{transform:translateY(-3px);border-color:rgba(220,118,180,.35)}
+.viz:hover{transform:translateY(-3px);border-color:rgba(201,169,110,.35)}
 .viz-img{aspect-ratio:16/10;overflow:hidden;background:#fff}
 .viz-img img{width:100%;height:100%;object-fit:cover;object-position:top left}
 .viz-b{padding:18px 20px 20px;text-align:center}
@@ -179,7 +181,7 @@ ul.dots b{color:#fff;font-weight:600}
 .lead-top{display:flex;justify-content:space-between;gap:14px;align-items:baseline;margin-bottom:2px}
 .lead h3{font-size:18px;font-weight:700}
 .lead .when{font:12.5px var(--mono);color:var(--muted);white-space:nowrap}
-.lead .role{color:var(--pink);font-size:14.5px;font-weight:500;margin-bottom:12px}
+.lead .role{color:var(--gold);font-size:14.5px;font-weight:500;margin-bottom:12px}
 .lead ul.dots li{font-size:14px}
 
 /* ---------- RECOGNITION ---------- */
@@ -201,21 +203,21 @@ ul.dots b{color:#fff;font-weight:600}
 /* ---------- CONTACT ---------- */
 .contact{text-align:center}
 .contact h2{font-size:clamp(46px,7vw,88px);font-weight:700;letter-spacing:-.04em;line-height:1.02;margin-bottom:20px}
-.contact h2 span.pk{color:var(--pink)}
+.contact h2 span.gd{color:var(--gold)}
 .contact p{color:var(--muted);font-size:18px;max-width:600px;margin:0 auto 34px}
 .c-row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px}
 .c-row a{font-size:15px;font-weight:600;color:var(--text-2);text-decoration:none;padding:10px 16px;border-radius:8px;background:rgba(255,255,255,.06)}
 .c-row a:hover{background:rgba(255,255,255,.11);color:#fff}
 
-footer{background:#fff;color:#22272e;padding:28px 0}
+footer{background:#0b0c0e;color:var(--muted);padding:28px 0;border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:14px}
-footer b{color:var(--pink)}
-footer a{text-decoration:none;color:#555b63;margin-left:18px}
-footer a:hover{color:var(--pink)}
+footer b{color:var(--gold)}
+footer a{text-decoration:none;color:var(--muted);margin-left:18px}
+footer a:hover{color:var(--gold)}
 
 /* ---------- LIGHTBOX ---------- */
 dialog.lb{border:0;padding:0;background:transparent;max-width:94vw;max-height:94vh;margin:auto}
-dialog.lb::backdrop{background:rgba(12,14,18,.9)}
+dialog.lb::backdrop{background:rgba(8,9,11,.92)}
 .lb img{max-width:92vw;max-height:84vh;border-radius:8px;background:#fff;margin:0 auto}
 .lb-cap{color:#e2e8f0;text-align:center;font-size:14px;margin-top:12px}
 .lb-x{position:fixed;top:14px;right:20px;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:8px;font-size:20px;width:42px;height:42px;cursor:pointer}
@@ -242,7 +244,7 @@ dialog.lb::backdrop{background:rgba(12,14,18,.9)}
 @media(max-width:720px){
   .wrap{padding:0 18px}
   section{padding:80px 0}
-  .hero-fade{background:rgba(34,39,46,.62)}
+  .hero-fade{background:rgba(16,18,21,.62)}
   .stats .wrap{grid-template-columns:repeat(2,1fr)}
   .stat{border-left:0!important;border-top:1px solid var(--line)}
   .stat:nth-child(-n+2){border-top:0}
@@ -263,7 +265,7 @@ dialog.lb::backdrop{background:rgba(12,14,18,.9)}
   body,section,.hero,.stats,html{background:#fff!important;color:#111!important}
   .rv{opacity:1!important;transform:none!important}
   .card{background:#fff;border:1px solid #ddd}
-  .head h2,.xp-org,.lead .role{color:#b0407f}
+  .head h2,.xp-org,.lead .role{color:#8a6d36}
   .hero{min-height:auto;padding:0 0 20px}
   section{padding:24px 0}
   p,li,.stat-l{color:#333!important}
@@ -289,7 +291,7 @@ dialog.lb::backdrop{background:rgba(12,14,18,.9)}
         <button type="button" data-lang="en" class="on">EN</button>
         <button type="button" data-lang="id">ID</button>
       </div>
-      <a class="btn btn-pink" href="#contact"><span lang="en">Contact</span><span lang="id">Kontak</span></a>
+      <a class="btn btn-gold" href="#contact"><span lang="en">Contact</span><span lang="id">Kontak</span></a>
     </div>
   </div>
 </nav>
@@ -314,7 +316,7 @@ dialog.lb::backdrop{background:rgba(12,14,18,.9)}
         <span lang="en">Data Science undergraduate at Telkom University Surabaya (GPA 3.57). I build machine learning, deep learning and NLP models, and turn the results into dashboards people can act on.</span>
         <span lang="id">Mahasiswa S1 Sains Data di Telkom University Surabaya (IPK 3.57). Saya membangun model machine learning, deep learning, dan NLP, lalu menyajikan hasilnya dalam dashboard yang bisa langsung dipakai untuk mengambil keputusan.</span>
       </p>
-      <a class="btn btn-pink cta-big" href="#projects"><span lang="en">Explore my work</span><span lang="id">Lihat karya saya</span></a>
+      <a class="btn btn-gold cta-big" href="#projects"><span lang="en">Explore my work</span><span lang="id">Lihat karya saya</span></a>
       <div class="cta-row">
         <a lang="en" href="assets/cv/CV-Jonathan-Mangiring-Panggabean-EN.pdf" target="_blank" rel="noopener">⤓ Download CV (PDF) →</a>
         <a lang="id" href="assets/cv/CV-Jonathan-Mangiring-Panggabean-ID.pdf" target="_blank" rel="noopener">⤓ Unduh CV (PDF) →</a>
@@ -330,11 +332,11 @@ dialog.lb::backdrop{background:rgba(12,14,18,.9)}
 <!-- ================= STATS ================= -->
 <div class="stats">
   <div class="wrap">
-    <div class="stat rv"><div class="stat-n">3.57<em>/4</em></div><div class="stat-l"><span lang="en">GPA · Bachelor of Data Science</span><span lang="id">IPK · S1 Sains Data</span></div></div>
-    <div class="stat rv"><div class="stat-n">0.90</div><div class="stat-l"><span lang="en">recall on scabies image classification (MCC 0.79)</span><span lang="id">recall klasifikasi citra scabies (MCC 0,79)</span></div></div>
-    <div class="stat rv"><div class="stat-n">40K<em>+</em></div><div class="stat-l"><span lang="en">reviews analyzed with IndoBERT sentiment models</span><span lang="id">ulasan dianalisis dengan model sentimen IndoBERT</span></div></div>
-    <div class="stat rv"><div class="stat-n">2<em>×</em></div><div class="stat-l"><span lang="en">national data competition finalist</span><span lang="id">finalis kompetisi data nasional</span></div></div>
-    <div class="stat rv"><div class="stat-n">ICDSG</div><div class="stat-l"><span lang="en">international conference author &amp; presenter, 2026</span><span lang="id">author &amp; presenter konferensi internasional, 2026</span></div></div>
+    <div class="stat rv"><div class="stat-n">3.57<small>/4.00</small></div><div class="stat-t"><span lang="en">GPA</span><span lang="id">IPK</span></div><div class="stat-l"><span lang="en">Bachelor of Data Science</span><span lang="id">S1 Sains Data</span></div></div>
+    <div class="stat rv"><div class="stat-n">7</div><div class="stat-t"><span lang="en">Featured projects</span><span lang="id">Proyek unggulan</span></div><div class="stat-l"><span lang="en">ML, deep learning, NLP &amp; BI</span><span lang="id">ML, deep learning, NLP &amp; BI</span></div></div>
+    <div class="stat rv"><div class="stat-n">40K<em>+</em></div><div class="stat-t"><span lang="en">Reviews analyzed</span><span lang="id">Ulasan dianalisis</span></div><div class="stat-l"><span lang="en">IndoBERT sentiment models</span><span lang="id">Model sentimen IndoBERT</span></div></div>
+    <div class="stat rv"><div class="stat-n">2<em>×</em></div><div class="stat-t"><span lang="en">National finalist</span><span lang="id">Finalis nasional</span></div><div class="stat-l"><span lang="en">Data competitions</span><span lang="id">Kompetisi data</span></div></div>
+    <div class="stat rv"><div class="stat-n">2026</div><div class="stat-t"><span lang="en">ICDSG presenter</span><span lang="id">Presenter ICDSG</span></div><div class="stat-l"><span lang="en">International conference</span><span lang="id">Konferensi internasional</span></div></div>
   </div>
 </div>
 
@@ -451,22 +453,22 @@ dialog.lb::backdrop{background:rgba(12,14,18,.9)}
           <svg viewBox="0 0 340 230" font-family="JetBrains Mono, monospace" font-size="11">
             <text x="14" y="22" fill="#9da1a6">two-stage transfer learning</text>
             <g text-anchor="middle">
-              <rect x="14" y="36" width="94" height="44" rx="8" fill="#2c333d" stroke="#4a525e"/><text x="61" y="55" fill="#fff">1,725</text><text x="61" y="70" fill="#9da1a6">skin images</text>
-              <rect x="124" y="36" width="94" height="44" rx="8" fill="rgba(220,118,180,.15)" stroke="#dc76b4"/><text x="171" y="55" fill="#e996c8">stage 1</text><text x="171" y="70" fill="#9da1a6">train head</text>
-              <rect x="234" y="36" width="94" height="44" rx="8" fill="rgba(220,118,180,.15)" stroke="#dc76b4"/><text x="281" y="55" fill="#e996c8">stage 2</text><text x="281" y="70" fill="#9da1a6">Auto-RGN</text>
+              <rect x="14" y="36" width="94" height="44" rx="8" fill="#1b1f25" stroke="#3a3f47"/><text x="61" y="55" fill="#fff">1,725</text><text x="61" y="70" fill="#9da1a6">skin images</text>
+              <rect x="124" y="36" width="94" height="44" rx="8" fill="rgba(201,169,110,.12)" stroke="#c9a96e"/><text x="171" y="55" fill="#dcc393">stage 1</text><text x="171" y="70" fill="#9da1a6">train head</text>
+              <rect x="234" y="36" width="94" height="44" rx="8" fill="rgba(201,169,110,.12)" stroke="#c9a96e"/><text x="281" y="55" fill="#dcc393">stage 2</text><text x="281" y="70" fill="#9da1a6">Auto-RGN</text>
             </g>
-            <g stroke="#6b7380" stroke-width="1.4"><path d="M108 58H124"/><path d="M218 58H234"/></g>
+            <g stroke="#5d6269" stroke-width="1.4"><path d="M108 58H124"/><path d="M218 58H234"/></g>
             <text x="14" y="124" fill="#fff">Recall</text>
-            <rect x="84" y="113" width="200" height="13" rx="6.5" fill="#2c333d"/><rect x="84" y="113" width="180.4" height="13" rx="6.5" fill="#dc76b4"/>
-            <text x="292" y="124" fill="#e996c8">0.902</text>
+            <rect x="84" y="113" width="200" height="13" rx="6.5" fill="#1b1f25"/><rect x="84" y="113" width="180.4" height="13" rx="6.5" fill="#c9a96e"/>
+            <text x="292" y="124" fill="#dcc393">0.902</text>
             <text x="14" y="156" fill="#fff">MCC</text>
-            <rect x="84" y="145" width="200" height="13" rx="6.5" fill="#2c333d"/><rect x="84" y="145" width="157.5" height="13" rx="6.5" fill="#4fd1c5"/>
-            <text x="292" y="156" fill="#4fd1c5">0.788</text>
+            <rect x="84" y="145" width="200" height="13" rx="6.5" fill="#1b1f25"/><rect x="84" y="145" width="157.5" height="13" rx="6.5" fill="#8fb3a0"/>
+            <text x="292" y="156" fill="#8fb3a0">0.788</text>
             <text x="14" y="204" fill="#7c828a">ResNet50 · MobileNetV2 · Grad-CAM</text>
           </svg>
         </div>
         <div class="p-body">
-          <div class="p-meta"><span class="chip pink">Deep Learning · Medical Imaging</span><span class="chip">📄 <span lang="en">Research manuscript</span><span lang="id">Manuskrip riset</span></span><span class="p-yr">Feb - Jun</span></div>
+          <div class="p-meta"><span class="chip gold">Deep Learning · Medical Imaging</span><span class="chip">📄 <span lang="en">Research manuscript</span><span lang="id">Manuskrip riset</span></span><span class="p-yr">Feb - Jun</span></div>
           <h3 class="cap"><span lang="en">Scabies Classification using Two-Stage Fine-Tuning</span><span lang="id">Klasifikasi Scabies dengan Two-Stage Fine-Tuning</span></h3>
           <p class="p-sum"><span lang="en">Can a model reliably detect scabies from skin photos? I compared transfer-learning strategies and tested an automatic fine-tuning method against the best manual setup.</span><span lang="id">Bisakah model mendeteksi scabies dari foto kulit secara andal? Saya membandingkan strategi transfer learning dan menguji metode fine-tuning otomatis terhadap konfigurasi manual terbaik.</span></p>
           <ul class="dots">
@@ -502,7 +504,7 @@ dialog.lb::backdrop{background:rgba(12,14,18,.9)}
       <article class="card proj rv">
         <div class="p-fig" data-lb><img src="assets/projects/preloved-communities.png" alt="Buyer-seller network with Louvain communities" loading="lazy"></div>
         <div class="p-body">
-          <div class="p-meta"><span class="chip pink">NLP · SNA</span><span class="chip">Machine Learning</span><span class="p-yr">2026</span></div>
+          <div class="p-meta"><span class="chip gold">NLP · SNA</span><span class="chip">Machine Learning</span><span class="p-yr">2026</span></div>
           <h3 class="cap"><span lang="en">Preloved Fashion: Network &amp; Sentiment Research</span><span lang="id">Fashion Preloved: Riset Jaringan &amp; Sentimen</span></h3>
           <ul class="dots">
             <li lang="en">Scraped <b>8,593 products, 8,879 reviews, 4,176 users</b> from Indonesia's largest preloved marketplace.</li>
@@ -518,7 +520,7 @@ dialog.lb::backdrop{background:rgba(12,14,18,.9)}
       <article class="card proj rv">
         <div class="p-fig" data-lb><img src="assets/projects/aspect-network.png" alt="Aspect co-occurrence network" loading="lazy"></div>
         <div class="p-body">
-          <div class="p-meta"><span class="chip pink">NLP · IndoBERT</span><span class="p-yr">2026</span></div>
+          <div class="p-meta"><span class="chip gold">NLP · IndoBERT</span><span class="p-yr">2026</span></div>
           <h3 class="cap"><span lang="en">What Do Tokopedia Customers Complain About?</span><span lang="id">Apa yang Dikeluhkan Pembeli Tokopedia?</span></h3>
           <ul class="dots">
             <li lang="en">Applied <b>IndoBERT ABSA</b> to <b>~40,600 reviews</b>, validated against real star ratings.</li>
@@ -534,14 +536,14 @@ dialog.lb::backdrop{background:rgba(12,14,18,.9)}
       <article class="card proj rv">
         <div class="p-fig dark" aria-hidden="true">
           <svg viewBox="0 0 320 200" font-family="JetBrains Mono, monospace" font-size="11">
-            <path d="M34 18V168H306" stroke="#4a525e" fill="none"/>
+            <path d="M34 18V168H306" stroke="#3a3f47" fill="none"/>
             <text x="14" y="95" fill="#7c828a" transform="rotate(-90 14 95)" text-anchor="middle">price</text>
             <text x="170" y="190" fill="#7c828a" text-anchor="middle">land · building · location</text>
-            <g fill="#63b3ed" fill-opacity=".85">
+            <g fill="#8aa1c1" fill-opacity=".85">
               <circle cx="52" cy="152" r="4"/><circle cx="66" cy="142" r="4"/><circle cx="78" cy="148" r="4"/><circle cx="92" cy="130" r="4"/><circle cx="104" cy="134" r="4"/><circle cx="118" cy="116" r="4"/><circle cx="130" cy="122" r="4"/><circle cx="146" cy="104" r="4"/><circle cx="158" cy="110" r="4"/><circle cx="172" cy="90" r="4"/><circle cx="186" cy="96" r="4"/><circle cx="198" cy="80" r="4"/><circle cx="214" cy="72" r="4"/><circle cx="226" cy="78" r="4"/><circle cx="240" cy="58" r="4"/><circle cx="256" cy="62" r="4"/><circle cx="270" cy="44" r="4"/><circle cx="286" cy="36" r="4"/>
             </g>
-            <path d="M44 154L296 32" stroke="#dc76b4" stroke-width="2.2"/>
-            <rect x="46" y="20" width="100" height="26" rx="6" fill="rgba(220,118,180,.16)"/><text x="96" y="37" text-anchor="middle" fill="#e996c8">R² = 0.876</text>
+            <path d="M44 154L296 32" stroke="#c9a96e" stroke-width="2.2"/>
+            <rect x="46" y="20" width="100" height="26" rx="6" fill="rgba(201,169,110,.14)"/><text x="96" y="37" text-anchor="middle" fill="#dcc393">R² = 0.876</text>
           </svg>
         </div>
         <div class="p-body">
@@ -561,7 +563,7 @@ dialog.lb::backdrop{background:rgba(12,14,18,.9)}
       <article class="card proj rv">
         <div class="p-fig" data-lb><img src="assets/projects/sp500-comparison.png" alt="Cumulative return of momentum and low-volatility factors" loading="lazy"></div>
         <div class="p-body">
-          <div class="p-meta"><span class="chip pink">Quant Research</span><span class="p-yr">2026</span></div>
+          <div class="p-meta"><span class="chip gold">Quant Research</span><span class="p-yr">2026</span></div>
           <h3 class="cap"><span lang="en">S&amp;P 500 Momentum &amp; Low-Volatility Factors</span><span lang="id">Faktor Momentum &amp; Low-Volatility S&amp;P 500</span></h3>
           <ul class="dots">
             <li lang="en">Tested both factors on <b>503 stocks, 2015-2026</b> with IC analysis, long-short quintiles and cost estimates.</li>
@@ -577,20 +579,20 @@ dialog.lb::backdrop{background:rgba(12,14,18,.9)}
       <article class="card proj wide-lg rv">
         <div class="p-fig dark" aria-hidden="true">
           <svg viewBox="0 0 320 200" font-family="JetBrains Mono, monospace" font-size="10.5">
-            <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b7380"/></marker></defs>
-            <g stroke="#6b7380" stroke-width="1.4" fill="none" marker-end="url(#ar)"><path d="M80 52H112"/><path d="M190 52H222"/><path d="M262 72V106"/><path d="M222 126H190"/></g>
+            <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5d6269"/></marker></defs>
+            <g stroke="#5d6269" stroke-width="1.4" fill="none" marker-end="url(#ar)"><path d="M80 52H112"/><path d="M190 52H222"/><path d="M262 72V106"/><path d="M222 126H190"/></g>
             <g text-anchor="middle">
-              <rect x="10" y="32" width="70" height="40" rx="8" fill="#2c333d" stroke="#4a525e"/><text x="45" y="50" fill="#fff">Shopify</text><text x="45" y="63" fill="#9da1a6">JSON</text>
-              <rect x="112" y="32" width="78" height="40" rx="8" fill="rgba(220,118,180,.15)" stroke="#dc76b4"/><text x="151" y="50" fill="#e996c8">scraper</text><text x="151" y="63" fill="#9da1a6">retry · delay</text>
-              <rect x="222" y="32" width="80" height="40" rx="8" fill="#2c333d" stroke="#4a525e"/><text x="262" y="50" fill="#fff">clean</text><text x="262" y="63" fill="#9da1a6">features</text>
-              <rect x="222" y="106" width="80" height="40" rx="8" fill="#2c333d" stroke="#4a525e"/><text x="262" y="124" fill="#fff">SQLite</text><text x="262" y="137" fill="#9da1a6">normalized</text>
-              <rect x="112" y="106" width="78" height="40" rx="8" fill="rgba(246,173,85,.14)" stroke="#f6ad55"/><text x="151" y="124" fill="#f6ad55">Tableau</text><text x="151" y="137" fill="#9da1a6">BI</text>
+              <rect x="10" y="32" width="70" height="40" rx="8" fill="#1b1f25" stroke="#3a3f47"/><text x="45" y="50" fill="#fff">Shopify</text><text x="45" y="63" fill="#9da1a6">JSON</text>
+              <rect x="112" y="32" width="78" height="40" rx="8" fill="rgba(201,169,110,.12)" stroke="#c9a96e"/><text x="151" y="50" fill="#dcc393">scraper</text><text x="151" y="63" fill="#9da1a6">retry · delay</text>
+              <rect x="222" y="32" width="80" height="40" rx="8" fill="#1b1f25" stroke="#3a3f47"/><text x="262" y="50" fill="#fff">clean</text><text x="262" y="63" fill="#9da1a6">features</text>
+              <rect x="222" y="106" width="80" height="40" rx="8" fill="#1b1f25" stroke="#3a3f47"/><text x="262" y="124" fill="#fff">SQLite</text><text x="262" y="137" fill="#9da1a6">normalized</text>
+              <rect x="112" y="106" width="78" height="40" rx="8" fill="rgba(217,199,163,.12)" stroke="#d9c7a3"/><text x="151" y="124" fill="#d9c7a3">Tableau</text><text x="151" y="137" fill="#9da1a6">BI</text>
             </g>
             <text x="10" y="182" fill="#7c828a">309 products · 1,623 variants</text>
           </svg>
         </div>
         <div class="p-body">
-          <div class="p-meta"><span class="chip pink">Data Engineering · BI</span><span class="p-yr">2026</span></div>
+          <div class="p-meta"><span class="chip gold">Data Engineering · BI</span><span class="p-yr">2026</span></div>
           <h3 class="cap"><span lang="en">Erigo Store Pricing &amp; Discount Pipeline</span><span lang="id">Pipeline Harga &amp; Diskon Erigo Store</span></h3>
           <ul class="dots">
             <li lang="en">Built a polite scraper and ETL into a normalized SQLite database.</li>
@@ -629,7 +631,7 @@ dialog.lb::backdrop{background:rgba(12,14,18,.9)}
       <a class="card viz rv" href="https://public.tableau.com/app/profile/jonathan.panggabean/viz/Visdatkelompok5/GlobalOverview" target="_blank" rel="noopener"><div class="viz-img"><img src="assets/tableau/global-overview.png" alt="" loading="lazy"></div><div class="viz-b"><h4><span lang="en">Global Development Overview</span><span lang="id">Gambaran Pembangunan Global</span></h4><p><span lang="en">Birth vs. fertility rate, GDP and unemployment</span><span lang="id">Birth rate vs. fertility rate, GDP, dan pengangguran</span></p><div class="v">34 views ↗</div></div></a>
       <a class="card viz rv" href="https://public.tableau.com/app/profile/jonathan.panggabean/viz/Kelompok21_DolananData_16977855267940/Dashboard1" target="_blank" rel="noopener"><div class="viz-img"><img src="assets/tableau/dolanan-data.png" alt="" loading="lazy"></div><div class="viz-b"><h4><span lang="en">Coffee Shop Sales</span><span lang="id">Penjualan Coffee Shop</span></h4><p><span lang="en">Categories, customers by generation, sales over time</span><span lang="id">Kategori, pelanggan per generasi, tren penjualan</span></p><div class="v">35 views ↗</div></div></a>
     </div>
-    <div class="center rv"><a class="btn btn-pink" href="https://public.tableau.com/app/profile/jonathan.panggabean/vizzes" target="_blank" rel="noopener"><span lang="en">Full Tableau Public profile</span><span lang="id">Profil Tableau Public lengkap</span> ↗</a></div>
+    <div class="center rv"><a class="btn btn-gold" href="https://public.tableau.com/app/profile/jonathan.panggabean/vizzes" target="_blank" rel="noopener"><span lang="en">Full Tableau Public profile</span><span lang="id">Profil Tableau Public lengkap</span> ↗</a></div>
   </div>
 </section>
 
@@ -642,12 +644,12 @@ dialog.lb::backdrop{background:rgba(12,14,18,.9)}
       <p><span lang="en">The toolkit I use across research and projects.</span><span lang="id">Perangkat yang saya gunakan di riset dan proyek.</span></p>
     </div>
     <div class="sgrid">
-      <div class="card skill rv"><div class="sk-ic" style="background:rgba(220,118,180,.15);color:#e996c8">py</div><h3><span lang="en">Programming &amp; Tools</span><span lang="id">Pemrograman &amp; Tools</span></h3><p><span lang="en">Clean, reproducible analysis code.</span><span lang="id">Kode analisis yang rapi dan bisa direproduksi.</span></p><div class="tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">NumPy</span><span class="tag">Statsmodels</span><span class="tag">SQL (MySQL)</span><span class="tag">Jupyter</span><span class="tag">Git / GitHub</span></div></div>
-      <div class="card skill rv"><div class="sk-ic" style="background:rgba(79,209,197,.14);color:#4fd1c5">ml</div><h3>Machine Learning</h3><p><span lang="en">Classical models, validated properly.</span><span lang="id">Model klasik dengan validasi yang benar.</span></p><div class="tags"><span class="tag">scikit-learn</span><span class="tag">Random Forest</span><span class="tag">Gradient Boosting</span><span class="tag">Logistic Regression</span><span class="tag">SVM</span><span class="tag">Cross-Validation</span><span class="tag">MCC · AUC-ROC</span></div></div>
-      <div class="card skill rv"><div class="sk-ic" style="background:rgba(167,139,250,.15);color:#a78bfa">dl</div><h3>Deep Learning</h3><p><span lang="en">Transfer learning for image data.</span><span lang="id">Transfer learning untuk data citra.</span></p><div class="tags"><span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">ResNet50</span><span class="tag">MobileNetV2</span><span class="tag">Fine-Tuning</span><span class="tag">Grad-CAM</span></div></div>
-      <div class="card skill rv"><div class="sk-ic" style="background:rgba(99,179,237,.15);color:#63b3ed">nlp</div><h3>NLP &amp; Network Analysis</h3><p><span lang="en">What people say, and who influences whom.</span><span lang="id">Apa kata orang, dan siapa memengaruhi siapa.</span></p><div class="tags"><span class="tag">ABSA (IndoBERT)</span><span class="tag">Hugging Face</span><span class="tag">Text Preprocessing</span><span class="tag">NetworkX</span><span class="tag">Centrality</span><span class="tag">Louvain</span></div></div>
-      <div class="card skill rv"><div class="sk-ic" style="background:rgba(246,173,85,.15);color:#f6ad55">σ</div><h3><span lang="en">Data Analysis &amp; Statistics</span><span lang="id">Analisis Data &amp; Statistika</span></h3><p><span lang="en">From raw scraped data to tested conclusions.</span><span lang="id">Dari data mentah hasil scraping hingga kesimpulan yang teruji.</span></p><div class="tags"><span class="tag">Web Scraping</span><span class="tag">Data Cleaning</span><span class="tag">EDA</span><span class="tag">McNemar Test</span><span class="tag"><span lang="en">Multiple Linear Regression</span><span lang="id">Regresi Linier Berganda</span></span></div></div>
-      <div class="card skill rv"><div class="sk-ic" style="background:rgba(154,230,180,.14);color:#9ae6b4">bi</div><h3><span lang="en">Visualization &amp; Deployment</span><span lang="id">Visualisasi &amp; Deployment</span></h3><p><span lang="en">Insights that decision-makers can read.</span><span lang="id">Insight yang mudah dibaca pengambil keputusan.</span></p><div class="tags"><span class="tag">Tableau</span><span class="tag">Power BI</span><span class="tag">matplotlib</span><span class="tag">seaborn</span><span class="tag">Excel</span><span class="tag">Streamlit</span></div></div>
+      <div class="card skill rv"><div class="sk-ic" style="background:rgba(201,169,110,.12);color:#dcc393">py</div><h3><span lang="en">Programming &amp; Tools</span><span lang="id">Pemrograman &amp; Tools</span></h3><p><span lang="en">Clean, reproducible analysis code.</span><span lang="id">Kode analisis yang rapi dan bisa direproduksi.</span></p><div class="tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">NumPy</span><span class="tag">Statsmodels</span><span class="tag">SQL (MySQL)</span><span class="tag">Jupyter</span><span class="tag">Git / GitHub</span></div></div>
+      <div class="card skill rv"><div class="sk-ic" style="background:rgba(143,179,160,.13);color:#8fb3a0">ml</div><h3>Machine Learning</h3><p><span lang="en">Classical models, validated properly.</span><span lang="id">Model klasik dengan validasi yang benar.</span></p><div class="tags"><span class="tag">scikit-learn</span><span class="tag">Random Forest</span><span class="tag">Gradient Boosting</span><span class="tag">Logistic Regression</span><span class="tag">SVM</span><span class="tag">Cross-Validation</span><span class="tag">MCC · AUC-ROC</span></div></div>
+      <div class="card skill rv"><div class="sk-ic" style="background:rgba(165,156,196,.13);color:#a59cc4">dl</div><h3>Deep Learning</h3><p><span lang="en">Transfer learning for image data.</span><span lang="id">Transfer learning untuk data citra.</span></p><div class="tags"><span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">ResNet50</span><span class="tag">MobileNetV2</span><span class="tag">Fine-Tuning</span><span class="tag">Grad-CAM</span></div></div>
+      <div class="card skill rv"><div class="sk-ic" style="background:rgba(138,161,193,.13);color:#8aa1c1">nlp</div><h3>NLP &amp; Network Analysis</h3><p><span lang="en">What people say, and who influences whom.</span><span lang="id">Apa kata orang, dan siapa memengaruhi siapa.</span></p><div class="tags"><span class="tag">ABSA (IndoBERT)</span><span class="tag">Hugging Face</span><span class="tag">Text Preprocessing</span><span class="tag">NetworkX</span><span class="tag">Centrality</span><span class="tag">Louvain</span></div></div>
+      <div class="card skill rv"><div class="sk-ic" style="background:rgba(217,199,163,.12);color:#d9c7a3">σ</div><h3><span lang="en">Data Analysis &amp; Statistics</span><span lang="id">Analisis Data &amp; Statistika</span></h3><p><span lang="en">From raw scraped data to tested conclusions.</span><span lang="id">Dari data mentah hasil scraping hingga kesimpulan yang teruji.</span></p><div class="tags"><span class="tag">Web Scraping</span><span class="tag">Data Cleaning</span><span class="tag">EDA</span><span class="tag">McNemar Test</span><span class="tag"><span lang="en">Multiple Linear Regression</span><span lang="id">Regresi Linier Berganda</span></span></div></div>
+      <div class="card skill rv"><div class="sk-ic" style="background:rgba(127,169,173,.13);color:#7fa9ad">bi</div><h3><span lang="en">Visualization &amp; Deployment</span><span lang="id">Visualisasi &amp; Deployment</span></h3><p><span lang="en">Insights that decision-makers can read.</span><span lang="id">Insight yang mudah dibaca pengambil keputusan.</span></p><div class="tags"><span class="tag">Tableau</span><span class="tag">Power BI</span><span class="tag">matplotlib</span><span class="tag">seaborn</span><span class="tag">Excel</span><span class="tag">Streamlit</span></div></div>
     </div>
   </div>
 </section>
@@ -701,9 +703,9 @@ dialog.lb::backdrop{background:rgba(12,14,18,.9)}
 <section class="s3 contact" id="contact">
   <div class="wrap">
     <div class="kicker rv">08 · contact</div>
-    <h2 class="rv"><span lang="en">Let's make sense<br>of <span class="pk">your data.</span></span><span lang="id">Mari pahami<br><span class="pk">data Anda.</span></span></h2>
+    <h2 class="rv"><span lang="en">Let's make sense<br>of <span class="gd">your data.</span></span><span lang="id">Mari pahami<br><span class="gd">data Anda.</span></span></h2>
     <p class="rv"><span lang="en">I'm looking for a data science or data analyst internship and I'm happy to talk about research or projects. I usually reply within 24 hours.</span><span lang="id">Saya sedang mencari magang data science atau data analyst, dan terbuka untuk diskusi riset maupun proyek. Biasanya saya membalas dalam 24 jam.</span></p>
-    <a class="btn btn-pink cta-big rv" style="margin:0 auto" href="mailto:jojomangiring@gmail.com">jojomangiring@gmail.com</a>
+    <a class="btn btn-gold cta-big rv" style="margin:0 auto" href="mailto:jojomangiring@gmail.com">jojomangiring@gmail.com</a>
     <div class="c-row rv">
       <a href="https://www.linkedin.com/in/jonathannmangiring/" target="_blank" rel="noopener">LinkedIn ↗</a>
       <a href="https://github.com/JonathanMangiring" target="_blank" rel="noopener">GitHub ↗</a>
@@ -778,15 +780,15 @@ dialog.lb::backdrop{background:rgba(12,14,18,.9)}
   /* ---------- hero: animated skill-graph clusters ---------- */
   const canvas = document.getElementById('graph'), ctx = canvas.getContext('2d');
   const CLUSTERS = [
-    { label: 'machine learning', color: '#dc76b4' },
-    { label: 'deep learning',    color: '#a78bfa' },
-    { label: 'NLP · sentiment',  color: '#63b3ed' },
-    { label: 'network analysis', color: '#4fd1c5' },
-    { label: 'statistics',       color: '#f6ad55' },
-    { label: 'BI dashboards',    color: '#f687b3' },
-    { label: 'data engineering', color: '#9ae6b4' }
+    { label: 'machine learning', color: '#c9a96e' },
+    { label: 'deep learning',    color: '#a59cc4' },
+    { label: 'NLP · sentiment',  color: '#8aa1c1' },
+    { label: 'network analysis', color: '#8fb3a0' },
+    { label: 'statistics',       color: '#d9c7a3' },
+    { label: 'BI dashboards',    color: '#c99a9e' },
+    { label: 'data engineering', color: '#7fa9ad' }
   ];
-  const ACCENTS = ['#dc76b4', '#a78bfa', '#63b3ed', '#4fd1c5', '#f6ad55', '#9ae6b4', '#ffffff'];
+  const ACCENTS = ['#c9a96e', '#a59cc4', '#8aa1c1', '#8fb3a0', '#d9c7a3', '#7fa9ad', '#f2ede4'];
   document.getElementById('legend').innerHTML = CLUSTERS.map(c => `<span><i style="background:${c.color}"></i>${c.label}</span>`).join('');
 
   let W = 0, H = 0, dpr = 1, nodes = [], links = [], cl = [];
@@ -816,7 +818,7 @@ dialog.lb::backdrop{background:rgba(12,14,18,.9)}
         const ang = Math.random() * Math.PI * 2, rad = Math.min(1.25, Math.abs(gauss()) * 0.55) * c.r;
         nodes.push({
           ci, ox: Math.cos(ang) * rad, oy: Math.sin(ang) * rad, a: ang, w: rand(-0.0004, 0.0004),
-          s: rand(0.7, 1.7), col: Math.random() < 0.62 ? c.color : ACCENTS[(Math.random() * ACCENTS.length) | 0], al: rand(0.55, 0.95)
+          s: rand(0.7, 1.7), col: Math.random() < 0.62 ? c.color : ACCENTS[(Math.random() * ACCENTS.length) | 0], al: rand(0.45, 0.85)
         });
       }
     });
@@ -841,7 +843,7 @@ dialog.lb::backdrop{background:rgba(12,14,18,.9)}
     ctx.lineWidth = 0.6;
     links.forEach(([i, j, a, b, e, f]) => {
       const A = cl[i], B = cl[j];
-      ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+      ctx.strokeStyle = 'rgba(201,169,110,0.06)';
       ctx.beginPath(); ctx.moveTo(A.x + a * A.r, A.y + b * A.r); ctx.lineTo(B.x + e * B.r, B.y + f * B.r); ctx.stroke();
     });
     nodes.forEach(n => {
@@ -857,7 +859,7 @@ dialog.lb::backdrop{background:rgba(12,14,18,.9)}
     ctx.font = '12px "JetBrains Mono", monospace';
     ctx.textAlign = 'center';
     cl.forEach(c => {
-      ctx.fillStyle = c.hover ? '#ffffff' : 'rgba(255,255,255,0.32)';
+      ctx.fillStyle = c.hover ? '#dcc393' : 'rgba(242,237,228,0.3)';
       ctx.fillText(c.label, c.x, c.y + c.r + 22);
     });
   }
